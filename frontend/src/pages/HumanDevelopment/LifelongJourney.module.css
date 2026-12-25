@@ -1,0 +1,55 @@
+.timeline, .context { display: grid; gap: 1.5rem; grid-template-columns: minmax(16rem, 30%) 1fr; align-items: start; }
+.stages {
+  display: grid;
+  gap: .4rem;
+  background: linear-gradient(var(--gold),var(--gold)) 2rem center / 2px 94% no-repeat;
+}
+.stages button {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  text-align: left;
+  padding: .55rem .7rem;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--navy);
+  cursor: pointer;
+  font: 600 .95rem/1.5 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.stages b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.65rem;
+  height: 2.65rem;
+  background: var(--white);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--green-dark);
+}
+.stages button:hover { background: var(--green-light); }
+.stages button[aria-pressed="true"] { background: var(--navy-deep); color: var(--white); }
+.stages button[aria-pressed="true"] b { background: var(--gold-light); color: var(--navy-deep); }
+.panel, .context section {
+  padding: var(--pad);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+  border-top: 3px solid var(--gold);
+}
+.timeline .panel h3 { font-size: clamp(1.4rem, 2vw, 1.8rem); color: var(--green-dark); }
+.panel p:first-of-type { font-weight: 650; }
+.panel ul { columns: 2 16rem; column-gap: 2.5rem; }
+.panel ul + p { background: var(--green-light); padding: 1rem; border-radius: var(--radius-sm); }
+.context { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: stretch; margin-top: 2.5rem; }
+.context section { border-top-color: var(--green); }
+.learning { padding: var(--pad); background: var(--green-light); border-radius: var(--radius-card); }
+.more { margin-top: 1rem; }
+@media (max-width: 960px) {
+  .timeline, .context { grid-template-columns: 100%; }
+  .stages { grid-template-columns: repeat(5, minmax(0,1fr)); background: none; }
+  .stages span { display: none; }
+  .stages button { justify-content: center; padding: .25rem 0; }
+}

@@ -1,0 +1,744 @@
+{
+  "en": {
+    "hero": {
+      "title": "1. Building Better Human Beings Through Education",
+      "intro": [
+        "Education should prepare children not only to succeed in examinations, but also to live healthy, responsible, compassionate and meaningful lives.",
+        "Schools have an important role in shaping knowledge, character, behaviour, relationships and social responsibility.",
+        "LIVE IN PEACE believes that education becomes more meaningful when academic learning is supported by human development, practical life skills and positive values.",
+        "Our vision is to support schools in creating learning environments where every child is encouraged to learn, grow, contribute and live in harmony with others."
+      ]
+    },
+    "vision": {
+      "title": "2. Our Vision for Schools",
+      "intro": [
+        "To encourage schools to become centres of holistic human development, where academic knowledge and life education grow together.",
+        "We aim to support:"
+      ],
+      "items": [
+        "Physical health and healthy habits.",
+        "Mental and emotional wellbeing.",
+        "Character and responsible behaviour.",
+        "Communication and relationships.",
+        "Compassion, empathy and respect.",
+        "Life skills and independent thinking.",
+        "Cultural understanding and heritage awareness.",
+        "Environmental responsibility.",
+        "Social service and peaceful citizenship."
+      ],
+      "notes": []
+    },
+    "topics": {
+      "title": "3. Beyond Academic Education",
+      "intro": [
+        "Academic knowledge is essential, but children also need opportunities to understand themselves, their relationships and the world around them.",
+        "LIVE IN PEACE encourages schools to complement classroom education with age-appropriate learning about:"
+      ],
+      "items": [
+        {
+          "title": "Understanding Myself",
+          "detail": "Self-awareness, confidence, strengths and personal responsibility."
+        },
+        {
+          "title": "Healthy Living",
+          "detail": "Nutrition awareness, physical activity, hygiene, sleep and healthy daily routines."
+        },
+        {
+          "title": "Mental and Emotional Wellbeing",
+          "detail": "Understanding emotions, managing everyday challenges and seeking appropriate support."
+        },
+        {
+          "title": "Character and Human Values",
+          "detail": "Honesty, kindness, discipline, integrity and responsibility."
+        },
+        {
+          "title": "Family and Relationships",
+          "detail": "Respect, communication, cooperation and care."
+        },
+        {
+          "title": "Communication and Respect",
+          "detail": "Listening, expressing ideas and appreciating differences."
+        },
+        {
+          "title": "Heritage and Culture",
+          "detail": "Learning about Tamil heritage, Indian knowledge traditions and the diversity of world cultures."
+        },
+        {
+          "title": "Nature and Environment",
+          "detail": "Understanding biodiversity, conservation and sustainable living."
+        },
+        {
+          "title": "Life Skills",
+          "detail": "Decision-making, problem-solving, teamwork and financial awareness."
+        },
+        {
+          "title": "Digital Citizenship and Safety",
+          "detail": "Responsible technology use, online safety, privacy and digital conduct."
+        },
+        {
+          "title": "Social Responsibility",
+          "detail": "Community participation, volunteering and helping others."
+        },
+        {
+          "title": "Peace and Global Citizenship",
+          "detail": "Human dignity, equality, non-violence and shared responsibility for humanity."
+        }
+      ],
+      "notes": []
+    },
+    "programme": {
+      "title": "4. The LIVE IN PEACE School Learning Programme",
+      "intro": [
+        "We propose a structured learning programme that schools may adapt to their educational environment.",
+        "The programme can be delivered through:"
+      ],
+      "items": [
+        "A dedicated weekly learning period.",
+        "Classroom discussions and activities.",
+        "Practical demonstrations.",
+        "Group projects.",
+        "Creative expression.",
+        "Reflection exercises.",
+        "Community service activities.",
+        "Intergenerational learning opportunities."
+      ],
+      "notes": [
+        "A suggested model is 45 minutes per week, designed to complement—not replace—the school's existing curriculum."
+      ]
+    },
+    "model": {
+      "title": "5. The 45-Minute LIVE IN PEACE Learning Model",
+      "intro": [
+        "Each session follows five simple steps:"
+      ],
+      "items": [
+        {
+          "title": "Connect",
+          "duration": "5 Minutes",
+          "detail": "Begin with a question, story, situation or activity that connects learners to the topic."
+        },
+        {
+          "title": "Learn",
+          "duration": "10 Minutes",
+          "detail": "Introduce the subject through age-appropriate explanations, examples and reliable information."
+        },
+        {
+          "title": "Reflect",
+          "duration": "10 Minutes",
+          "detail": "Encourage students to think, ask questions and consider different perspectives."
+        },
+        {
+          "title": "Practise",
+          "duration": "15 Minutes",
+          "detail": "Use activities, role-play, teamwork, problem-solving or practical exercises."
+        },
+        {
+          "title": "Commit",
+          "duration": "5 Minutes",
+          "detail": "Invite each learner to identify one positive action to practise during the week."
+        }
+      ],
+      "notes": [
+        "The model encourages active participation rather than passive listening."
+      ]
+    },
+    "pathways": {
+      "title": "6. Age-Appropriate Learning Pathways",
+      "intro": "Children develop differently at different ages. Learning should reflect their developmental needs, abilities and circumstances.",
+      "groups": [
+        {
+          "title": "Early Childhood – Ages 3–6",
+          "intro": [
+            "Focus areas:"
+          ],
+          "items": [
+            "Play and exploration.",
+            "Healthy routines.",
+            "Kindness and sharing.",
+            "Emotional expression.",
+            "Safety and trust.",
+            "Respect for people and nature."
+          ],
+          "notes": []
+        },
+        {
+          "title": "School Children – Ages 7–12",
+          "intro": [
+            "Focus areas:"
+          ],
+          "items": [
+            "Self-understanding and confidence.",
+            "Health and nutrition awareness.",
+            "Good habits and responsibility.",
+            "Communication and friendship.",
+            "Honesty and cooperation.",
+            "Tamil and Indian heritage.",
+            "Environmental awareness.",
+            "Community participation."
+          ],
+          "notes": []
+        },
+        {
+          "title": "Adolescents – Ages 13–17",
+          "intro": [
+            "Focus areas:"
+          ],
+          "items": [
+            "Identity and self-development.",
+            "Emotional wellbeing.",
+            "Healthy relationships and boundaries.",
+            "Personal safety and consent.",
+            "Critical thinking and decision-making.",
+            "Digital responsibility.",
+            "Career and life skills.",
+            "Leadership and social responsibility.",
+            "Peaceful conflict resolution."
+          ],
+          "notes": []
+        }
+      ],
+      "note": "All learning must be age-appropriate, inclusive and consistent with child-protection requirements."
+    },
+    "teachers": {
+      "title": "7. The Role of Teachers",
+      "intro": [
+        "Teachers are important partners in human development.",
+        "LIVE IN PEACE aims to support teachers with practical resources and learning approaches that complement their educational responsibilities.",
+        "The programme may provide:"
+      ],
+      "items": [
+        "Educator orientation.",
+        "Structured lesson plans.",
+        "Classroom activity resources.",
+        "Discussion and reflection guides.",
+        "Age-appropriate learning materials.",
+        "Training in positive facilitation.",
+        "Child safeguarding awareness.",
+        "Feedback and improvement tools."
+      ],
+      "notes": [
+        "Teachers are facilitators of learning. They should not be expected to diagnose health or mental health conditions or provide services beyond their professional qualifications."
+      ]
+    },
+    "clubs": {
+      "title": "8. LIVE IN PEACE Clubs in Schools",
+      "intro": [
+        "Schools may establish a LIVE IN PEACE Club as a voluntary student learning and service group.",
+        "Possible activities include:"
+      ],
+      "items": [
+        "Kindness and compassion activities.",
+        "Reading and storytelling.",
+        "Health and nutrition awareness.",
+        "Tree planting and environmental care.",
+        "Cleanliness and community projects.",
+        "Peer cooperation and inclusion activities.",
+        "Heritage and cultural learning.",
+        "Intergenerational interaction.",
+        "Student-led service initiatives."
+      ],
+      "notes": [
+        "Every club should operate under school approval, appropriate adult supervision and child safeguarding procedures.",
+        "Participation should be inclusive and must not become a source of pressure, exclusion or punishment."
+      ]
+    },
+    "practice": {
+      "title": "9. Learning Through Practice",
+      "intro": [
+        "Human development cannot be achieved through information alone. Students need opportunities to practise what they learn.",
+        "Schools may encourage:"
+      ],
+      "items": [
+        "Teamwork and collaborative projects.",
+        "Responsible classroom participation.",
+        "Respectful communication.",
+        "Environmental action.",
+        "Creative problem-solving.",
+        "Community engagement.",
+        "Helping and supporting others.",
+        "Reflection on everyday decisions."
+      ],
+      "notes": [
+        "The objective is to connect learning with real-life behaviour."
+      ]
+    },
+    "families": {
+      "title": "10. Partnership with Parents and Families",
+      "intro": [
+        "Schools and families can support children's development more effectively when they work together.",
+        "LIVE IN PEACE encourages:"
+      ],
+      "items": [
+        "Parent orientation sessions.",
+        "Family learning activities.",
+        "Positive communication between home and school.",
+        "Awareness of child development.",
+        "Healthy lifestyle education.",
+        "Digital safety awareness.",
+        "Family and community participation."
+      ],
+      "notes": [
+        "Family involvement should respect privacy, different family circumstances and the time and capacity of caregivers."
+      ]
+    },
+    "partnerships": {
+      "title": "11. School Partnerships",
+      "intro": [
+        "LIVE IN PEACE welcomes dialogue with:"
+      ],
+      "items": [
+        "Government schools.",
+        "Private schools.",
+        "Matriculation schools.",
+        "CBSE and ICSE schools.",
+        "International schools.",
+        "Alternative learning institutions.",
+        "Special education institutions.",
+        "Educational trusts and foundations."
+      ],
+      "notes": [
+        "Every partnership should respect the school's governance, applicable education requirements and the needs of its learners.",
+        "Programmes will be adapted in consultation with school leadership and relevant education professionals."
+      ]
+    },
+    "assessment": {
+      "title": "12. Learning Assessment and Positive Recognition",
+      "intro": [
+        "The purpose of assessment is to understand learning and improve educational experiences—not to judge a child's personal beliefs, family circumstances or worth.",
+        "Possible assessment methods include:"
+      ],
+      "items": [
+        "Activity participation.",
+        "Practical demonstrations.",
+        "Reflection journals.",
+        "Group projects.",
+        "Student presentations.",
+        "Self-assessment.",
+        "Teacher observations of learning progress."
+      ],
+      "notes": [
+        "Recognition may encourage participation, teamwork, creativity, service and positive contributions.",
+        "No student should be ranked or penalised for personal beliefs, disability, economic background or family circumstances."
+      ]
+    },
+    "safety": {
+      "title": "13. Child Safeguarding and Student Wellbeing",
+      "intro": [
+        "Children's safety and dignity are fundamental.",
+        "All school programmes must be guided by appropriate safeguarding standards, including:"
+      ],
+      "items": [
+        "School-approved activities and supervision.",
+        "Respectful adult-child boundaries.",
+        "Safe communication and digital practices.",
+        "Privacy and responsible information handling.",
+        "Accessible reporting and response procedures.",
+        "Prevention of bullying, humiliation and discrimination.",
+        "Appropriate action when a child may be at risk."
+      ],
+      "notes": [
+        "School partnerships must follow applicable child-protection laws, school policies and reporting obligations."
+      ]
+    },
+    "outcomes": {
+      "title": "14. What We Hope to Build Together",
+      "intro": [
+        "Through school partnerships, we hope to encourage:"
+      ],
+      "items": [
+        "Children who understand themselves better.",
+        "Healthy habits and responsible choices.",
+        "Respectful communication.",
+        "Compassion and empathy.",
+        "Confidence and independent thinking.",
+        "Positive relationships.",
+        "Environmental responsibility.",
+        "Community participation.",
+        "A deeper understanding of humanity and peace."
+      ],
+      "notes": [
+        "These are intended educational outcomes. They require sustained participation, appropriate support and continuous evaluation."
+      ]
+    },
+    "closing": {
+      "title": "15. Partner with LIVE IN PEACE",
+      "intro": [
+        "Every school has an opportunity to contribute to a better future.",
+        "Together, we can help children develop not only as learners, but also as responsible human beings who respect themselves, care for others and contribute to society.",
+        "Let Education Build Knowledge. Let Human Development Build Character. Let Humanity Build Peace.",
+        "Learn Peace • Live Peace • Share Peace"
+      ]
+    }
+  },
+  "ta": {
+    "hero": {
+      "title": "1. கல்வியின் மூலம் சிறந்த மனிதர்களை உருவாக்குவோம்",
+      "intro": [
+        "கல்வி என்பது தேர்வுகளில் வெற்றி பெறுவதற்காக மட்டுமல்ல. ஆரோக்கியமான, பொறுப்பான, கருணையுள்ள மற்றும் அர்த்தமுள்ள வாழ்க்கையை வாழ்வதற்கும் குழந்தைகளைத் தயார்படுத்த வேண்டும்.",
+        "அறிவு, பண்பு, நடத்தை, உறவுகள் மற்றும் சமூகப் பொறுப்புணர்வை வளர்ப்பதில் பள்ளிகளுக்கு மிக முக்கியமான பங்கு உள்ளது.",
+        "கல்வியுடன் மனித மேம்பாடு, நடைமுறை வாழ்க்கைத் திறன்கள் மற்றும் நேர்மறையான மனித மதிப்புகள் இணையும் போது கல்வி மேலும் அர்த்தமுள்ளதாகிறது என்பது LIVE IN PEACE அமைப்பின் நம்பிக்கை.",
+        "ஒவ்வொரு குழந்தையும் கற்கவும், வளரவும், பங்களிக்கவும், மற்றவர்களுடன் இணக்கமாக வாழவும் ஊக்குவிக்கப்படும் கல்விச் சூழலை உருவாக்க பள்ளிகளுக்கு ஆதரவளிப்பதே எங்கள் நோக்கம்."
+      ]
+    },
+    "vision": {
+      "title": "2. பள்ளிகளுக்கான எங்கள் தொலைநோக்கு",
+      "intro": [
+        "கல்வி அறிவும் வாழ்க்கைக் கல்வியும் இணைந்து வளரக்கூடிய முழுமையான மனித மேம்பாட்டு மையங்களாகப் பள்ளிகள் உருவாக வேண்டும்.",
+        "நாங்கள் ஆதரிக்க விரும்பும் அம்சங்கள்:"
+      ],
+      "items": [
+        "உடல் ஆரோக்கியம் மற்றும் நல்ல பழக்கங்கள்.",
+        "மன மற்றும் உணர்வு நலவாழ்வு.",
+        "நற்பண்பு மற்றும் பொறுப்பான நடத்தை.",
+        "உரையாடல் மற்றும் உறவுகள்.",
+        "கருணை, பரிவு மற்றும் மரியாதை.",
+        "வாழ்க்கைத் திறன்கள் மற்றும் சுயசிந்தனை.",
+        "பண்பாட்டுப் புரிதல் மற்றும் பாரம்பரிய விழிப்புணர்வு.",
+        "சுற்றுச்சூழல் பொறுப்புணர்வு.",
+        "சமூக சேவை மற்றும் அமைதியான குடிமைப் பொறுப்பு."
+      ],
+      "notes": []
+    },
+    "topics": {
+      "title": "3. கல்வி அறிவைத் தாண்டி",
+      "intro": [
+        "பாட அறிவு மிகவும் அவசியமானது. அதே நேரத்தில் குழந்தைகள் தங்களைப் பற்றியும், தங்களது உறவுகளைப் பற்றியும், தங்களைச் சுற்றியுள்ள உலகத்தைப் பற்றியும் புரிந்துகொள்ள வேண்டும்.",
+        "பள்ளிக் கல்வியுடன் வயதிற்கேற்ற பின்வரும் தலைப்புகளையும் இணைக்க LIVE IN PEACE ஊக்குவிக்கிறது."
+      ],
+      "items": [
+        {
+          "title": "என்னைப் புரிந்துகொள்வது",
+          "detail": "சுய விழிப்புணர்வு, தன்னம்பிக்கை, தனித்திறன்கள் மற்றும் தனிப்பட்ட பொறுப்பு."
+        },
+        {
+          "title": "ஆரோக்கியமான வாழ்க்கை",
+          "detail": "ஊட்டச்சத்து விழிப்புணர்வு, உடல் இயக்கம், சுகாதாரம், தூக்கம் மற்றும் நல்ல அன்றாடப் பழக்கங்கள்."
+        },
+        {
+          "title": "மன மற்றும் உணர்வு நலவாழ்வு",
+          "detail": "உணர்வுகளைப் புரிந்துகொள்ளுதல், அன்றாடச் சவால்களைச் சமாளித்தல் மற்றும் தேவையான ஆதரவை நாடுதல்."
+        },
+        {
+          "title": "நற்பண்புகளும் மனித மதிப்புகளும்",
+          "detail": "நேர்மை, அன்பு, ஒழுக்கம், உண்மைத்தன்மை மற்றும் பொறுப்புணர்வு."
+        },
+        {
+          "title": "குடும்பமும் உறவுகளும்",
+          "detail": "மரியாதை, உரையாடல், ஒத்துழைப்பு மற்றும் அக்கறை."
+        },
+        {
+          "title": "தொடர்பாடலும் மரியாதையும்",
+          "detail": "கவனமாகக் கேட்டல், கருத்துகளை வெளிப்படுத்துதல் மற்றும் வேறுபாடுகளை மதித்தல்."
+        },
+        {
+          "title": "பாரம்பரியமும் பண்பாடும்",
+          "detail": "தமிழ் மரபு, இந்திய அறிவு மரபுகள் மற்றும் உலகப் பண்பாடுகளின் பன்முகத்தன்மையை அறிதல்."
+        },
+        {
+          "title": "இயற்கையும் சுற்றுச்சூழலும்",
+          "detail": "உயிரினப் பன்மை, பாதுகாப்பு மற்றும் நிலையான வாழ்க்கைமுறையைப் புரிந்துகொள்ளுதல்."
+        },
+        {
+          "title": "வாழ்க்கைத் திறன்கள்",
+          "detail": "முடிவெடுத்தல், பிரச்சினைத் தீர்வு, குழுப்பணி மற்றும் நிதி விழிப்புணர்வு."
+        },
+        {
+          "title": "டிஜிட்டல் குடியுரிமையும் பாதுகாப்பும்",
+          "detail": "பொறுப்பான தொழில்நுட்பப் பயன்பாடு, இணையப் பாதுகாப்பு, தனியுரிமை மற்றும் டிஜிட்டல் நடத்தை."
+        },
+        {
+          "title": "சமூகப் பொறுப்பு",
+          "detail": "சமூகப் பங்கேற்பு, தன்னார்வ சேவை மற்றும் பிறருக்கு உதவுதல்."
+        },
+        {
+          "title": "அமைதியும் உலகக் குடியுரிமையும்",
+          "detail": "மனித கண்ணியம், சமத்துவம், வன்முறையின்மை மற்றும் மனிதகுலத்திற்கான பகிரப்பட்ட பொறுப்பு."
+        }
+      ],
+      "notes": []
+    },
+    "programme": {
+      "title": "4. LIVE IN PEACE பள்ளிக் கற்றல் திட்டம்",
+      "intro": [
+        "பள்ளிகளின் கல்விச் சூழலுக்கு ஏற்றவாறு மாற்றியமைத்துச் செயல்படுத்தக்கூடிய கட்டமைக்கப்பட்ட கற்றல் திட்டத்தை நாங்கள் முன்மொழிகிறோம்.",
+        "இந்தத் திட்டத்தைப் பின்வரும் வழிகளில் செயல்படுத்தலாம்:"
+      ],
+      "items": [
+        "வாராந்திரத் தனிப்பட்ட கற்றல் நேரம்.",
+        "வகுப்பறைக் கலந்துரையாடல்கள் மற்றும் செயல்பாடுகள்.",
+        "நடைமுறை விளக்கங்கள்.",
+        "குழுத் திட்டங்கள்.",
+        "படைப்பாற்றல் வெளிப்பாடுகள்.",
+        "சுயசிந்தனைப் பயிற்சிகள்.",
+        "சமூக சேவைச் செயல்பாடுகள்.",
+        "தலைமுறைகளுக்கு இடையிலான கற்றல் வாய்ப்புகள்."
+      ],
+      "notes": [
+        "பள்ளியின் தற்போதைய பாடத்திட்டத்தை மாற்றாமல், அதற்குத் துணையாக வாரத்திற்கு 45 நிமிடங்கள் ஒதுக்குவது ஒரு பரிந்துரைக்கப்பட்ட முறையாகும்."
+      ]
+    },
+    "model": {
+      "title": "5. LIVE IN PEACE – 45 நிமிடக் கற்றல் முறை",
+      "intro": [
+        "ஒவ்வொரு அமர்வும் ஐந்து எளிய படிகளைக் கொண்டது."
+      ],
+      "items": [
+        {
+          "title": "இணைவோம்",
+          "duration": "5 நிமிடங்கள்",
+          "detail": "ஒரு கேள்வி, கதை, நிகழ்வு அல்லது செயல்பாட்டின் மூலம் மாணவர்களைப் பாடத்துடன் இணைத்தல்."
+        },
+        {
+          "title": "கற்போம்",
+          "duration": "10 நிமிடங்கள்",
+          "detail": "வயதிற்கேற்ற விளக்கங்கள், எடுத்துக்காட்டுகள் மற்றும் நம்பகமான தகவல்களின் மூலம் பாடத்தை அறிமுகப்படுத்துதல்."
+        },
+        {
+          "title": "சிந்திப்போம்",
+          "duration": "10 நிமிடங்கள்",
+          "detail": "சிந்திக்கவும், கேள்விகள் கேட்கவும், பல்வேறு பார்வைகளைக் கருத்தில் கொள்ளவும் ஊக்குவித்தல்."
+        },
+        {
+          "title": "செயல்படுவோம்",
+          "duration": "15 நிமிடங்கள்",
+          "detail": "செயல்பாடுகள், நடிப்புப் பயிற்சிகள், குழுப்பணி, பிரச்சினைத் தீர்வு மற்றும் நடைமுறைப் பயிற்சிகள்."
+        },
+        {
+          "title": "உறுதி ஏற்போம்",
+          "duration": "5 நிமிடங்கள்",
+          "detail": "அடுத்த வாரம் நடைமுறைப்படுத்த ஒரு நல்ல செயலை ஒவ்வொரு மாணவரும் தேர்ந்தெடுத்தல்."
+        }
+      ],
+      "notes": [
+        "இந்த முறை வெறுமனே கேட்டு அறிந்துகொள்வதைவிட, மாணவர்கள் நேரடியாகப் பங்கேற்றுக் கற்றுக்கொள்வதை ஊக்குவிக்கிறது."
+      ]
+    },
+    "pathways": {
+      "title": "6. வயதிற்கேற்ற கற்றல் வழிமுறைகள்",
+      "intro": "ஒவ்வொரு வயதிலும் குழந்தைகளின் வளர்ச்சி வேறுபடுகிறது. அவர்களின் வளர்ச்சித் தேவைகள், திறன்கள் மற்றும் சூழ்நிலைகளுக்கு ஏற்ப கற்றல் அமைய வேண்டும்.",
+      "groups": [
+        {
+          "title": "தொடக்கக் குழந்தைப் பருவம் – 3 முதல் 6 வயது வரை",
+          "intro": [
+            "முக்கியத் தலைப்புகள்:"
+          ],
+          "items": [
+            "விளையாட்டு மற்றும் ஆராய்தல்.",
+            "ஆரோக்கியமான அன்றாடப் பழக்கங்கள்.",
+            "அன்பு மற்றும் பகிர்ந்துகொள்ளுதல்.",
+            "உணர்வுகளை வெளிப்படுத்துதல்.",
+            "பாதுகாப்பும் நம்பிக்கையும்.",
+            "மனிதர்களையும் இயற்கையையும் மதித்தல்."
+          ],
+          "notes": []
+        },
+        {
+          "title": "பள்ளிக் குழந்தைகள் – 7 முதல் 12 வயது வரை",
+          "intro": [
+            "முக்கியத் தலைப்புகள்:"
+          ],
+          "items": [
+            "சுயபுரிதல் மற்றும் தன்னம்பிக்கை.",
+            "ஆரோக்கியம் மற்றும் ஊட்டச்சத்து விழிப்புணர்வு.",
+            "நல்ல பழக்கங்கள் மற்றும் பொறுப்புணர்வு.",
+            "உரையாடல் மற்றும் நட்பு.",
+            "நேர்மை மற்றும் ஒத்துழைப்பு.",
+            "தமிழ் மற்றும் இந்தியப் பாரம்பரியம்.",
+            "சுற்றுச்சூழல் விழிப்புணர்வு.",
+            "சமூகப் பங்கேற்பு."
+          ],
+          "notes": []
+        },
+        {
+          "title": "வளரிளம் பருவத்தினர் – 13 முதல் 17 வயது வரை",
+          "intro": [
+            "முக்கியத் தலைப்புகள்:"
+          ],
+          "items": [
+            "தனித்தன்மை மற்றும் சுயமேம்பாடு.",
+            "உணர்வு நலவாழ்வு.",
+            "ஆரோக்கியமான உறவுகள் மற்றும் தனிப்பட்ட எல்லைகள்.",
+            "தனிப்பட்ட பாதுகாப்பு மற்றும் சம்மதம்.",
+            "பகுத்தறிவு மற்றும் முடிவெடுத்தல்.",
+            "டிஜிட்டல் பொறுப்புணர்வு.",
+            "தொழில் மற்றும் வாழ்க்கைத் திறன்கள்.",
+            "தலைமைத்துவம் மற்றும் சமூகப் பொறுப்பு.",
+            "அமைதியான முறையில் கருத்து வேறுபாடுகளைத் தீர்த்தல்."
+          ],
+          "notes": []
+        }
+      ],
+      "note": "அனைத்துக் கற்றல் நடவடிக்கைகளும் வயதிற்கேற்றதாகவும், அனைவரையும் உள்ளடக்கியதாகவும், குழந்தைப் பாதுகாப்பு விதிமுறைகளுக்கு இணங்கவும் இருக்க வேண்டும்."
+    },
+    "teachers": {
+      "title": "7. ஆசிரியர்களின் பங்கு",
+      "intro": [
+        "மனித மேம்பாட்டில் ஆசிரியர்கள் முக்கியமான கூட்டாளிகள்.",
+        "ஆசிரியர்களின் கல்விப் பொறுப்புகளுக்குத் துணையாக அமையும் நடைமுறை வளங்களையும் கற்றல் முறைகளையும் வழங்க LIVE IN PEACE விரும்புகிறது.",
+        "வழங்கக்கூடிய ஆதரவுகள்:"
+      ],
+      "items": [
+        "ஆசிரியர் அறிமுகப் பயிற்சி.",
+        "கட்டமைக்கப்பட்ட பாடத் திட்டங்கள்.",
+        "வகுப்பறைச் செயல்பாட்டு வளங்கள்.",
+        "கலந்துரையாடல் மற்றும் சுயசிந்தனை வழிகாட்டிகள்.",
+        "வயதிற்கேற்ற கற்றல் பொருட்கள்.",
+        "நேர்மறையான கற்றல் வழிநடத்தல் பயிற்சி.",
+        "குழந்தைப் பாதுகாப்பு விழிப்புணர்வு.",
+        "கருத்து மற்றும் மேம்பாட்டுக் கருவிகள்."
+      ],
+      "notes": [
+        "ஆசிரியர்கள் கற்றலுக்கான வழிகாட்டிகளாகச் செயல்படுவார்கள். தங்களது தொழில்முறைத் தகுதிகளுக்கு அப்பாற்பட்டு மருத்துவ அல்லது மனநலப் பிரச்சினைகளைக் கண்டறியவோ சிகிச்சை வழங்கவோ அவர்களிடம் எதிர்பார்க்கப்படாது."
+      ]
+    },
+    "clubs": {
+      "title": "8. பள்ளிகளில் LIVE IN PEACE கிளப்புகள்",
+      "intro": [
+        "பள்ளிகளின் ஒப்புதலுடன், தன்னார்வ அடிப்படையில் மாணவர்களுக்கான கற்றல் மற்றும் சேவைக் குழுவாக LIVE IN PEACE Club அமைக்கப்படலாம்.",
+        "சாத்தியமான செயல்பாடுகள்:"
+      ],
+      "items": [
+        "அன்பு மற்றும் கருணைச் செயல்பாடுகள்.",
+        "வாசிப்பு மற்றும் கதை சொல்லுதல்.",
+        "ஆரோக்கியம் மற்றும் ஊட்டச்சத்து விழிப்புணர்வு.",
+        "மரம் நடுதல் மற்றும் சுற்றுச்சூழல் பராமரிப்பு.",
+        "தூய்மை மற்றும் சமூகத் திட்டங்கள்.",
+        "மாணவர் ஒத்துழைப்பு மற்றும் அனைவரையும் உள்ளடக்கும் செயல்பாடுகள்.",
+        "பாரம்பரியம் மற்றும் பண்பாட்டுக் கற்றல்.",
+        "தலைமுறைகளுக்கு இடையிலான தொடர்பு.",
+        "மாணவர்கள் முன்னெடுக்கும் சமூக சேவை முயற்சிகள்."
+      ],
+      "notes": [
+        "ஒவ்வொரு கிளப்பும் பள்ளியின் ஒப்புதல், தகுந்த பெரியவர்களின் மேற்பார்வை மற்றும் குழந்தைப் பாதுகாப்பு நடைமுறைகளுடன் செயல்பட வேண்டும்.",
+        "பங்கேற்பு அனைவரையும் உள்ளடக்கியதாக இருக்க வேண்டும். எந்தவொரு அழுத்தம், புறக்கணிப்பு அல்லது தண்டனைக்கான காரணமாகவும் அது மாறக்கூடாது."
+      ]
+    },
+    "practice": {
+      "title": "9. நடைமுறையின் மூலம் கற்றல்",
+      "intro": [
+        "தகவல்களை அறிந்துகொள்வதால் மட்டும் மனித மேம்பாடு ஏற்படாது. கற்றவற்றைச் செயல்படுத்த மாணவர்களுக்கு வாய்ப்புகள் தேவை.",
+        "பள்ளிகள் ஊக்குவிக்கக்கூடியவை:"
+      ],
+      "items": [
+        "குழுப்பணி மற்றும் கூட்டுத் திட்டங்கள்.",
+        "வகுப்பறையில் பொறுப்பான பங்கேற்பு.",
+        "மரியாதையான உரையாடல்.",
+        "சுற்றுச்சூழல் சார்ந்த செயல்பாடுகள்.",
+        "படைப்பாற்றலுடன் பிரச்சினைகளைத் தீர்த்தல்.",
+        "சமூகப் பங்கேற்பு.",
+        "பிறருக்கு உதவுதல் மற்றும் ஆதரவளித்தல்.",
+        "அன்றாட முடிவுகளைப் பற்றி சிந்தித்தல்."
+      ],
+      "notes": [
+        "கற்றலை நிஜ வாழ்க்கை நடத்தையுடன் இணைப்பதே இதன் நோக்கம்."
+      ]
+    },
+    "families": {
+      "title": "10. பெற்றோர்கள் மற்றும் குடும்பங்களுடன் இணைந்து செயல்படுதல்",
+      "intro": [
+        "பள்ளிகளும் குடும்பங்களும் இணைந்து செயல்படும்போது குழந்தைகளின் வளர்ச்சிக்கு மேலும் சிறப்பாக ஆதரவளிக்க முடியும்.",
+        "LIVE IN PEACE ஊக்குவிப்பவை:"
+      ],
+      "items": [
+        "பெற்றோர் அறிமுக அமர்வுகள்.",
+        "குடும்பக் கற்றல் செயல்பாடுகள்.",
+        "வீடு மற்றும் பள்ளிக்கிடையிலான நேர்மறையான உரையாடல்.",
+        "குழந்தை வளர்ச்சி குறித்த விழிப்புணர்வு.",
+        "ஆரோக்கியமான வாழ்க்கைமுறைக் கல்வி.",
+        "டிஜிட்டல் பாதுகாப்பு விழிப்புணர்வு.",
+        "குடும்ப மற்றும் சமூகப் பங்கேற்பு."
+      ],
+      "notes": [
+        "குடும்பங்களின் தனியுரிமை, பல்வேறு சூழ்நிலைகள் மற்றும் பராமரிப்பாளர்களின் நேரம், திறன் ஆகியவற்றை மதித்தே அவர்களின் பங்கேற்பு அமைய வேண்டும்."
+      ]
+    },
+    "partnerships": {
+      "title": "11. பள்ளிக் கூட்டாண்மைகள்",
+      "intro": [
+        "LIVE IN PEACE பின்வரும் கல்வி நிறுவனங்களுடன் கலந்துரையாடி இணைந்து செயல்பட வரவேற்கிறது:"
+      ],
+      "items": [
+        "அரசு பள்ளிகள்.",
+        "தனியார் பள்ளிகள்.",
+        "மெட்ரிகுலேஷன் பள்ளிகள்.",
+        "CBSE மற்றும் ICSE பள்ளிகள்.",
+        "சர்வதேசப் பள்ளிகள்.",
+        "மாற்றுக் கல்வி நிறுவனங்கள்.",
+        "சிறப்புக் கல்வி நிறுவனங்கள்.",
+        "கல்வி அறக்கட்டளைகள் மற்றும் நிறுவனங்கள்."
+      ],
+      "notes": [
+        "ஒவ்வொரு கூட்டாண்மையும் பள்ளியின் நிர்வாக அமைப்பு, பொருந்தக்கூடிய கல்வி விதிமுறைகள் மற்றும் மாணவர்களின் தேவைகளை மதிக்க வேண்டும்.",
+        "பள்ளி நிர்வாகம் மற்றும் தொடர்புடைய கல்வி நிபுணர்களுடன் கலந்தாலோசித்து திட்டங்கள் மாற்றியமைக்கப்படும்."
+      ]
+    },
+    "assessment": {
+      "title": "12. கற்றல் மதிப்பீடும் நேர்மறையான அங்கீகாரமும்",
+      "intro": [
+        "மதிப்பீட்டின் நோக்கம் மாணவர்களின் கற்றலைப் புரிந்துகொண்டு கல்வி அனுபவங்களை மேம்படுத்துவதே தவிர, அவர்களின் தனிப்பட்ட நம்பிக்கைகள், குடும்பச் சூழ்நிலைகள் அல்லது மனித மதிப்பைத் தீர்மானிப்பதல்ல.",
+        "பயன்படுத்தக்கூடிய மதிப்பீட்டு முறைகள்:"
+      ],
+      "items": [
+        "செயல்பாடுகளில் பங்கேற்பு.",
+        "நடைமுறை விளக்கங்கள்.",
+        "சுயசிந்தனைக் குறிப்பேடுகள்.",
+        "குழுத் திட்டங்கள்.",
+        "மாணவர் விளக்கவுரைகள்.",
+        "சுயமதிப்பீடு.",
+        "கற்றல் முன்னேற்றம் குறித்த ஆசிரியர் பார்வைகள்."
+      ],
+      "notes": [
+        "பங்கேற்பு, குழுப்பணி, படைப்பாற்றல், சேவை மற்றும் நேர்மறையான பங்களிப்புகளுக்கு அங்கீகாரம் வழங்கலாம்.",
+        "தனிப்பட்ட நம்பிக்கை, மாற்றுத்திறன், பொருளாதாரப் பின்னணி அல்லது குடும்பச் சூழ்நிலைக்காக எந்த மாணவரும் தரவரிசைப்படுத்தப்படவோ தண்டிக்கப்படவோ கூடாது."
+      ]
+    },
+    "safety": {
+      "title": "13. குழந்தைப் பாதுகாப்பும் மாணவர் நலவாழ்வும்",
+      "intro": [
+        "குழந்தைகளின் பாதுகாப்பும் கண்ணியமும் அடிப்படையானவை.",
+        "பள்ளித் திட்டங்கள் பின்வரும் பொருத்தமான பாதுகாப்பு நடைமுறைகளின் அடிப்படையில் செயல்பட வேண்டும்:"
+      ],
+      "items": [
+        "பள்ளி ஒப்புதல் பெற்ற செயல்பாடுகளும் மேற்பார்வையும்.",
+        "பெரியவர்கள் மற்றும் குழந்தைகளுக்கிடையிலான மரியாதையான எல்லைகள்.",
+        "பாதுகாப்பான உரையாடல் மற்றும் டிஜிட்டல் நடைமுறைகள்.",
+        "தனியுரிமை மற்றும் பொறுப்பான தகவல் கையாளுதல்.",
+        "எளிதில் அணுகக்கூடிய புகார் மற்றும் பதிலளிப்பு நடைமுறைகள்.",
+        "கேலி செய்தல், அவமானப்படுத்துதல் மற்றும் பாகுபாட்டைத் தடுத்தல்.",
+        "குழந்தை ஆபத்தில் இருக்கலாம் எனத் தெரிந்தால் உரிய நடவடிக்கை எடுத்தல்."
+      ],
+      "notes": [
+        "பள்ளிக் கூட்டாண்மைகள் பொருந்தக்கூடிய குழந்தைப் பாதுகாப்புச் சட்டங்கள், பள்ளிக் கொள்கைகள் மற்றும் புகாரளிக்கும் கடமைகளைப் பின்பற்ற வேண்டும்."
+      ]
+    },
+    "outcomes": {
+      "title": "14. நாம் இணைந்து உருவாக்க விரும்புவது",
+      "intro": [
+        "பள்ளிகளுடனான கூட்டாண்மைகள் மூலம் நாங்கள் ஊக்குவிக்க விரும்புவது:"
+      ],
+      "items": [
+        "தங்களைப் பற்றிய சிறந்த புரிதலுடைய குழந்தைகள்.",
+        "ஆரோக்கியமான பழக்கங்களும் பொறுப்பான முடிவுகளும்.",
+        "மரியாதையான உரையாடல்.",
+        "கருணையும் பரிவும்.",
+        "தன்னம்பிக்கையும் சுயசிந்தனையும்.",
+        "நேர்மறையான உறவுகள்.",
+        "சுற்றுச்சூழல் பொறுப்புணர்வு.",
+        "சமூகப் பங்கேற்பு.",
+        "மனிதகுலம் மற்றும் அமைதி குறித்த ஆழமான புரிதல்."
+      ],
+      "notes": [
+        "இவை எதிர்பார்க்கப்படும் கல்வி விளைவுகள். தொடர்ச்சியான பங்கேற்பு, பொருத்தமான ஆதரவு மற்றும் தொடர்ந்து மதிப்பீடு செய்வதன் மூலம் இவை வளர்க்கப்பட வேண்டும்."
+      ]
+    },
+    "closing": {
+      "title": "15. LIVE IN PEACE உடன் இணைந்து செயல்படுங்கள்",
+      "intro": [
+        "சிறந்த எதிர்காலத்தை உருவாக்க ஒவ்வொரு பள்ளிக்கும் ஒரு வாய்ப்பு உள்ளது.",
+        "மாணவர்கள் கல்வி கற்பவர்களாக மட்டுமல்லாமல், தங்களை மதித்து, பிறரிடம் அக்கறை கொண்டு, சமுதாயத்திற்கு பங்களிக்கும் பொறுப்பான மனிதர்களாக வளர நாம் இணைந்து செயல்படலாம்.",
+        "கல்வி அறிவை வளர்க்கட்டும். மனித மேம்பாடு பண்பை உருவாக்கட்டும். மனிதநேயம் அமைதியை உருவாக்கட்டும்.",
+        "அமைதியைக் கற்போம் • அமைதியாக வாழ்வோம் • அமைதியைப் பகிர்வோம்"
+      ]
+    }
+  }
+}

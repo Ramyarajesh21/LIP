@@ -1,0 +1,77 @@
+.page {
+  --pad: clamp(1.1rem, 3vw, 2.75rem);
+  padding-block: clamp(3rem, 6vw, 6rem);
+  color: var(--navy);
+  background: var(--ivory);
+  font: 400 clamp(1rem, 1.15vw, 1.1rem)/1.75 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.inner { width: min(92%, var(--container)); margin-inline: auto; }
+.inner header { max-width: 84ch; margin-inline: auto; text-align: center; }
+.inner p { margin: .7rem 0; color: inherit; white-space: pre-line; }
+.inner :is(h1,h2,h3) {
+  margin: 0 0 1rem;
+  color: inherit;
+  font: 650 clamp(1.35rem, 2vw, 1.85rem)/1.35 var(--font-serif);
+  text-wrap: balance;
+}
+.inner h1 { font-size: clamp(1.95rem, 4vw, 3.4rem); margin-top: 1rem; }
+.inner h3 { font-size: 1.3rem; }
+.inner header h2 { margin-top: 1.5rem; color: var(--green-dark); }
+.inner header > p:first-of-type { font-weight: 700; letter-spacing: .13em; }
+.inner header button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .65rem 1.1rem;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--green-dark);
+  background: var(--white);
+  color: var(--green-dark);
+  font: 650 .95rem/1.5 var(--font-sans);
+  cursor: pointer;
+}
+.inner header button:hover { background: var(--green-dark); color: var(--white); }
+.inner > section { margin-top: 2.5rem; }
+.inner ul { padding-inline-start: 1.3rem; margin: 1rem 0; }
+.inner li { margin-bottom: .5rem; break-inside: avoid; }
+.inner li::marker { color: var(--gold-deep); }
+.inner > section > ul { columns: 2 22rem; column-gap: 3rem; }
+.inner details {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  padding-inline: 1.25rem;
+  min-width: 0;
+}
+.inner summary {
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+  cursor: pointer;
+  padding-block: 1.15rem;
+  font-weight: 650;
+}
+.inner summary span { flex: 1; }
+.inner summary svg { flex: none; color: var(--green-dark); }
+.inner summary::-webkit-details-marker { display: none; }
+.inner details[open] { border-color: var(--gold); padding-bottom: 1rem; }
+.inner details[open] summary svg:last-child { transform: rotate(180deg); }
+.inner summary:hover, .inner details[open] summary { color: var(--green-dark); }
+.inner :focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 3px; }
+.inner .closing {
+  text-align: center;
+  padding: var(--pad);
+  background: var(--navy-deep);
+  border-top: 4px solid var(--gold);
+  color: var(--ivory);
+  border-radius: var(--radius-card);
+}
+.closing h2 { color: var(--gold-light); }
+.closing p { max-width: 82ch; margin-inline: auto; }
+.closing p:last-child { font: 650 1.3rem/1.6 var(--font-serif); }
+.page:lang(ta) :is(h1,h2,h3) { line-height: 1.6; }
+@media (prefers-reduced-motion: no-preference) {
+  .inner :is(button,details,summary) { transition: color var(--transition), background-color var(--transition), border-color var(--transition); }
+}

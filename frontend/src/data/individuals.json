@@ -1,0 +1,927 @@
+{
+  "sourceHeader": [
+    "PAGE 06 – INDIVIDUALS & SELF-DEVELOPMENT",
+    "தனிமனித மேம்பாடு மற்றும் சுயவளர்ச்சி",
+    "LIVE IN PEACE",
+    "Learn Peace • Live Peace • Share Peace\nஅமைதியைக் கற்போம் • அமைதியாக வாழ்வோம் • அமைதியைப் பகிர்வோம்",
+    "ENGLISH VERSION"
+  ],
+  "tamilLabel": "தமிழ் பதிப்பு",
+  "sourceFooter": [
+    "Page Identity: LIVE IN PEACE\nPage Number: 06\nPage Title: Individuals & Self-Development\nTamil Title: தனிமனித மேம்பாடு மற்றும் சுயவளர்ச்சி\nDocument Status: Master Website Content – Draft for Review\nVersion: 1.0\nLanguage: English & Tamil"
+  ],
+  "en": {
+    "title": "INDIVIDUALS & SELF-DEVELOPMENT",
+    "brand": "LIVE IN PEACE",
+    "motto": "Learn Peace • Live Peace • Share Peace",
+    "sections": [
+      {
+        "title": "1. The Journey Begins with You",
+        "body": [
+          "Understand Yourself. Develop Your Potential. Live with Purpose.",
+          "Every meaningful change in society begins with the development of individuals.",
+          "A person who understands their strengths, recognises their responsibilities, cares for their wellbeing and respects others can make more thoughtful decisions and contribute positively to society.",
+          "At LIVE IN PEACE, we believe that every individual deserves opportunities to learn, grow, discover their abilities and develop a meaningful life.",
+          "Self-development is not about becoming superior to others. It is about becoming more aware, capable, responsible and compassionate than we were yesterday.",
+          "Your growth matters. Your wellbeing matters. Your contribution matters."
+        ]
+      },
+      {
+        "title": "2. Understanding Yourself",
+        "body": [
+          "Self-Awareness Is the Foundation of Personal Development.",
+          "Understanding ourselves helps us recognise our abilities, interests, emotions, habits, values and areas for improvement.",
+          "We encourage individuals to explore:",
+          [
+            "Who am I?",
+            "What are my strengths and interests?",
+            "What do I need to learn?",
+            "How do I respond to challenges?",
+            "How do my actions affect other people?",
+            "What kind of person do I want to become?",
+            "How can I contribute positively to the world around me?"
+          ],
+          "Self-understanding is a continuous process. It does not require comparison with others or judgement of personal circumstances."
+        ]
+      },
+      {
+        "title": "3. Ten Dimensions of Individual Development",
+        "body": [
+          "Our individual development programme is guided by the ten dimensions of the LIVE IN PEACE Human Development Framework."
+        ],
+        "panels": [
+          {
+            "title": "1. Physical Wellbeing",
+            "body": [
+              "Developing healthy habits that support the body and everyday life.",
+              "Learning areas:",
+              [
+                "Personal hygiene and cleanliness.",
+                "Balanced nutrition and healthy food choices.",
+                "Regular physical activity and movement.",
+                "Sleep, rest and daily routines.",
+                "Preventive health awareness.",
+                "Understanding when to seek qualified healthcare support."
+              ],
+              "Our aim: To encourage informed and responsible choices that support physical wellbeing."
+            ]
+          },
+          {
+            "title": "2. Mental Development",
+            "body": [
+              "Strengthening the ability to think clearly, learn continuously and solve problems.",
+              "Learning areas:",
+              [
+                "Curiosity and observation.",
+                "Critical thinking and reasoning.",
+                "Concentration and learning habits.",
+                "Creativity and innovation.",
+                "Problem-solving.",
+                "Informed decision-making."
+              ],
+              "Our aim: To develop thoughtful, knowledgeable and independent learners."
+            ]
+          },
+          {
+            "title": "3. Emotional Wellbeing",
+            "body": [
+              "Understanding emotions and developing healthy ways to manage everyday experiences.",
+              "Learning areas:",
+              [
+                "Recognising emotions.",
+                "Self-awareness and self-respect.",
+                "Expressing feelings appropriately.",
+                "Managing stress and everyday challenges.",
+                "Resilience and positive coping skills.",
+                "Seeking support when necessary."
+              ],
+              "Our aim: To encourage emotional awareness, resilience and healthy help-seeking."
+            ]
+          },
+          {
+            "title": "4. Relationships",
+            "body": [
+              "Developing respectful and supportive relationships with others.",
+              "Learning areas:",
+              [
+                "Effective communication.",
+                "Listening and understanding.",
+                "Trust and mutual respect.",
+                "Personal boundaries.",
+                "Cooperation and conflict resolution.",
+                "Respect for differences."
+              ],
+              "Our aim: To build positive relationships based on dignity, understanding and respect."
+            ]
+          },
+          {
+            "title": "5. Family",
+            "body": [
+              "Understanding personal responsibilities and contributing to supportive family relationships.",
+              "Learning areas:",
+              [
+                "Respectful family communication.",
+                "Mutual care and understanding.",
+                "Sharing responsibilities.",
+                "Family wellbeing and safety.",
+                "Intergenerational relationships.",
+                "Responsible caregiving awareness where relevant."
+              ],
+              "Our aim: To encourage individuals to contribute positively to their family environments, whatever their family structure."
+            ]
+          },
+          {
+            "title": "6. Character",
+            "body": [
+              "Developing values that guide everyday choices and actions.",
+              "Learning areas:",
+              [
+                "Honesty and integrity.",
+                "Discipline and self-control.",
+                "Responsibility and accountability.",
+                "Kindness and fairness.",
+                "Patience and perseverance.",
+                "Respect for human dignity."
+              ],
+              "Our aim: To encourage consistency between personal values, decisions and actions."
+            ]
+          },
+          {
+            "title": "7. Purpose and Meaning",
+            "body": [
+              "Discovering interests, abilities and meaningful directions in life.",
+              "Learning areas:",
+              [
+                "Recognising personal strengths.",
+                "Setting realistic goals.",
+                "Developing life skills.",
+                "Education and career awareness.",
+                "Financial awareness and responsible planning.",
+                "Leadership and lifelong learning."
+              ],
+              "Our aim: To help individuals make informed choices and develop a meaningful direction in life."
+            ]
+          },
+          {
+            "title": "8. Compassion",
+            "body": [
+              "Understanding the experiences of others and responding with kindness.",
+              "Learning areas:",
+              [
+                "Empathy and understanding.",
+                "Kindness and helpfulness.",
+                "Respect for vulnerable people.",
+                "Inclusion and fairness.",
+                "Appreciation of human diversity.",
+                "Compassionate everyday behaviour."
+              ],
+              "Our aim: To develop individuals who care about the dignity and wellbeing of others."
+            ]
+          },
+          {
+            "title": "9. Service",
+            "body": [
+              "Using personal abilities and knowledge to contribute to the common good.",
+              "Learning areas:",
+              [
+                "Voluntary service.",
+                "Sharing knowledge and skills.",
+                "Community participation.",
+                "Helping others responsibly.",
+                "Teamwork and cooperation.",
+                "Environmental care."
+              ],
+              "Our aim: To transform personal development into positive contributions to society."
+            ]
+          },
+          {
+            "title": "10. Social Harmony",
+            "body": [
+              "Learning to live peacefully with people from different backgrounds and circumstances.",
+              "Learning areas:",
+              [
+                "Respect for different cultures and languages.",
+                "Understanding different beliefs and traditions.",
+                "Peaceful communication.",
+                "Non-violent conflict resolution.",
+                "Responsible citizenship.",
+                "Environmental and social responsibility."
+              ],
+              "Our aim: To encourage individuals to become responsible contributors to a peaceful and inclusive society."
+            ]
+          }
+        ],
+        "after": []
+      },
+      {
+        "title": "4. Developing Healthy Daily Habits",
+        "body": [
+          "Small Positive Actions Can Support Lifelong Growth.",
+          "Personal development becomes meaningful when knowledge is reflected in everyday habits.",
+          "LIVE IN PEACE encourages individuals to build a balanced routine that may include:"
+        ],
+        "panels": [
+          {
+            "title": "Care for Your Body",
+            "body": [
+              [
+                "Eat a balanced and varied diet.",
+                "Maintain appropriate physical activity.",
+                "Give importance to rest and sleep.",
+                "Practise personal hygiene.",
+                "Seek professional healthcare when needed."
+              ]
+            ]
+          },
+          {
+            "title": "Care for Your Mind",
+            "body": [
+              [
+                "Read and learn regularly.",
+                "Develop curiosity and critical thinking.",
+                "Take time to reflect.",
+                "Maintain healthy digital habits.",
+                "Seek appropriate support during difficult periods."
+              ]
+            ]
+          },
+          {
+            "title": "Care for Your Emotions",
+            "body": [
+              [
+                "Recognise and express feelings respectfully.",
+                "Develop healthy ways to respond to stress.",
+                "Practise patience and self-awareness.",
+                "Build supportive relationships."
+              ]
+            ]
+          },
+          {
+            "title": "Care for Your Relationships",
+            "body": [
+              [
+                "Listen attentively.",
+                "Communicate respectfully.",
+                "Honour personal boundaries.",
+                "Appreciate differences.",
+                "Resolve disagreements constructively."
+              ]
+            ]
+          },
+          {
+            "title": "Care for Your Environment",
+            "body": [
+              [
+                "Keep surroundings clean.",
+                "Avoid unnecessary waste.",
+                "Use resources responsibly.",
+                "Respect nature and living beings."
+              ]
+            ]
+          }
+        ],
+        "after": [
+          "These are educational suggestions, not rigid rules. Individuals should adapt habits to their age, abilities, health needs and circumstances."
+        ]
+      },
+      {
+        "title": "5. Building Character and Personal Responsibility",
+        "body": [
+          "What We Practise Becomes Part of Who We Are.",
+          "Character develops through repeated choices and everyday actions.",
+          "We encourage individuals to practise:",
+          [
+            "Speaking truthfully.",
+            "Keeping promises.",
+            "Taking responsibility for actions.",
+            "Respecting other people's time and dignity.",
+            "Treating everyone fairly.",
+            "Learning from mistakes.",
+            "Accepting constructive feedback.",
+            "Avoiding harmful behaviour.",
+            "Acting with integrity even when nobody is watching."
+          ],
+          "Personal responsibility does not mean blaming people for circumstances beyond their control. It means recognising the choices and actions within our influence while seeking appropriate support when needed."
+        ]
+      },
+      {
+        "title": "6. Discovering Purpose, Skills and Potential",
+        "body": [
+          "Every individual has abilities and interests that can be developed in different ways.",
+          "LIVE IN PEACE encourages personal exploration through:"
+        ],
+        "panels": [
+          {
+            "title": "Education and Knowledge",
+            "body": [
+              "Build knowledge, ask questions and continue learning throughout life."
+            ]
+          },
+          {
+            "title": "Life Skills",
+            "body": [
+              "Develop communication, problem-solving, time management, practical thinking and responsible decision-making."
+            ]
+          },
+          {
+            "title": "Career Awareness",
+            "body": [
+              "Understand different career pathways, professional opportunities, vocational skills and entrepreneurship."
+            ]
+          },
+          {
+            "title": "Financial Awareness",
+            "body": [
+              "Learn the basics of budgeting, saving, responsible spending and financial decision-making."
+            ]
+          },
+          {
+            "title": "Leadership",
+            "body": [
+              "Develop initiative, teamwork, accountability and the ability to support others."
+            ]
+          },
+          {
+            "title": "Creativity",
+            "body": [
+              "Explore art, literature, music, technology, innovation and other creative interests."
+            ]
+          }
+        ],
+        "after": [
+          "The goal is not to make everyone follow the same path. It is to help each person discover a suitable path according to their interests, abilities and circumstances."
+        ]
+      },
+      {
+        "title": "7. Managing Challenges and Seeking Support",
+        "body": [
+          "Life includes difficulties, uncertainty, change and unexpected experiences.",
+          "Personal development includes learning how to recognise challenges, respond constructively and seek help when necessary.",
+          "We encourage:",
+          [
+            "Identifying problems without unnecessary self-blame.",
+            "Breaking difficult tasks into manageable steps.",
+            "Asking trusted people for support.",
+            "Developing healthy coping strategies.",
+            "Recognising personal limits.",
+            "Seeking qualified professional support when appropriate.",
+            "Treating setbacks as opportunities to learn where possible."
+          ],
+          "Educational activities can support awareness and practical life skills, but they are not substitutes for professional mental healthcare, medical treatment or counselling."
+        ]
+      },
+      {
+        "title": "8. The Individual as Part of a Larger Human Community",
+        "body": [
+          "Personal development does not end with individual achievement.",
+          "Every person is connected to families, friends, workplaces, communities, cultures and the natural environment.",
+          "A developed individual can contribute through:",
+          [
+            "Respectful family relationships.",
+            "Responsible professional conduct.",
+            "Cooperation with colleagues and neighbours.",
+            "Voluntary community service.",
+            "Respect for different cultures and beliefs.",
+            "Environmental responsibility.",
+            "Encouraging learning and wellbeing in others."
+          ],
+          "We believe that personal growth becomes more meaningful when it also supports the wellbeing of others."
+        ]
+      },
+      {
+        "title": "9. Your Personal Development Journey",
+        "body": [
+          "LIVE IN PEACE encourages every individual to follow a simple, flexible learning pathway."
+        ],
+        "panels": [
+          {
+            "title": "STEP 1 – DISCOVER",
+            "body": [
+              "Understand your strengths, interests, values and areas for growth."
+            ]
+          },
+          {
+            "title": "STEP 2 – LEARN",
+            "body": [
+              "Gain useful knowledge and develop practical skills."
+            ]
+          },
+          {
+            "title": "STEP 3 – REFLECT",
+            "body": [
+              "Think about your experiences, decisions, habits and relationships."
+            ]
+          },
+          {
+            "title": "STEP 4 – PRACTISE",
+            "body": [
+              "Apply what you learn in everyday life."
+            ]
+          },
+          {
+            "title": "STEP 5 – IMPROVE",
+            "body": [
+              "Recognise progress, learn from challenges and continue developing."
+            ]
+          },
+          {
+            "title": "STEP 6 – CONTRIBUTE",
+            "body": [
+              "Use your knowledge, abilities and values to make a positive difference."
+            ]
+          }
+        ],
+        "after": [
+          "This journey is personal. Progress does not need to be measured against another person's achievements."
+        ]
+      },
+      {
+        "title": "10. A Simple Personal Growth Commitment",
+        "body": [
+          "Every individual can begin with small, meaningful actions.",
+          "We invite participants to consider these voluntary commitments:",
+          [
+            "I will continue learning.",
+            "I will care for my physical and emotional wellbeing.",
+            "I will treat myself and others with dignity.",
+            "I will communicate respectfully.",
+            "I will act honestly and responsibly.",
+            "I will respect differences.",
+            "I will care for nature.",
+            "I will use my abilities to help others where possible.",
+            "I will learn from my mistakes.",
+            "I will continue growing throughout life."
+          ],
+          "These commitments are personal choices, not compulsory declarations or tests of a person's worth."
+        ]
+      },
+      {
+        "title": "11. Our Guiding Belief",
+        "body": [
+          "A better humanity begins with individuals who understand themselves, care for their wellbeing, respect others and take responsibility for their actions.",
+          "You do not need to be perfect to begin.",
+          "You only need the willingness to learn, grow and take one positive step at a time.",
+          "Begin with Yourself. Grow with Others. Contribute to Humanity.",
+          "LIVE IN PEACE – Learn Peace. Live Peace. Share Peace."
+        ]
+      }
+    ]
+  },
+  "ta": {
+    "title": "தனிமனித மேம்பாடு மற்றும் சுயவளர்ச்சி",
+    "brand": "LIVE IN PEACE",
+    "motto": "அமைதியைக் கற்போம் • அமைதியாக வாழ்வோம் • அமைதியைப் பகிர்வோம்",
+    "sections": [
+      {
+        "title": "1. வளர்ச்சிப் பயணம் உங்களிடமிருந்தே தொடங்குகிறது",
+        "body": [
+          "உங்களைப் புரிந்துகொள்ளுங்கள். உங்கள் திறன்களை வளர்த்துக்கொள்ளுங்கள். நோக்கமுள்ள வாழ்க்கையை வாழுங்கள்.",
+          "சமூகத்தில் ஏற்படும் ஒவ்வொரு அர்த்தமுள்ள மாற்றமும் தனிமனித மேம்பாட்டிலிருந்தே தொடங்குகிறது.",
+          "தனது திறன்களைப் புரிந்துகொண்டு, பொறுப்புகளை உணர்ந்து, தனது நல்வாழ்வில் அக்கறை கொண்டு, பிறரை மதிக்கும் ஒருவர் சிந்தித்துச் சிறந்த முடிவுகளை எடுக்கவும் சமூகத்திற்கு நேர்மறையாகப் பங்களிக்கவும் முடியும்.",
+          "ஒவ்வொரு மனிதரும் கற்றுக்கொள்ளவும், வளரவும், தங்களின் திறன்களைக் கண்டறியவும், அர்த்தமுள்ள வாழ்க்கையை உருவாக்கவும் வாய்ப்புகளைப் பெற வேண்டும் என்று LIVE IN PEACE நம்புகிறது.",
+          "சுயவளர்ச்சி என்பது மற்றவர்களைவிட உயர்ந்தவராக மாறுவது அல்ல. நேற்றைய நம்மைவிட இன்று அதிக விழிப்புணர்வு, திறன், பொறுப்புணர்வு மற்றும் கருணை கொண்டவராக வளர்வதே அதன் உண்மையான நோக்கம்.",
+          "உங்கள் வளர்ச்சி முக்கியம். உங்கள் நல்வாழ்வு முக்கியம். உங்கள் பங்களிப்பு முக்கியம்."
+        ]
+      },
+      {
+        "title": "2. உங்களைப் புரிந்துகொள்ளுதல்",
+        "body": [
+          "சுய விழிப்புணர்வே தனிமனித மேம்பாட்டின் அடித்தளம்.",
+          "நம்மைப் புரிந்துகொள்வதன் மூலம் நமது திறன்கள், ஆர்வங்கள், உணர்வுகள், பழக்கங்கள், மதிப்புகள் மற்றும் மேம்படுத்த வேண்டிய பகுதிகளை அறிந்துகொள்ள முடியும்.",
+          "ஒவ்வொருவரும் தங்களைப் பற்றி பின்வரும் கேள்விகளைச் சிந்திக்கலாம்:",
+          [
+            "நான் யார்?",
+            "என்னுடைய பலங்கள் மற்றும் ஆர்வங்கள் என்ன?",
+            "நான் இன்னும் எவற்றைக் கற்றுக்கொள்ள வேண்டும்?",
+            "சவால்களை நான் எவ்வாறு எதிர்கொள்கிறேன்?",
+            "எனது செயல்கள் மற்றவர்களை எவ்வாறு பாதிக்கின்றன?",
+            "நான் எத்தகைய மனிதராக வளர விரும்புகிறேன்?",
+            "என்னைச் சுற்றியுள்ள உலகிற்கு எவ்வாறு நல்ல பங்களிப்பைச் செய்ய முடியும்?"
+          ],
+          "சுயபுரிதல் என்பது தொடர்ச்சியான பயணம். இதற்காக மற்றவர்களுடன் நம்மை ஒப்பிடவோ, தனிப்பட்ட சூழ்நிலைகளை வைத்து ஒருவரை மதிப்பிடவோ தேவையில்லை."
+        ]
+      },
+      {
+        "title": "3. தனிமனித மேம்பாட்டின் பத்து பரிமாணங்கள்",
+        "body": [
+          "LIVE IN PEACE மனித மேம்பாட்டுக் கட்டமைப்பின் பத்து பரிமாணங்களே எமது தனிமனித மேம்பாட்டுத் திட்டத்திற்கும் வழிகாட்டுகின்றன."
+        ],
+        "panels": [
+          {
+            "title": "1. உடல்நலம் மற்றும் உடல் நல்வாழ்வு",
+            "body": [
+              "உடலுக்கும் அன்றாட வாழ்க்கைக்கும் ஆதரவளிக்கும் ஆரோக்கியமான பழக்கங்களை வளர்த்தல்.",
+              "கற்றல் பகுதிகள்:",
+              [
+                "தனிநபர் சுகாதாரம் மற்றும் தூய்மை.",
+                "சமச்சீரான உணவு மற்றும் ஆரோக்கியமான உணவுத் தேர்வுகள்.",
+                "வழக்கமான உடற்பயிற்சி மற்றும் உடல் இயக்கம்.",
+                "தூக்கம், ஓய்வு மற்றும் அன்றாட ஒழுங்குமுறை.",
+                "நோய் தடுப்பு விழிப்புணர்வு.",
+                "தேவையானபோது தகுதியான மருத்துவ உதவியை நாடுதல்."
+              ],
+              "எமது நோக்கம்: உடல் நல்வாழ்விற்கு ஆதரவளிக்கும் அறிவார்ந்த மற்றும் பொறுப்பான தேர்வுகளை ஊக்குவித்தல்."
+            ]
+          },
+          {
+            "title": "2. மனவளர்ச்சி",
+            "body": [
+              "தெளிவாகச் சிந்திக்கவும், தொடர்ந்து கற்றுக்கொள்ளவும், பிரச்சினைகளைத் தீர்க்கவும் தேவையான திறன்களை வலுப்படுத்துதல்.",
+              "கற்றல் பகுதிகள்:",
+              [
+                "ஆர்வம் மற்றும் கவனித்தல்.",
+                "பகுத்தறிவு மற்றும் விமர்சனச் சிந்தனை.",
+                "கவனக்குவிப்பு மற்றும் கற்றல் பழக்கங்கள்.",
+                "படைப்பாற்றல் மற்றும் புதுமை.",
+                "பிரச்சினைத் தீர்வு.",
+                "தகவலறிந்த முடிவெடுத்தல்."
+              ],
+              "எமது நோக்கம்: சிந்திக்கும் திறன், அறிவு மற்றும் சுயமாகக் கற்றுக்கொள்ளும் திறன் கொண்ட மனிதர்களை உருவாக்குதல்."
+            ]
+          },
+          {
+            "title": "3. உணர்வுசார் நல்வாழ்வு",
+            "body": [
+              "உணர்வுகளைப் புரிந்துகொண்டு அன்றாட வாழ்க்கை அனுபவங்களை ஆரோக்கியமாக எதிர்கொள்ளும் திறனை வளர்த்தல்.",
+              "கற்றல் பகுதிகள்:",
+              [
+                "உணர்வுகளை அடையாளம் காணுதல்.",
+                "சுய விழிப்புணர்வு மற்றும் சுயமரியாதை.",
+                "உணர்வுகளைப் பொருத்தமாக வெளிப்படுத்துதல்.",
+                "மன அழுத்தம் மற்றும் அன்றாடச் சவால்களை எதிர்கொள்ளுதல்.",
+                "மன உறுதி மற்றும் நேர்மறையான சமாளிக்கும் திறன்கள்.",
+                "தேவையானபோது உதவியை நாடுதல்."
+              ],
+              "எமது நோக்கம்: உணர்வுகளைப் புரிந்துகொள்ளும் திறன், மன உறுதி மற்றும் உரிய உதவியை நாடும் பழக்கத்தை ஊக்குவித்தல்."
+            ]
+          },
+          {
+            "title": "4. உறவுகள்",
+            "body": [
+              "பிறருடன் மரியாதையான மற்றும் ஆதரவான உறவுகளை உருவாக்குதல்.",
+              "கற்றல் பகுதிகள்:",
+              [
+                "சிறந்த தகவல் தொடர்பு.",
+                "கவனமாகக் கேட்டுப் புரிந்துகொள்ளுதல்.",
+                "நம்பிக்கை மற்றும் பரஸ்பர மரியாதை.",
+                "தனிப்பட்ட எல்லைகள்.",
+                "ஒத்துழைப்பு மற்றும் கருத்து வேறுபாடு தீர்வு.",
+                "வேறுபாடுகளை மதித்தல்."
+              ],
+              "எமது நோக்கம்: மனித மாண்பு, புரிதல் மற்றும் மரியாதையின் அடிப்படையில் நேர்மறையான உறவுகளை வளர்த்தல்."
+            ]
+          },
+          {
+            "title": "5. குடும்பம்",
+            "body": [
+              "தனிப்பட்ட பொறுப்புகளைப் புரிந்துகொண்டு ஆதரவான குடும்ப உறவுகளுக்குப் பங்களித்தல்.",
+              "கற்றல் பகுதிகள்:",
+              [
+                "மரியாதையான குடும்ப உரையாடல்.",
+                "பரஸ்பர அக்கறை மற்றும் புரிதல்.",
+                "பொறுப்புகளைப் பகிர்ந்துகொள்ளுதல்.",
+                "குடும்ப நல்வாழ்வு மற்றும் பாதுகாப்பு.",
+                "தலைமுறைகளுக்கிடையிலான உறவுகள்.",
+                "தேவைக்கேற்ப பொறுப்பான பராமரிப்பு விழிப்புணர்வு."
+              ],
+              "எமது நோக்கம்: எந்தவகையான குடும்ப அமைப்பாக இருந்தாலும், அதில் நேர்மறையான பங்களிப்பைச் செய்ய தனிமனிதர்களை ஊக்குவித்தல்."
+            ]
+          },
+          {
+            "title": "6. நற்பண்பு",
+            "body": [
+              "அன்றாடத் தேர்வுகளுக்கும் செயல்களுக்கும் வழிகாட்டும் மதிப்புகளை வளர்த்தல்.",
+              "கற்றல் பகுதிகள்:",
+              [
+                "நேர்மை மற்றும் ஒழுக்கம்.",
+                "கட்டுப்பாடு மற்றும் சுய ஒழுக்கம்.",
+                "பொறுப்புணர்வு மற்றும் செயல்களுக்குப் பொறுப்பேற்றல்.",
+                "அன்பு மற்றும் நியாயம்.",
+                "பொறுமை மற்றும் விடாமுயற்சி.",
+                "மனித மாண்பை மதித்தல்."
+              ],
+              "எமது நோக்கம்: தனிப்பட்ட மதிப்புகள், முடிவுகள் மற்றும் செயல்களுக்கு இடையே ஒற்றுமையை வளர்த்தல்."
+            ]
+          },
+          {
+            "title": "7. வாழ்க்கை நோக்கம் மற்றும் அர்த்தம்",
+            "body": [
+              "தனிப்பட்ட ஆர்வங்கள், திறன்கள் மற்றும் வாழ்க்கையின் அர்த்தமுள்ள திசைகளைக் கண்டறிதல்.",
+              "கற்றல் பகுதிகள்:",
+              [
+                "தனிப்பட்ட திறன்களை அடையாளம் காணுதல்.",
+                "நடைமுறைக்கு ஏற்ற இலக்குகளை அமைத்தல்.",
+                "வாழ்க்கைத் திறன்களை வளர்த்தல்.",
+                "கல்வி மற்றும் தொழில் விழிப்புணர்வு.",
+                "நிதி விழிப்புணர்வு மற்றும் பொறுப்பான திட்டமிடல்.",
+                "தலைமைத்துவம் மற்றும் வாழ்நாள் கற்றல்."
+              ],
+              "எமது நோக்கம்: ஒவ்வொருவரும் தமது ஆர்வம், திறன் மற்றும் சூழ்நிலைகளுக்கு ஏற்ற வாழ்க்கைப் பாதையைத் தேர்ந்தெடுக்க உதவுதல்."
+            ]
+          },
+          {
+            "title": "8. கருணை மற்றும் பரிவு",
+            "body": [
+              "பிறரின் அனுபவங்களைப் புரிந்துகொண்டு அன்புடன் செயல்படுதல்.",
+              "கற்றல் பகுதிகள்:",
+              [
+                "பரிவு மற்றும் புரிதல்.",
+                "அன்பு மற்றும் உதவும் மனப்பான்மை.",
+                "ஆதரவு தேவைப்படுவோரை மதித்தல்.",
+                "அனைவரையும் உள்ளடக்குதல் மற்றும் நியாயம்.",
+                "மனிதர்களின் பன்முகத்தன்மையைப் பாராட்டுதல்.",
+                "அன்றாட வாழ்க்கையில் கருணையுடன் நடத்தல்."
+              ],
+              "எமது நோக்கம்: பிறரின் மாண்பு மற்றும் நல்வாழ்வில் அக்கறை கொண்ட மனிதர்களை வளர்த்தல்."
+            ]
+          },
+          {
+            "title": "9. சேவை",
+            "body": [
+              "தனிப்பட்ட திறன்களையும் அறிவையும் பொதுநலனுக்காகப் பயன்படுத்துதல்.",
+              "கற்றல் பகுதிகள்:",
+              [
+                "தன்னார்வச் சேவை.",
+                "அறிவு மற்றும் திறன்களைப் பகிர்ந்துகொள்ளுதல்.",
+                "சமூகப் பங்கேற்பு.",
+                "பொறுப்புடன் பிறருக்கு உதவுதல்.",
+                "குழுப்பணி மற்றும் ஒத்துழைப்பு.",
+                "சுற்றுச்சூழல் பாதுகாப்பு."
+              ],
+              "எமது நோக்கம்: தனிமனித மேம்பாட்டைச் சமூகத்திற்கான நேர்மறையான பங்களிப்பாக மாற்றுதல்."
+            ]
+          },
+          {
+            "title": "10. சமூக நல்லிணக்கம்",
+            "body": [
+              "வெவ்வேறு பின்னணி மற்றும் சூழ்நிலைகளைக் கொண்ட மக்களுடன் அமைதியாக வாழக் கற்றுக்கொள்ளுதல்.",
+              "கற்றல் பகுதிகள்:",
+              [
+                "வெவ்வேறு பண்பாடுகள் மற்றும் மொழிகளுக்கு மரியாதை.",
+                "பல்வேறு நம்பிக்கைகள் மற்றும் மரபுகளைப் புரிந்துகொள்ளுதல்.",
+                "அமைதியான உரையாடல்.",
+                "வன்முறையற்ற கருத்து வேறுபாடு தீர்வு.",
+                "பொறுப்பான குடிமக்கள் பங்கேற்பு.",
+                "சுற்றுச்சூழல் மற்றும் சமூகப் பொறுப்பு."
+              ],
+              "எமது நோக்கம்: அமைதியான மற்றும் அனைவரையும் உள்ளடக்கிய சமூகத்திற்கு பொறுப்புடன் பங்களிக்கும் தனிமனிதர்களை உருவாக்குதல்."
+            ]
+          }
+        ],
+        "after": []
+      },
+      {
+        "title": "4. ஆரோக்கியமான அன்றாடப் பழக்கங்களை வளர்த்தல்",
+        "body": [
+          "சிறிய நல்ல செயல்கள் வாழ்நாள் வளர்ச்சிக்கு ஆதரவளிக்கலாம்.",
+          "அறிவு அன்றாடப் பழக்கங்களில் வெளிப்படும்போதுதான் தனிமனித மேம்பாடு அர்த்தமுள்ளதாகிறது.",
+          "சமநிலையான அன்றாட வாழ்க்கை முறையை உருவாக்க LIVE IN PEACE ஊக்குவிக்கிறது."
+        ],
+        "panels": [
+          {
+            "title": "உடலைப் பாதுகாப்போம்",
+            "body": [
+              [
+                "பல்வகையான சமச்சீரான உணவை உட்கொள்வோம்.",
+                "பொருத்தமான உடல் இயக்கத்தைக் கடைப்பிடிப்போம்.",
+                "ஓய்வு மற்றும் தூக்கத்திற்கு முக்கியத்துவம் அளிப்போம்.",
+                "தனிநபர் சுகாதாரத்தைப் பேணுவோம்.",
+                "தேவையானபோது மருத்துவ நிபுணர்களின் உதவியைப் பெறுவோம்."
+              ]
+            ]
+          },
+          {
+            "title": "மனதைப் பேணுவோம்",
+            "body": [
+              [
+                "தொடர்ந்து படிப்போம், கற்போம்.",
+                "ஆர்வத்தையும் பகுத்தறிவையும் வளர்ப்போம்.",
+                "சிந்திப்பதற்கு நேரம் ஒதுக்குவோம்.",
+                "ஆரோக்கியமான டிஜிட்டல் பழக்கங்களைக் கடைப்பிடிப்போம்.",
+                "சிரமமான காலங்களில் உரிய ஆதரவை நாடுவோம்."
+              ]
+            ]
+          },
+          {
+            "title": "உணர்வுகளைப் புரிந்துகொள்வோம்",
+            "body": [
+              [
+                "உணர்வுகளை அடையாளம் கண்டு மரியாதையுடன் வெளிப்படுத்துவோம்.",
+                "மன அழுத்தத்தை எதிர்கொள்ள ஆரோக்கியமான வழிகளை வளர்ப்போம்.",
+                "பொறுமையையும் சுய விழிப்புணர்வையும் கடைப்பிடிப்போம்.",
+                "ஆதரவான உறவுகளை உருவாக்குவோம்."
+              ]
+            ]
+          },
+          {
+            "title": "உறவுகளை மதிப்போம்",
+            "body": [
+              [
+                "கவனமாகக் கேட்போம்.",
+                "மரியாதையுடன் உரையாடுவோம்.",
+                "தனிப்பட்ட எல்லைகளை மதிப்போம்.",
+                "வேறுபாடுகளைப் பாராட்டுவோம்.",
+                "கருத்து வேறுபாடுகளை ஆக்கப்பூர்வமாகத் தீர்ப்போம்."
+              ]
+            ]
+          },
+          {
+            "title": "சுற்றுச்சூழலைப் பாதுகாப்போம்",
+            "body": [
+              [
+                "சுற்றுப்புறத்தைத் தூய்மையாக வைத்திருப்போம்.",
+                "தேவையற்ற வீணாக்கத்தைத் தவிர்ப்போம்.",
+                "வளங்களைப் பொறுப்புடன் பயன்படுத்துவோம்.",
+                "இயற்கையையும் உயிரினங்களையும் மதிப்போம்."
+              ]
+            ]
+          }
+        ],
+        "after": [
+          "இவை கல்வி நோக்கத்திற்கான பரிந்துரைகள் மட்டுமே. ஒவ்வொருவரும் தங்களின் வயது, திறன், உடல்நலத் தேவைகள் மற்றும் சூழ்நிலைகளுக்கு ஏற்ப பழக்கங்களை மாற்றியமைத்துக் கொள்ளலாம்."
+        ]
+      },
+      {
+        "title": "5. நற்பண்பு மற்றும் தனிப்பட்ட பொறுப்புணர்வை வளர்த்தல்",
+        "body": [
+          "நாம் தொடர்ந்து கடைப்பிடிப்பவையே நமது குணநலனின் ஒரு பகுதியாகின்றன.",
+          "மீண்டும் மீண்டும் நாம் எடுக்கும் முடிவுகள் மற்றும் அன்றாடச் செயல்கள் மூலம் நற்பண்பு உருவாகிறது.",
+          "ஒவ்வொருவரும் பின்வருவனவற்றைக் கடைப்பிடிக்க ஊக்குவிக்கிறோம்:",
+          [
+            "உண்மையைப் பேசுதல்.",
+            "கொடுத்த வாக்குறுதிகளைக் காப்பாற்றுதல்.",
+            "தமது செயல்களுக்குப் பொறுப்பேற்றல்.",
+            "பிறரின் நேரத்தையும் மாண்பையும் மதித்தல்.",
+            "அனைவரிடமும் நியாயமாக நடந்துகொள்ளுதல்.",
+            "தவறுகளிலிருந்து கற்றுக்கொள்ளுதல்.",
+            "ஆக்கப்பூர்வமான கருத்துகளை ஏற்றுக்கொள்ளுதல்.",
+            "தீங்கு விளைவிக்கும் நடத்தைகளைத் தவிர்த்தல்.",
+            "யாரும் பார்க்காதபோதும் நேர்மையுடன் செயல்படுதல்."
+          ],
+          "தனிப்பட்ட பொறுப்புணர்வு என்பது நமது கட்டுப்பாட்டிற்கு அப்பாற்பட்ட சூழ்நிலைகளுக்காக ஒருவரைக் குற்றம் சாட்டுவது அல்ல. நம்மால் செய்யக்கூடிய தேர்வுகளையும் செயல்களையும் உணர்ந்து, தேவையானபோது உரிய ஆதரவைப் பெறுவதாகும்."
+        ]
+      },
+      {
+        "title": "6. வாழ்க்கை நோக்கம், திறன்கள் மற்றும் ஆற்றலைக் கண்டறிதல்",
+        "body": [
+          "ஒவ்வொரு மனிதரிடமும் வெவ்வேறு வகையில் வளர்க்கக்கூடிய திறன்களும் ஆர்வங்களும் உள்ளன.",
+          "பின்வரும் வழிகளில் தனிப்பட்ட வளர்ச்சியை LIVE IN PEACE ஊக்குவிக்கிறது:"
+        ],
+        "panels": [
+          {
+            "title": "கல்வி மற்றும் அறிவு",
+            "body": [
+              "அறிவை வளர்த்தல், கேள்விகள் கேட்டல் மற்றும் வாழ்நாள் முழுவதும் கற்றல்."
+            ]
+          },
+          {
+            "title": "வாழ்க்கைத் திறன்கள்",
+            "body": [
+              "தகவல் தொடர்பு, பிரச்சினைத் தீர்வு, நேர மேலாண்மை, நடைமுறைச் சிந்தனை மற்றும் பொறுப்பான முடிவெடுத்தல்."
+            ]
+          },
+          {
+            "title": "தொழில் விழிப்புணர்வு",
+            "body": [
+              "பல்வேறு தொழில் பாதைகள், தொழில்முறை வாய்ப்புகள், தொழிற்கல்வித் திறன்கள் மற்றும் தொழில்முனைவைப் புரிந்துகொள்ளுதல்."
+            ]
+          },
+          {
+            "title": "நிதி விழிப்புணர்வு",
+            "body": [
+              "வரவு செலவுத் திட்டம், சேமிப்பு, பொறுப்பான செலவினம் மற்றும் நிதி முடிவெடுத்தலின் அடிப்படைகளைக் கற்றல்."
+            ]
+          },
+          {
+            "title": "தலைமைத்துவம்",
+            "body": [
+              "முன்முயற்சி, குழு செயல்பாடு, பொறுப்புணர்வு மற்றும் பிறருக்கு ஆதரவளிக்கும் திறனை வளர்த்தல்."
+            ]
+          },
+          {
+            "title": "படைப்பாற்றல்",
+            "body": [
+              "கலை, இலக்கியம், இசை, தொழில்நுட்பம், புதுமை மற்றும் பிற படைப்பாற்றல் ஆர்வங்களை வளர்த்தல்."
+            ]
+          }
+        ],
+        "after": [
+          "அனைவரும் ஒரே பாதையைப் பின்பற்ற வேண்டும் என்பதல்ல எமது நோக்கம். ஒவ்வொருவரும் தங்களின் ஆர்வம், திறன் மற்றும் சூழ்நிலைகளுக்கு ஏற்ற பாதையைக் கண்டறிய உதவுவதே நோக்கம்."
+        ]
+      },
+      {
+        "title": "7. சவால்களை எதிர்கொள்வதும் உதவியை நாடுவதும்",
+        "body": [
+          "வாழ்க்கையில் சிரமங்கள், நிச்சயமற்ற நிலைகள், மாற்றங்கள் மற்றும் எதிர்பாராத அனுபவங்கள் ஏற்படலாம்.",
+          "சவால்களை அடையாளம் கண்டு, ஆக்கப்பூர்வமாக எதிர்கொண்டு, தேவையானபோது உதவியை நாடக் கற்றுக்கொள்வதும் தனிமனித மேம்பாட்டின் ஒரு பகுதியாகும்.",
+          "நாம் ஊக்குவிப்பவை:",
+          [
+            "தேவையற்ற சுயகுற்ற உணர்வின்றிப் பிரச்சினைகளை அடையாளம் காணுதல்.",
+            "கடினமான பணிகளைச் சிறிய படிகளாகப் பிரித்தல்.",
+            "நம்பகமானவர்களிடம் ஆதரவு நாடுதல்.",
+            "ஆரோக்கியமான சமாளிக்கும் வழிகளை வளர்த்தல்.",
+            "தனிப்பட்ட வரம்புகளை உணர்தல்.",
+            "தேவைக்கேற்ப தகுதியான நிபுணர்களின் உதவியைப் பெறுதல்.",
+            "சாத்தியமான இடங்களில் பின்னடைவுகளை கற்றலுக்கான வாய்ப்புகளாகக் கருதுதல்."
+          ],
+          "கல்விச் செயல்பாடுகள் விழிப்புணர்வுக்கும் நடைமுறை வாழ்க்கைத் திறன்களுக்கும் உதவலாம். ஆனால் அவை தொழில்முறை மனநலப் பராமரிப்பு, மருத்துவச் சிகிச்சை அல்லது ஆலோசனைக்கு மாற்றாகாது."
+        ]
+      },
+      {
+        "title": "8. பெரிய மனித சமூகத்தின் ஓர் அங்கமாகத் தனிமனிதர்",
+        "body": [
+          "தனிப்பட்ட சாதனைகளுடன் தனிமனித மேம்பாடு முடிவடைவதில்லை.",
+          "ஒவ்வொருவரும் குடும்பம், நண்பர்கள், பணியிடம், சமூகம், பண்பாடு மற்றும் இயற்கைச் சூழலுடன் தொடர்புடையவர்கள்.",
+          "வளர்ச்சியடைந்த தனிமனிதர் பின்வரும் வழிகளில் பங்களிக்க முடியும்:",
+          [
+            "மரியாதையான குடும்ப உறவுகள்.",
+            "பொறுப்பான தொழில்முறை நடத்தை.",
+            "சக பணியாளர்கள் மற்றும் அண்டை வீட்டாருடன் ஒத்துழைப்பு.",
+            "தன்னார்வச் சமூக சேவை.",
+            "வெவ்வேறு பண்பாடுகள் மற்றும் நம்பிக்கைகளுக்கு மரியாதை.",
+            "சுற்றுச்சூழல் பொறுப்புணர்வு.",
+            "பிறரின் கற்றல் மற்றும் நல்வாழ்வை ஊக்குவித்தல்."
+          ],
+          "தனிமனித வளர்ச்சி பிறரின் நல்வாழ்விற்கும் துணைபுரியும்போது அது மேலும் அர்த்தமுள்ளதாகிறது என்று நம்புகிறோம்."
+        ]
+      },
+      {
+        "title": "9. உங்கள் தனிப்பட்ட மேம்பாட்டுப் பயணம்",
+        "body": [
+          "ஒவ்வொருவரும் எளிமையான, நெகிழ்வான கற்றல் பாதையைப் பின்பற்ற LIVE IN PEACE ஊக்குவிக்கிறது."
+        ],
+        "panels": [
+          {
+            "title": "படி 1 – கண்டறிதல்",
+            "body": [
+              "உங்களின் பலங்கள், ஆர்வங்கள், மதிப்புகள் மற்றும் வளர வேண்டிய பகுதிகளைப் புரிந்துகொள்ளுங்கள்."
+            ]
+          },
+          {
+            "title": "படி 2 – கற்றல்",
+            "body": [
+              "பயனுள்ள அறிவைப் பெற்று நடைமுறைத் திறன்களை வளர்த்துக்கொள்ளுங்கள்."
+            ]
+          },
+          {
+            "title": "படி 3 – சிந்தித்தல்",
+            "body": [
+              "உங்கள் அனுபவங்கள், முடிவுகள், பழக்கங்கள் மற்றும் உறவுகளைப் பற்றி சிந்தியுங்கள்."
+            ]
+          },
+          {
+            "title": "படி 4 – நடைமுறைப்படுத்துதல்",
+            "body": [
+              "கற்றுக்கொண்டவற்றை அன்றாட வாழ்க்கையில் பயன்படுத்துங்கள்."
+            ]
+          },
+          {
+            "title": "படி 5 – மேம்படுத்துதல்",
+            "body": [
+              "முன்னேற்றத்தை உணர்ந்து, சவால்களிலிருந்து கற்றுக்கொண்டு தொடர்ந்து வளருங்கள்."
+            ]
+          },
+          {
+            "title": "படி 6 – பங்களித்தல்",
+            "body": [
+              "உங்கள் அறிவு, திறன்கள் மற்றும் நற்பண்புகளைப் பயன்படுத்தி நேர்மறையான மாற்றத்தை உருவாக்குங்கள்."
+            ]
+          }
+        ],
+        "after": [
+          "இந்தப் பயணம் தனிப்பட்டது. மற்றவர்களின் சாதனைகளுடன் ஒப்பிட்டே முன்னேற்றத்தை அளவிட வேண்டிய அவசியமில்லை."
+        ]
+      },
+      {
+        "title": "10. எளிய தனிமனித வளர்ச்சி உறுதிமொழி",
+        "body": [
+          "ஒவ்வொருவரும் சிறிய, அர்த்தமுள்ள செயல்களுடன் தொடங்கலாம்.",
+          "பின்வரும் தன்னார்வ உறுதிப்பாடுகளைச் சிந்தித்துப் பார்க்க அனைவரையும் அழைக்கிறோம்:",
+          [
+            "நான் தொடர்ந்து கற்றுக்கொள்வேன்.",
+            "எனது உடல் மற்றும் உணர்வுசார் நல்வாழ்வில் அக்கறை கொள்வேன்.",
+            "என்னையும் பிறரையும் மாண்புடன் நடத்துவேன்.",
+            "மரியாதையுடன் உரையாடுவேன்.",
+            "நேர்மையாகவும் பொறுப்புடனும் செயல்படுவேன்.",
+            "வேறுபாடுகளை மதிப்பேன்.",
+            "இயற்கையைப் பாதுகாப்பேன்.",
+            "இயன்ற இடங்களில் எனது திறன்களைப் பிறருக்கு உதவப் பயன்படுத்துவேன்.",
+            "எனது தவறுகளிலிருந்து கற்றுக்கொள்வேன்.",
+            "வாழ்நாள் முழுவதும் தொடர்ந்து வளர்வேன்."
+          ],
+          "இவை தனிப்பட்ட விருப்பத்தின் அடிப்படையிலான உறுதிப்பாடுகள் மட்டுமே. கட்டாய அறிவிப்புகளோ ஒருவரின் மதிப்பைச் சோதிக்கும் அளவுகோல்களோ அல்ல."
+        ]
+      },
+      {
+        "title": "11. எமது வழிகாட்டும் நம்பிக்கை",
+        "body": [
+          "தங்களைப் புரிந்துகொண்டு, தங்களின் நல்வாழ்வில் அக்கறை கொண்டு, பிறரை மதித்து, தங்களின் செயல்களுக்குப் பொறுப்பேற்கும் தனிமனிதர்களிடமிருந்தே சிறந்த மனிதகுலம் உருவாகிறது.",
+          "தொடங்குவதற்கு நீங்கள் முழுமையானவராக இருக்க வேண்டிய அவசியமில்லை.",
+          "கற்றுக்கொள்ளவும், வளரவும், ஒவ்வொரு முறையும் ஒரு நல்ல அடியை எடுத்து வைக்கவும் தயாராக இருந்தால் போதும்.",
+          "உங்களிடமிருந்து தொடங்குங்கள். பிறருடன் வளருங்கள். மனிதகுலத்திற்கு பங்களியுங்கள்.",
+          "LIVE IN PEACE – Learn Peace. Live Peace. Share Peace."
+        ]
+      }
+    ]
+  }
+}

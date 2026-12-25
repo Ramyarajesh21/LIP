@@ -1,0 +1,30 @@
+import { ArrowRight, BookOpen, Compass, Globe2, Leaf } from 'lucide-react';
+import { homeContent } from '../../data/homeContent.js';
+import { SectionHeading } from '../common/SectionHeading.jsx';
+import { useInView } from '../../hooks/useInView.js';
+
+export function PhilosophyProgrammes() {
+  const gridRef = useInView();
+  const programmesRef = useInView();
+  return <section className="philosophy-programmes section-pad">
+    <div ref={gridRef} className="page-container philosophy-programmes__grid stagger-reveal">
+      <aside id="philosophy" className="philosophy-panel">
+        <Leaf className="philosophy-panel__botanical" aria-hidden="true" />
+        <p className="eyebrow eyebrow--gold">OUR GUIDING PHILOSOPHY</p>
+        <ul>{homeContent.philosophy.principles.map((principle, index) => <li key={principle}><span aria-hidden="true">{[<Leaf />, <Globe2 />, <BookOpen />, <Compass />][index]}</span>{principle}</li>)}</ul>
+        <p className="philosophy-panel__description">{homeContent.philosophy.description}</p>
+      </aside>
+      <div id="programmes" className="programmes-panel">
+        <SectionHeading eyebrow="OUR LEARNING PROGRAMMES" title="Our Programmes" animateTitle />
+        <div ref={programmesRef} className="programme-grid stagger-reveal">
+          {homeContent.programmes.map((programme) => {
+            return <article className="programme-card" key={programme.title}>
+              <div className="programme-image-wrapper"><img className="programme-card__image" src={`/assets/images/home/${programme.image}`} alt={programme.alt} width={programme.width} height={programme.height} loading="lazy" decoding="async" style={{ objectPosition: programme.position }} /></div>
+              <div className="programme-card__body"><h3>{programme.title}</h3><span className="programme-card__arrow" aria-hidden="true"><ArrowRight size={17} /></span></div>
+            </article>;
+          })}
+        </div>
+      </div>
+    </div>
+  </section>;
+}

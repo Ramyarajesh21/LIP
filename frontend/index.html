@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Prevent the browser from restoring the previous offset before React renders.
+      if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+        const previousMode = history.scrollRestoration;
+        history.scrollRestoration = 'manual';
+        if (location.hash) {
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        window.addEventListener('pageshow', () => {
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            history.scrollRestoration = previousMode;
+          });
+        }, { once: true });
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Promoting lifelong human development through education, wellbeing, values, family relationships and community participation." />
+    <meta name="theme-color" content="#17324D" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="LIVE IN PEACE GLOBAL | Learn Peace · Live Peace · Share Peace" />
+    <meta property="og:description" content="Promoting lifelong human development through education, wellbeing, values, family relationships and community participation." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="LIVE IN PEACE GLOBAL | Learn Peace · Live Peace · Share Peace" />
+    <meta name="twitter:description" content="Promoting lifelong human development through education, wellbeing, values, family relationships and community participation." />
+    <link rel="icon" href="/assets/logos/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/assets/logos/favicon-32.png" sizes="32x32" />
+    <title>LIVE IN PEACE GLOBAL | Learn Peace · Live Peace · Share Peace</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+

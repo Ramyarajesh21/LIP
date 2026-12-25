@@ -1,0 +1,7 @@
+# Frontend
+
+React 19.3.1, React DOM 19.3.1, React Router DOM 7.18.8, Vite 7.3.8, `@vitejs/plugin-react` 5.1.4 and Lucide React 1.94.0 are pinned to exact versions in `package.json` and `package-lock.json`.
+
+Vite 7's documented Node requirement is Node 20.19+ or 22.12+; this workspace was scaffolded with Node 26.13.1. Vite and the React plugin use JavaScript/JSX. The homepage is the only route. Editable copy is in `src/data/homeContent.js`, design tokens are in `src/styles/tokens.css`, and layout styles are shared global CSS with a CSS Module page boundary.
+
+Run with `npm.cmd run dev` and build with `npm.cmd run build` from this directory. Vite's documented Vite 7 module config loader is used because the default temporary config bundle under `node_modules/.vite-temp` returned `EPERM` on this Windows machine. Vite's optional dependency pre-bundling is disabled because its cache folder under `node_modules/.vite` also returned `EPERM`; the current dependencies are ESM and the dev server serves their modules directly. Build output is written to `frontend/build/`; the prior `dist/` output folder rejects writes in this workspace. The homepage copy guide requests Inter for English; CSS uses Inter first in the system font stack, but the designated `public/assets/fonts/` folder rejected writes, so no local Inter file is bundled. Images for the reference hero and section photography were not present as standalone approved assets. `public/assets/images/home/` is reserved for the approved originals when supplied.
