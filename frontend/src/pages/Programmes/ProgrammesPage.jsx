@@ -62,7 +62,7 @@ function ProgrammeGroup({ group, tamil }) {
                   <h3>{tamil ? card.taTitle : title}</h3>
                   <p>{tamil ? card.taDescription : card.description}</p>
                 </div>
-                {slug === 'schools' || slug === 'teachers' || slug === 'healthcare' ? (
+                {slug === 'youth' || slug === 'schools' || slug === 'teachers' || slug === 'healthcare' ? (
                   <Link to={target} className={s.pending} style={{ cursor: 'pointer' }}>
                     Explore Programme <ArrowRight size={17} aria-hidden="true" />
                   </Link>

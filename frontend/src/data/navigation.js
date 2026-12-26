@@ -141,18 +141,13 @@ export const navigation = [
         page: 22,
       },
       {
-        label: 'Get Involved',
-        href: '/get-involved',
-        page: 23,
-      },
-      {
         label: 'Partnerships',
         href: '/get-involved/partnerships',
         page: 18,
       },
       {
         label: 'Recognition, Awards & Certification',
-        href: '/get-involved/recognition',
+        href: '/recognition-awards-certification/',
         page: 19,
       },
     ],
@@ -162,11 +157,6 @@ export const navigation = [
     label: 'Learning Centre',
     href: '/learning-centre',
     children: [
-      {
-        label: 'Learning Centre & Knowledge Library',
-        href: '/learning-centre',
-        page: 20,
-      },
       {
         label: 'Learning Resources',
         href: '/learning-centre#learning-resources',
@@ -207,17 +197,5 @@ export const navigation = [
   {
     label: 'Contact',
     href: '/contact',
-    children: [
-      {
-        label: 'Contact & Enquiry',
-        href: '/contact',
-        page: 26,
-      },
-      {
-        label: 'FAQ',
-        href: '/contact/faq',
-        page: 27,
-      },
-    ],
   },
 ];

@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react';
+import { YouthPage } from './pages/Programmes/YouthPage.jsx';
 import { HomePage } from './pages/Home/HomePage.jsx';
 import { SchoolsPage } from './pages/Programmes/Schools/SchoolsPage.jsx';
 import { TeachersPage } from './pages/Programmes/TeachersPage.jsx';
@@ -16,6 +18,22 @@ import { Governance } from './pages/About/sections/Governance.jsx';
 import { Impact } from './pages/About/sections/Impact.jsx';
 import { CorporatesPage } from './pages/Programmes/CorporatesPage.jsx';
 import { CommunitiesPage } from './pages/Programmes/CommunitiesPage.jsx';
+import { ClubPage } from './pages/Programmes/ClubPage.jsx';
+import { EducatorPage } from './pages/Programmes/EducatorPage.jsx';
+import { VolunteerNetworkPage } from './pages/Programmes/VolunteerNetworkPage.jsx';
+import { PartnershipsPage } from './pages/GetInvolved/PartnershipsPage.jsx';
+import { MembershipPage } from './pages/GetInvolved/MembershipPage.jsx';
+import { ContactPage } from './pages/Contact/ContactPage.jsx';
+import { GetInvolvedPage } from './pages/GetInvolved/GetInvolvedPage.jsx';
+const RecognitionPage = lazy(() => import('./pages/GetInvolved/RecognitionPage.jsx').then((module) => ({ default: module.RecognitionPage })));
+
+function RecognitionPageRoute() {
+  return (
+    <Suspense fallback={<main className="recognition-loading" role="status">Loading recognition page...</main>}>
+      <RecognitionPage />
+    </Suspense>
+  );
+}
 
 export default function App() {
   return (
@@ -26,7 +44,35 @@ export default function App() {
         <Route path="/programmes/teachers" element={<TeachersPage />} />
         <Route path="/programmes/healthcare-professionals" element={<HealthcareProfessionalsPreview />} />
         <Route path="/programmes/corporates" element={<CorporatesPage />} />
+        <Route path="/programmes/youth" element={<YouthPage />} />
         <Route path="/programmes/communities" element={<CommunitiesPage />} />
+        <Route path="/programmes/clubs" element={<ClubPage />} />
+        <Route path="/live-in-peace-club" element={<ClubPage />} />
+        <Route path="/programmes/educators" element={<EducatorPage />} />
+        <Route path="/live-in-peace-educator" element={<EducatorPage />} />
+        <Route path="/get-involved/partnerships" element={<PartnershipsPage />} />
+        <Route path="/recognition-awards-certification" element={<RecognitionPageRoute />} />
+        <Route path="/recognition-awards-certification/" element={<RecognitionPageRoute />} />
+        <Route path="/get-involved/recognition" element={<RecognitionPageRoute />} />
+        <Route path="/get-involved/recognition/" element={<RecognitionPageRoute />} />
+        <Route path="/ta/recognition-awards-certification" element={<RecognitionPageRoute />} />
+        <Route path="/ta/recognition-awards-certification/" element={<RecognitionPageRoute />} />
+        <Route path="/partnerships" element={<PartnershipsPage />} />
+        <Route path="/get-involved" element={<GetInvolvedPage />} />
+        <Route path="/get-involved/" element={<GetInvolvedPage />} />
+        <Route path="/ta/get-involved" element={<GetInvolvedPage />} />
+        <Route path="/ta/get-involved/" element={<GetInvolvedPage />} />
+        <Route path="/get-involved/membership" element={<MembershipPage />} />
+        <Route path="/join-membership" element={<MembershipPage />} />
+        <Route path="/join-membership/" element={<MembershipPage />} />
+        <Route path="/ta/join-membership" element={<MembershipPage />} />
+        <Route path="/ta/join-membership/" element={<MembershipPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/contact/" element={<ContactPage />} />
+        <Route path="/ta/contact" element={<ContactPage />} />
+        <Route path="/ta/contact/" element={<ContactPage />} />
+        <Route path="/programmes/volunteers" element={<VolunteerNetworkPage />} />
+        <Route path="/volunteer-network" element={<VolunteerNetworkPage />} />
         <Route path="/preview/healthcare-professionals" element={<HealthcareProfessionalsPreview />} />
         <Route path="/programmes" element={<ProgrammesPage />} />
         <Route path="/about" element={<AboutPage />} />

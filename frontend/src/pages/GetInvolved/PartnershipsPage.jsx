@@ -1,0 +1,90 @@
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { ArrowRight, Building2, Check, Compass, FileText, Globe2, HandHeart, Heart, HeartPulse, Landmark, Leaf, LockKeyhole, MessageCircle, Network, Scale, ShieldCheck, Sprout, Target, UsersRound, BookOpen, GraduationCap, Eye, BadgeCheck, ClipboardList, Lightbulb } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
+import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
+import { partnershipContent } from './partnershipContent.js';
+import s from './PartnershipsPage.module.css';
+
+const base='/assets/images/Get involved/Partnership/';
+const objectiveIcons=[GraduationCap,HeartPulse,UsersRound,Target,HandHeart,Leaf,BookOpen,Globe2];
+const principleIcons=[Network,Heart,UsersRound,Compass,Eye,BadgeCheck,ShieldCheck,LockKeyhole,BookOpen,HandHeart];
+const requirementIcons=[Building2,Target,Heart,UsersRound,ShieldCheck,Eye,Check,Scale];
+const journeyIcons=[MessageCircle,Eye,UsersRound,FileText,BadgeCheck,FileText,Compass,ClipboardList];
+const governanceIcons=[[ShieldCheck,UsersRound,BookOpen,MegaphoneSafe],[LockKeyhole,Eye,Check,ShieldCheck,LockKeyhole],[FileText,ClipboardList,Eye,Target],[Landmark,LockKeyhole,BadgeCheck]];
+const impactIcons=[Network,Building2,BookOpen,UsersRound,HandHeart,UsersRound,HeartPulse,Leaf,MessageCircle,Lightbulb];
+
+function MegaphoneSafe(props){return <ShieldCheck {...props}/>;}
+function Photo({file,alt='',className='',eager=false,position}){return <img className={className} src={base+file} alt={alt} loading={eager?'eager':'lazy'} fetchPriority={eager?'high':'auto'} decoding="async" style={position?{objectPosition:position}:undefined}/>;}
+function Heading({title,intro,eyebrow}){return <header className={s.heading}>{eyebrow&&<p className={s.eyebrow}>{eyebrow}</p>}<h2>{title}</h2>{intro&&<p>{intro}</p>}</header>;}
+function Checks({items,icons=[]}){return <ul className={s.checks}>{items.map((item,i)=>{const Icon=icons[i]||Check;return <li key={`${i}-${item}`}><Icon aria-hidden="true"/>{item}</li>;})}</ul>;}
+
+export function PartnershipsPage(){
+ const [language,setLanguage]=useState('en');
+ const [formStatus,setFormStatus]=useState('');
+ const c=partnershipContent[language];
+ const {key,hash}=useLocation();
+ useLayoutEffect(()=>{if(!hash)window.scrollTo({top:0,left:0,behavior:'instant'});},[key,hash]);
+ useEffect(()=>{
+  const prevTitle=document.title,prevLang=document.documentElement.lang;
+  const tags=['meta[name="description"]','meta[property="og:title"]','meta[property="og:description"]'].map(selector=>document.querySelector(selector));
+  const prevValues=tags.map(tag=>tag?.content);
+  document.title=c.title;document.documentElement.lang=c.lang;
+  tags[0]?.setAttribute('content',c.description);tags[1]?.setAttribute('content',c.title);tags[2]?.setAttribute('content',c.description);
+  setFormStatus('');
+  return()=>{document.title=prevTitle;document.documentElement.lang=prevLang;tags.forEach((tag,i)=>{if(tag&&prevValues[i])tag.setAttribute('content',prevValues[i]);});};
+ },[c]);
+ const labels=c.formLabels;
+ const handleSubmit=event=>{event.preventDefault();setFormStatus(labels.unavailable);};
+ return <div className={s.shell} lang={c.lang}>
+  <a className="skip-link" href="#partnership-main">{language==='ta'?'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்':'Skip to main content'}</a>
+  <SiteHeader language={language} onLanguageChange={setLanguage}/>
+  <main className={s.page} id="partnership-main">
+   <section className={s.hero} aria-labelledby="partnership-title"><Photo file="corporate.jpg" alt="Professionals from different backgrounds discussing a shared collaboration" className={s.heroImage} eager position="center 48%"/><div className={s.heroOverlay}/><div className={s.heroInner}><p className={s.heroEyebrow}>LIVE IN PEACE · {language==='ta'?'கூட்டாண்மைகள்':'Partnerships'}</p><h1 id="partnership-title">{c.heroTitle}</h1><span className={s.goldRule}/><p className={s.heroLead}>{c.heroLead}</p><p>{c.heroBody}</p><p>{c.heroMore}</p><p>{c.heroEnd}</p><div className={s.actions}><a className={s.goldButton} href="#partnership-enquiry">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton} href="#opportunities">{c.actions[1]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton} href="#partnership-enquiry">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></a></div></div><div className={s.heroEdge}/></section>
+
+   <section className={`${s.section} ${s.ivory}`}><div className={s.container}><Heading title={c.whyTitle} intro={c.whyIntro}/><div className={s.objectives}>{c.objectives.map((item,i)=>{const Icon=objectiveIcons[i];return <article key={item}><Icon aria-hidden="true"/><p>{item}</p></article>;})}</div></div></section>
+
+   <section className={s.section}><div className={s.container}><Heading title={c.eligibleTitle} intro={c.eligibleIntro}/><div className={s.organisationGrid}>{c.organisations.map(([title,body,file])=><article key={title}><Photo file={file} alt="Illustrative photograph of an organisation relevant to partnership"/><div><h3>{title}</h3><p>{body}</p></div></article>)}</div><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.eligibilityNotice}</p></div></section>
+
+   <section className={`${s.section} ${s.greenWash}`}><div className={s.container}><Heading title={c.principlesTitle} intro={c.principlesIntro}/><div className={s.principleGrid}>{c.principles.map(([title,body],i)=>{const Icon=principleIcons[i];return <article key={title}><span><Icon aria-hidden="true"/></span><h3>{title}</h3><p>{body}</p></article>;})}</div></div></section>
+
+   <section className={`${s.section} ${s.ivory}`} id="opportunities"><div className={s.container}><Heading title={c.typesTitle} intro={c.typesIntro}/><div className={s.typeGrid}>{c.types.map(([title,description,items,file])=><article key={title}><div className={s.typePhoto}><Photo file={file} alt=""/></div><div className={s.typeBody}><h3>{title}</h3><p>{description}</p><Checks items={items}/>{c.typeNotes.includes('These activities are educational and do not replace professional medical services.')&&title===c.types[1][0]&&<p className={s.smallNote}>{c.typeNotes[0]}</p>}</div></article>)}</div></div></section>
+
+   <section className={s.section}><div className={s.container}><Heading title={c.requirementsTitle} intro={c.requirementsIntro}/><div className={s.requirements}>{c.requirements.map((item,i)=>{const Icon=requirementIcons[i];return <article key={item}><Icon aria-hidden="true"/><p>{item}</p></article>;})}</div><p className={s.note}>{c.requirementsEnd}</p></div></section>
+
+   <section className={`${s.section} ${s.greenWash}`}><div className={s.container}><Heading title={c.journeyTitle} intro={c.journeyIntro}/><ol className={s.journey}>{c.journey.map(([title,body],i)=>{const Icon=journeyIcons[i];return <li key={title}><span className={s.journeyNumber}>{i+1}</span><Icon aria-hidden="true"/><h3>{title}</h3><p>{body}</p></li>;})}</ol><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.eligibilityNotice}</p></div></section>
+
+   <section className={s.section}><div className={s.container}><Heading title={c.rolesTitle}/><div className={s.roleColumns}><article className={s.lipPanel}><h3><Sprout aria-hidden="true"/>LIVE IN PEACE</h3><Checks items={c.lipRoles}/></article><article className={s.partnerPanel}><h3><UsersRound aria-hidden="true"/>{c.partnerLabel}</h3><Checks items={c.partnerRoles}/></article></div><p className={s.note}>{c.rolesEnd}</p></div></section>
+
+   <section className={`${s.section} ${s.ivory}`}><div className={`${s.container} ${s.mouGrid}`}><div><Heading title={c.mouTitle} intro={c.mouIntro}/><Photo file="mou-agreement.jpg" alt="People reviewing and signing a generic written agreement" className={s.mouPhoto}/></div><div className={s.mouCopy}><h3>{c.mouLead}</h3><Checks items={c.mouItems}/><p className={s.notice}><Scale aria-hidden="true"/>{c.mouEnd}</p></div></div></section>
+
+   <section className={`${s.section} ${s.greenWash}`}><div className={s.container}><Heading title={c.governanceTitle} intro={c.governanceIntro}/><div className={s.governanceGrid}>{c.governance.map(([title,items],i)=><article key={title}><span><ShieldCheck aria-hidden="true"/></span><h3>{title}</h3><Checks items={items} icons={governanceIcons[i]}/></article>)}</div></div></section>
+
+   <section className={s.section}><div className={s.container}><Heading title={c.impactTitle} intro={c.impactIntro}/><div className={s.impactGrid}>{c.indicators.map((item,i)=>{const Icon=impactIcons[i];return <article key={item}><Icon aria-hidden="true"/><h3>{item}</h3></article>;})}</div><p className={s.note}>{c.impactEnd}</p></div></section>
+
+   <section className={`${s.section} ${s.formSection}`} id="partnership-enquiry"><div className={s.container}><Heading title={c.formTitle} intro={c.formIntro}/><p className={s.formStatus}><ShieldCheck aria-hidden="true"/>{c.formStatus}</p>{c.formTranslationsDraft&&<p className={s.translationNote}>{c.formTranslationsDraft}</p>}
+    <form className={s.form} onSubmit={handleSubmit} noValidate>
+     <label>{labels.org}<input name="organisation" autoComplete="organization"/></label>
+     <label>{labels.type}<select name="organisationType" defaultValue=""><option value="">—</option>{c.formTypes.map(item=><option key={item}>{item}</option>)}</select></label>
+     <label>{labels.country}<input name="country" autoComplete="country-name"/></label>
+     <label>{labels.region}<input name="region" autoComplete="address-level1"/></label>
+     <label>{labels.city}<input name="city" autoComplete="address-level2"/></label>
+     <label>{labels.website}<input name="website" type="url" autoComplete="url"/></label>
+     <label>{labels.person}<input name="contactPerson" autoComplete="name"/></label>
+     <label>{labels.designation}<input name="designation" autoComplete="organization-title"/></label>
+     <label>{labels.email}<input name="email" type="email" autoComplete="email"/></label>
+     <label>{labels.phone}<input name="phone" type="tel" autoComplete="tel"/></label>
+     <label>{labels.area}<select name="partnershipArea" defaultValue=""><option value="">—</option>{c.formAreas.map(item=><option key={item}>{item}</option>)}</select></label>
+     <label className={s.fullField}>{labels.brief}<textarea name="brief" rows="4"/></label>
+     <label className={s.fullField}>{labels.support}<textarea name="expectedSupport" rows="3"/></label>
+     <label className={`${s.fullField} ${s.fileField}`}>{labels.documents}<input type="file" disabled aria-describedby="upload-unavailable"/><small id="upload-unavailable">{c.uploadStatus}</small></label>
+     <label className={`${s.fullField} ${s.consent}`}><input type="checkbox" name="privacyConsent"/><span>{labels.consent}</span></label>
+     <div className={s.formFooter}><button className={s.goldButton} type="submit">{labels.submit}<ArrowRight size={16} aria-hidden="true"/></button>{formStatus&&<p role="status" className={s.submitStatus}>{formStatus}</p>}</div>
+    </form>
+    <p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.draftNotice}</p>
+   </div></section>
+
+   <section className={s.closing}><Photo file="closing-cta.jpg" alt="Community members standing together at sunrise"/><div className={s.closingShade}/><div className={s.closingContent}><p className={s.heroEyebrow}>A SHARED COMMITMENT</p><h2>{c.closingTitle}</h2><h3>{c.closingBody}</h3><p>{c.closingText}</p><p>{c.closingMore}</p><strong>{c.closingLine}</strong><div className={s.actions}><a className={s.goldButton} href="#partnership-enquiry">{c.closingActions[0]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton} href="#partnership-enquiry">{c.closingActions[1]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton} href="#partnership-enquiry">{c.closingActions[2]}<ArrowRight size={16} aria-hidden="true"/></a></div></div></section>
+  </main><SiteFooter/>
+ </div>;
+}

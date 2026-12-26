@@ -31,7 +31,12 @@ const existingRoutes = new Set([
   '/human-development/lifelong-journey', '/human-development/individuals',
   '/human-development/families', '/programmes/schools', '/programmes/teachers',
   '/programmes/corporates',
-  '/programmes/communities',
+  '/programmes/communities', '/programmes/youth',
+  '/programmes/clubs', '/live-in-peace-club', '/programmes/educators', '/live-in-peace-educator',
+  '/programmes/volunteers', '/volunteer-network',
+  '/get-involved/partnerships', '/partnerships',
+  '/get-involved/membership', '/join-membership', '/join-membership/', '/ta/join-membership', '/ta/join-membership/',
+  '/recognition-awards-certification/', '/get-involved/recognition', '/get-involved/recognition/', '/ta/recognition-awards-certification', '/ta/recognition-awards-certification/',
   '/programmes/healthcare-professionals',
 ]);
 const navigationTarget = child => directPageRoutes.has(child.href)

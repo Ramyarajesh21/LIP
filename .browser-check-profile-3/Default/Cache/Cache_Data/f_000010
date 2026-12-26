@@ -1,0 +1,283 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/pages/About/sections/Governance.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=c555e418"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+var _s = $RefreshSig$();
+import __vite__cjsImport1_react from "/node_modules/.vite/deps/react.js?v=c555e418"; const useState = __vite__cjsImport1_react["useState"];
+import { Languages, ShieldCheck, Users, ChevronDown } from "/node_modules/.vite/deps/lucide-react.js?v=c555e418";
+import content from "/src/data/governanceContent.json?import";
+import { useInView } from "/src/hooks/useInView.js";
+import s from "/src/pages/About/sections/Governance.module.css";
+const paragraphs = (lines) => lines.map((line) => /* @__PURE__ */ jsxDEV("p", { children: line }, line, false, {
+  fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+  lineNumber: 7,
+  columnNumber: 51
+}, this));
+export function Governance() {
+  _s();
+  const [lang, setLang] = useState("en");
+  const ref = useInView();
+  const commitmentRef = useInView();
+  const structureRef = useInView();
+  const policiesRef = useInView();
+  const faqRef = useInView();
+  const promiseRef = useInView();
+  const c = content[lang];
+  const tamil = lang === "ta";
+  return /* @__PURE__ */ jsxDEV("section", { className: s.section, id: "transparency-governance", lang, "aria-labelledby": "transparency-governance-title", children: /* @__PURE__ */ jsxDEV("div", { className: s.inner, children: [
+    /* @__PURE__ */ jsxDEV("header", { ref, className: "stagger-reveal", children: [
+      /* @__PURE__ */ jsxDEV("button", { type: "button", lang: tamil ? "en" : "ta", onClick: () => setLang(tamil ? "en" : "ta"), children: [
+        /* @__PURE__ */ jsxDEV(Languages, { size: 18, "aria-hidden": "true" }, void 0, false, {
+          fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+          lineNumber: 25,
+          columnNumber: 13
+        }, this),
+        tamil ? "English" : "தமிழ்"
+      ] }, void 0, true, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 24,
+        columnNumber: 11
+      }, this),
+      /* @__PURE__ */ jsxDEV("h2", { id: "transparency-governance-title", children: c.title }, void 0, false, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 27,
+        columnNumber: 11
+      }, this),
+      /* @__PURE__ */ jsxDEV("h3", { children: c.hero[1] }, void 0, false, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 28,
+        columnNumber: 11
+      }, this),
+      paragraphs(c.hero.slice(2))
+    ] }, void 0, true, {
+      fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+      lineNumber: 23,
+      columnNumber: 9
+    }, this),
+    /* @__PURE__ */ jsxDEV("article", { ref: commitmentRef, className: `${s.commitment} stagger-reveal`, children: [
+      /* @__PURE__ */ jsxDEV(ShieldCheck, { "aria-hidden": "true" }, void 0, false, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 32,
+        columnNumber: 11
+      }, this),
+      /* @__PURE__ */ jsxDEV("h3", { children: c.commitment[0] }, void 0, false, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 33,
+        columnNumber: 11
+      }, this),
+      paragraphs(c.commitment.slice(1, 3)),
+      /* @__PURE__ */ jsxDEV("ul", { children: c.commitment.slice(3, -1).map((line) => /* @__PURE__ */ jsxDEV("li", { children: line }, line, false, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 35,
+        columnNumber: 56
+      }, this)) }, void 0, false, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 35,
+        columnNumber: 11
+      }, this),
+      /* @__PURE__ */ jsxDEV("p", { children: c.commitment.at(-1) }, void 0, false, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 36,
+        columnNumber: 11
+      }, this)
+    ] }, void 0, true, {
+      fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+      lineNumber: 31,
+      columnNumber: 9
+    }, this),
+    /* @__PURE__ */ jsxDEV("h3", { children: c.principles[0] }, void 0, false, {
+      fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+      lineNumber: 38,
+      columnNumber: 9
+    }, this),
+    /* @__PURE__ */ jsxDEV("p", { children: c.principles[1] }, void 0, false, {
+      fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+      lineNumber: 39,
+      columnNumber: 9
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { ref: structureRef, className: `${s.grid} stagger-reveal`, children: c.principles.slice(2).map((line) => {
+      const split = line.indexOf(":") + 1;
+      return /* @__PURE__ */ jsxDEV("article", { children: [
+        /* @__PURE__ */ jsxDEV(ShieldCheck, { "aria-hidden": "true" }, void 0, false, {
+          fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+          lineNumber: 43,
+          columnNumber: 40
+        }, this),
+        /* @__PURE__ */ jsxDEV("p", { children: [
+          /* @__PURE__ */ jsxDEV("strong", { children: line.slice(0, split) }, void 0, false, {
+            fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+            lineNumber: 43,
+            columnNumber: 77
+          }, this),
+          line.slice(split)
+        ] }, void 0, true, {
+          fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+          lineNumber: 43,
+          columnNumber: 74
+        }, this)
+      ] }, line, true, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 43,
+        columnNumber: 20
+      }, this);
+    }) }, void 0, false, {
+      fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+      lineNumber: 40,
+      columnNumber: 9
+    }, this),
+    /* @__PURE__ */ jsxDEV("h3", { children: c.structure[0] }, void 0, false, {
+      fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+      lineNumber: 46,
+      columnNumber: 9
+    }, this),
+    paragraphs(c.structure.slice(1, 3)),
+    /* @__PURE__ */ jsxDEV("div", { className: s.grid, children: c.structure.slice(3, 13).map(
+      (title, i) => i % 2 === 0 && /* @__PURE__ */ jsxDEV("article", { children: [
+        /* @__PURE__ */ jsxDEV(Users, { "aria-hidden": "true" }, void 0, false, {
+          fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+          lineNumber: 50,
+          columnNumber: 32
+        }, this),
+        /* @__PURE__ */ jsxDEV("h4", { children: title }, void 0, false, {
+          fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+          lineNumber: 50,
+          columnNumber: 60
+        }, this),
+        /* @__PURE__ */ jsxDEV("p", { children: c.structure[i + 4] }, void 0, false, {
+          fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+          lineNumber: 50,
+          columnNumber: 76
+        }, this)
+      ] }, title, true, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 50,
+        columnNumber: 11
+      }, this)
+    ) }, void 0, false, {
+      fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+      lineNumber: 48,
+      columnNumber: 9
+    }, this),
+    /* @__PURE__ */ jsxDEV("aside", { children: paragraphs(c.structure.slice(13)) }, void 0, false, {
+      fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+      lineNumber: 53,
+      columnNumber: 9
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { ref: policiesRef, className: "stagger-reveal", children: c.policies.map(
+      ([title, ...lines]) => /* @__PURE__ */ jsxDEV("details", { children: [
+        /* @__PURE__ */ jsxDEV("summary", { children: [
+          /* @__PURE__ */ jsxDEV("h3", { children: title }, void 0, false, {
+            fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+            lineNumber: 56,
+            columnNumber: 22
+          }, this),
+          /* @__PURE__ */ jsxDEV(ChevronDown, { "aria-hidden": "true" }, void 0, false, {
+            fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+            lineNumber: 56,
+            columnNumber: 38
+          }, this)
+        ] }, void 0, true, {
+          fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+          lineNumber: 56,
+          columnNumber: 13
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { children: paragraphs(lines) }, void 0, false, {
+          fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+          lineNumber: 57,
+          columnNumber: 13
+        }, this)
+      ] }, title, true, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 55,
+        columnNumber: 11
+      }, this)
+    ) }, void 0, false, {
+      fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+      lineNumber: 54,
+      columnNumber: 9
+    }, this),
+    /* @__PURE__ */ jsxDEV("h3", { children: c.faq[0] }, void 0, false, {
+      fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+      lineNumber: 60,
+      columnNumber: 9
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { ref: faqRef, className: "stagger-reveal", children: c.faq.slice(1).map((item) => {
+      const [question, ...answer] = item.split("\n");
+      return /* @__PURE__ */ jsxDEV("details", { name: "governance-faq", children: [
+        /* @__PURE__ */ jsxDEV("summary", { children: [
+          question,
+          /* @__PURE__ */ jsxDEV(ChevronDown, { "aria-hidden": "true" }, void 0, false, {
+            fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+            lineNumber: 65,
+            columnNumber: 34
+          }, this)
+        ] }, void 0, true, {
+          fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+          lineNumber: 65,
+          columnNumber: 15
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { children: paragraphs(answer) }, void 0, false, {
+          fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+          lineNumber: 66,
+          columnNumber: 15
+        }, this)
+      ] }, question, true, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 64,
+        columnNumber: 15
+      }, this);
+    }) }, void 0, false, {
+      fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+      lineNumber: 61,
+      columnNumber: 9
+    }, this),
+    /* @__PURE__ */ jsxDEV("div", { ref: promiseRef, className: `${s.promise} stagger-reveal`, children: [
+      /* @__PURE__ */ jsxDEV("h3", { children: c.promise[0] }, void 0, false, {
+        fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+        lineNumber: 71,
+        columnNumber: 11
+      }, this),
+      paragraphs(c.promise.slice(1))
+    ] }, void 0, true, {
+      fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+      lineNumber: 70,
+      columnNumber: 9
+    }, this)
+  ] }, void 0, true, {
+    fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+    lineNumber: 22,
+    columnNumber: 7
+  }, this) }, void 0, false, {
+    fileName: "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx",
+    lineNumber: 21,
+    columnNumber: 5
+  }, this);
+}
+_s(Governance, "1r4TZ/h+YiT54kuVS3CP2MpKtM4=", false, function() {
+  return [useInView, useInView, useInView, useInView, useInView, useInView];
+});
+_c = Governance;
+var _c;
+$RefreshReg$(_c, "Governance");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) {
+  return RefreshRuntime.register(type, "E:/Projects/LIP/frontend/src/pages/About/sections/Governance.jsx " + id);
+}
+function $RefreshSig$() {
+  return RefreshRuntime.createSignatureFunctionForTransform();
+}
+
+//# sourceMappingURL=data:application/json;base64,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O0FBQUEsZUFBcUQ7QUFBQSxRQUNyRCx1QkFBQyxTQUFLaEMscUJBQVdpQyxNQUFNLEtBQXZCO0FBQUE7QUFBQTtBQUFBO0FBQUEsZUFBeUI7QUFBQSxXQUZiRCxVQUFkO0FBQUE7QUFBQTtBQUFBO0FBQUEsYUFHQTtBQUFBLElBRUosQ0FBQyxLQVJEO0FBQUE7QUFBQTtBQUFBO0FBQUEsV0FRRztBQUFBLElBQ0gsdUJBQUMsU0FBSSxLQUFLbkIsWUFBWSxXQUFXLEdBQUdkLEVBQUVtQyxPQUFPLG1CQUMzQztBQUFBLDZCQUFDLFFBQUlwQixZQUFFb0IsUUFBUSxDQUFDLEtBQWhCO0FBQUE7QUFBQTtBQUFBO0FBQUEsYUFBa0I7QUFBQSxNQUNqQmxDLFdBQVdjLEVBQUVvQixRQUFRZCxNQUFNLENBQUMsQ0FBQztBQUFBLFNBRmhDO0FBQUE7QUFBQTtBQUFBO0FBQUEsV0FHQTtBQUFBLE9BbkRGO0FBQUE7QUFBQTtBQUFBO0FBQUEsU0FvREEsS0FyREY7QUFBQTtBQUFBO0FBQUE7QUFBQSxTQXNEQTtBQUVKO0FBQUNmLEdBcEVlRCxZQUFVO0FBQUEsVUFFWk4sV0FDVUEsV0FDREEsV0FDREEsV0FDTEEsV0FDSUEsU0FBUztBQUFBO0FBQUEsS0FQZE07QUFBVSxJQUFBK0I7QUFBQSxhQUFBQSxJQUFBIiwibmFtZXMiOlsidXNlU3RhdGUiLCJMYW5ndWFnZXMiLCJTaGllbGRDaGVjayIsIlVzZXJzIiwiQ2hldnJvbkRvd24iLCJjb250ZW50IiwidXNlSW5WaWV3IiwicyIsInBhcmFncmFwaHMiLCJsaW5lcyIsIm1hcCIsImxpbmUiLCJHb3Zlcm5hbmNlIiwiX3MiLCJsYW5nIiwic2V0TGFuZyIsInJlZiIsImNvbW1pdG1lbnRSZWYiLCJzdHJ1Y3R1cmVSZWYiLCJwb2xpY2llc1JlZiIsImZhcVJlZiIsInByb21pc2VSZWYiLCJjIiwidGFtaWwiLCJzZWN0aW9uIiwiaW5uZXIiLCJ0aXRsZSIsImhlcm8iLCJzbGljZSIsImNvbW1pdG1lbnQiLCJhdCIsInByaW5jaXBsZXMiLCJncmlkIiwic3BsaXQiLCJpbmRleE9mIiwic3RydWN0dXJlIiwiaSIsInBvbGljaWVzIiwiZmFxIiwiaXRlbSIsInF1ZXN0aW9uIiwiYW5zd2VyIiwicHJvbWlzZSIsIl9jIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIkdvdmVybmFuY2UuanN4Il0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB7IHVzZVN0YXRlIH0gZnJvbSAncmVhY3QnO1xuaW1wb3J0IHsgTGFuZ3VhZ2VzLCBTaGllbGRDaGVjaywgVXNlcnMsIENoZXZyb25Eb3duIH0gZnJvbSAnbHVjaWRlLXJlYWN0JztcbmltcG9ydCBjb250ZW50IGZyb20gJy4uLy4uLy4uL2RhdGEvZ292ZXJuYW5jZUNvbnRlbnQuanNvbic7XG5pbXBvcnQgeyB1c2VJblZpZXcgfSBmcm9tICcuLi8uLi8uLi9ob29rcy91c2VJblZpZXcuanMnO1xuaW1wb3J0IHMgZnJvbSAnLi9Hb3Zlcm5hbmNlLm1vZHVsZS5jc3MnO1xuXG5jb25zdCBwYXJhZ3JhcGhzID0gbGluZXMgPT4gbGluZXMubWFwKGxpbmUgPT4gPHAga2V5PXtsaW5lfT57bGluZX08L3A+KTtcblxuZXhwb3J0IGZ1bmN0aW9uIEdvdmVybmFuY2UoKSB7XG4gIGNvbnN0IFtsYW5nLCBzZXRMYW5nXSA9IHVzZVN0YXRlKCdlbicpO1xuICBjb25zdCByZWYgPSB1c2VJblZpZXcoKTtcbiAgY29uc3QgY29tbWl0bWVudFJlZiA9IHVzZUluVmlldygpO1xuICBjb25zdCBzdHJ1Y3R1cmVSZWYgPSB1c2VJblZpZXcoKTtcbiAgY29uc3QgcG9saWNpZXNSZWYgPSB1c2VJblZpZXcoKTtcbiAgY29uc3QgZmFxUmVmID0gdXNlSW5WaWV3KCk7XG4gIGNvbnN0IHByb21pc2VSZWYgPSB1c2VJblZpZXcoKTtcbiAgY29uc3QgYyA9IGNvbnRlbnRbbGFuZ107XG4gIGNvbnN0IHRhbWlsID0gbGFuZyA9PT0gJ3RhJztcbiAgXG4gIHJldHVybiAoXG4gICAgPHNlY3Rpb24gY2xhc3NOYW1lPXtzLnNlY3Rpb259IGlkPVwidHJhbnNwYXJlbmN5LWdvdmVybmFuY2VcIiBsYW5nPXtsYW5nfSBhcmlhLWxhYmVsbGVkYnk9XCJ0cmFuc3BhcmVuY3ktZ292ZXJuYW5jZS10aXRsZVwiPlxuICAgICAgPGRpdiBjbGFzc05hbWU9e3MuaW5uZXJ9PlxuICAgICAgICA8aGVhZGVyIHJlZj17cmVmfSBjbGFzc05hbWU9XCJzdGFnZ2VyLXJldmVhbFwiPlxuICAgICAgICAgIDxidXR0b24gdHlwZT1cImJ1dHRvblwiIGxhbmc9e3RhbWlsID8gJ2VuJyA6ICd0YSd9IG9uQ2xpY2s9eygpID0+IHNldExhbmcodGFtaWwgPyAnZW4nIDogJ3RhJyl9PlxuICAgICAgICAgICAgPExhbmd1YWdlcyBzaXplPXsxOH0gYXJpYS1oaWRkZW49XCJ0cnVlXCIgLz57dGFtaWwgPyAnRW5nbGlzaCcgOiAn4K6k4K6u4K6/4K604K+NJ31cbiAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICA8aDIgaWQ9XCJ0cmFuc3BhcmVuY3ktZ292ZXJuYW5jZS10aXRsZVwiPntjLnRpdGxlfTwvaDI+XG4gICAgICAgICAgPGgzPntjLmhlcm9bMV19PC9oMz5cbiAgICAgICAgICB7cGFyYWdyYXBocyhjLmhlcm8uc2xpY2UoMikpfVxuICAgICAgICA8L2hlYWRlcj5cbiAgICAgICAgPGFydGljbGUgcmVmPXtjb21taXRtZW50UmVmfSBjbGFzc05hbWU9e2Ake3MuY29tbWl0bWVudH0gc3RhZ2dlci1yZXZlYWxgfT5cbiAgICAgICAgICA8U2hpZWxkQ2hlY2sgYXJpYS1oaWRkZW49XCJ0cnVlXCIgLz5cbiAgICAgICAgICA8aDM+e2MuY29tbWl0bWVudFswXX08L2gzPlxuICAgICAgICAgIHtwYXJhZ3JhcGhzKGMuY29tbWl0bWVudC5zbGljZSgxLCAzKSl9XG4gICAgICAgICAgPHVsPntjLmNvbW1pdG1lbnQuc2xpY2UoMywgLTEpLm1hcChsaW5lID0+IDxsaSBrZXk9e2xpbmV9PntsaW5lfTwvbGk+KX08L3VsPlxuICAgICAgICAgIDxwPntjLmNvbW1pdG1lbnQuYXQoLTEpfTwvcD5cbiAgICAgICAgPC9hcnRpY2xlPlxuICAgICAgICA8aDM+e2MucHJpbmNpcGxlc1swXX08L2gzPlxuICAgICAgICA8cD57Yy5wcmluY2lwbGVzWzFdfTwvcD5cbiAgICAgICAgPGRpdiByZWY9e3N0cnVjdHVyZVJlZn0gY2xhc3NOYW1lPXtgJHtzLmdyaWR9IHN0YWdnZXItcmV2ZWFsYH0+XG4gICAgICAgICAge2MucHJpbmNpcGxlcy5zbGljZSgyKS5tYXAobGluZSA9PiB7XG4gICAgICAgICAgICBjb25zdCBzcGxpdCA9IGxpbmUuaW5kZXhPZignOicpICsgMTtcbiAgICAgICAgICAgIHJldHVybiA8YXJ0aWNsZSBrZXk9e2xpbmV9PjxTaGllbGRDaGVjayBhcmlhLWhpZGRlbj1cInRydWVcIiAvPjxwPjxzdHJvbmc+e2xpbmUuc2xpY2UoMCwgc3BsaXQpfTwvc3Ryb25nPntsaW5lLnNsaWNlKHNwbGl0KX08L3A+PC9hcnRpY2xlPjtcbiAgICAgICAgICB9KX1cbiAgICAgICAgPC9kaXY+XG4gICAgICAgIDxoMz57Yy5zdHJ1Y3R1cmVbMF19PC9oMz5cbiAgICAgICAge3BhcmFncmFwaHMoYy5zdHJ1Y3R1cmUuc2xpY2UoMSwgMykpfVxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT17cy5ncmlkfT5cbiAgICAgICAgICB7Yy5zdHJ1Y3R1cmUuc2xpY2UoMywgMTMpLm1hcCgodGl0bGUsIGkpID0+IGkgJSAyID09PSAwICYmIChcbiAgICAgICAgICAgIDxhcnRpY2xlIGtleT17dGl0bGV9PjxVc2VycyBhcmlhLWhpZGRlbj1cInRydWVcIiAvPjxoND57dGl0bGV9PC9oND48cD57Yy5zdHJ1Y3R1cmVbaSArIDRdfTwvcD48L2FydGljbGU+XG4gICAgICAgICAgKSl9XG4gICAgICAgIDwvZGl2PlxuICAgICAgICA8YXNpZGU+e3BhcmFncmFwaHMoYy5zdHJ1Y3R1cmUuc2xpY2UoMTMpKX08L2FzaWRlPlxuICAgICAgICA8ZGl2IHJlZj17cG9saWNpZXNSZWZ9IGNsYXNzTmFtZT1cInN0YWdnZXItcmV2ZWFsXCI+e2MucG9saWNpZXMubWFwKChbdGl0bGUsIC4uLmxpbmVzXSkgPT4gKFxuICAgICAgICAgIDxkZXRhaWxzIGtleT17dGl0bGV9PlxuICAgICAgICAgICAgPHN1bW1hcnk+PGgzPnt0aXRsZX08L2gzPjxDaGV2cm9uRG93biBhcmlhLWhpZGRlbj1cInRydWVcIiAvPjwvc3VtbWFyeT5cbiAgICAgICAgICAgIDxkaXY+e3BhcmFncmFwaHMobGluZXMpfTwvZGl2PlxuICAgICAgICAgIDwvZGV0YWlscz5cbiAgICAgICAgKSl9PC9kaXY+XG4gICAgICAgIDxoMz57Yy5mYXFbMF19PC9oMz5cbiAgICAgICAgPGRpdiByZWY9e2ZhcVJlZn0gY2xhc3NOYW1lPVwic3RhZ2dlci1yZXZlYWxcIj57Yy5mYXEuc2xpY2UoMSkubWFwKGl0ZW0gPT4ge1xuICAgICAgICAgIGNvbnN0IFtxdWVzdGlvbiwgLi4uYW5zd2VyXSA9IGl0ZW0uc3BsaXQoJ1xcbicpO1xuICAgICAgICAgIHJldHVybiAoXG4gICAgICAgICAgICA8ZGV0YWlscyBrZXk9e3F1ZXN0aW9ufSBuYW1lPVwiZ292ZXJuYW5jZS1mYXFcIj5cbiAgICAgICAgICAgICAgPHN1bW1hcnk+e3F1ZXN0aW9ufTxDaGV2cm9uRG93biBhcmlhLWhpZGRlbj1cInRydWVcIiAvPjwvc3VtbWFyeT5cbiAgICAgICAgICAgICAgPGRpdj57cGFyYWdyYXBocyhhbnN3ZXIpfTwvZGl2PlxuICAgICAgICAgICAgPC9kZXRhaWxzPlxuICAgICAgICAgICk7XG4gICAgICAgIH0pfTwvZGl2PlxuICAgICAgICA8ZGl2IHJlZj17cHJvbWlzZVJlZn0gY2xhc3NOYW1lPXtgJHtzLnByb21pc2V9IHN0YWdnZXItcmV2ZWFsYH0+XG4gICAgICAgICAgPGgzPntjLnByb21pc2VbMF19PC9oMz5cbiAgICAgICAgICB7cGFyYWdyYXBocyhjLnByb21pc2Uuc2xpY2UoMSkpfVxuICAgICAgICA8L2Rpdj5cbiAgICAgIDwvZGl2PlxuICAgIDwvc2VjdGlvbj5cbiAgKTtcbn1cbiJdLCJmaWxlIjoiRTovUHJvamVjdHMvTElQL2Zyb250ZW5kL3NyYy9wYWdlcy9BYm91dC9zZWN0aW9ucy9Hb3Zlcm5hbmNlLmpzeCJ9
