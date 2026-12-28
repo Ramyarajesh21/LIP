@@ -1,9 +1,11 @@
+import { useLocale, LocaleAnchor } from '../../locale.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Brain, Heart, HandHeart, Users, Leaf, GraduationCap, Handshake, Globe2, UserRound, Accessibility, HeartPulse, Home, Sprout, CheckCircle2, Lightbulb, Compass, BriefcaseBusiness, Pause, Play, Building2 } from 'lucide-react';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
 import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
 import styles from './AboutPage.module.css';
-import aboutContent from '../../data/aboutContent.json';
+import tamilContent from '../../data/aboutContent.ta.json';
+import englishContent from '../../data/aboutContent.json';
 import { AboutDetails } from './AboutDetails.jsx';
 import { useLocation } from 'react-router-dom';
 import { useInView } from '../../hooks/useInView.js';
@@ -12,18 +14,14 @@ const values = [
   ['Human Dignity', Users], ['Peace & Non-violence', Leaf], ['Compassion & Empathy', Heart], ['Integrity & Honesty', Handshake], ['Respect & Inclusion', Accessibility],
   ['Health & Wellbeing', HeartPulse], ['Knowledge & Lifelong Learning', BookOpen], ['Family & Social Responsibility', Home], ['Environmental Responsibility', Sprout], ['Service & Cooperation', HandHeart],
 ];
-const valueDetails = aboutContent.visionMission[4].lines.slice(1).filter((_, i) => i % 2 === 1);
-const missionAims = aboutContent.visionMission[1].lines.slice(3);
 const missionIcons = [Brain, HeartPulse, Heart, Home, Compass, Heart, BookOpen, Leaf, Lightbulb, Sprout, HandHeart, Globe2];
 const approaches = [['Inclusive Education', GraduationCap], ['Practical Learning', BookOpen], ['Lifelong Development', Sprout], ['Family & Community Participation', Users], ['Responsible Action', Globe2]];
-const commitments = aboutContent.visionMission[5].lines.slice(1);
 const journey = [
   ['Healthy Individuals', 'Healthy Individuals.jpg', 'Wellbeing and growth for every person.'],
   ['Harmonious Families', 'Harmonious Families.jpg', 'Care, respect and responsibility at home.'],
   ['Responsible Communities', 'Responsible Communities.jpg', 'People learning, serving and growing together.'],
   ['Peaceful Humanity', 'Peaceful Humanity.jpg', 'A shared future shaped by peace and dignity.'],
 ];
-const standStatements = ['Healthy individuals build stronger families.','Understanding families support responsible generations.','Meaningful education develops capable and compassionate people.','Responsible workplaces contribute to human wellbeing.','Caring communities create opportunities for everyone.','Respect for nature supports a sustainable future.','Peaceful cooperation strengthens humanity.'];
 const standIcons = [HeartPulse, Users, GraduationCap, BriefcaseBusiness, HandHeart, Sprout, Handshake];
 const invitationAudiences = [['Individuals', UserRound], ['Families', Users], ['Students', GraduationCap], ['Teachers & Educators', BookOpen], ['Healthcare Professionals', HeartPulse], ['Institutions & Organisations', Building2], ['Volunteers & Well-wishers', HandHeart]];
 
@@ -35,7 +33,7 @@ function SectionTitle({ label, title, light = false }) {
   return <div className={`${styles.sectionTitle} ${light ? styles.light : ''}`}><p className={styles.eyebrow}>{label}</p><h2>{title}</h2></div>;
 }
 
-function MissionSlider() {
+function MissionSlider({ missionAims }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [transition, setTransition] = useState(null);
   const [hovered, setHovered] = useState(false);
@@ -79,7 +77,8 @@ function MissionSlider() {
     </>}
   </div></section>;
 }
-function StandSlider() {
+function StandSlider({ section }) {
+  const standStatements = section.lines.slice(1, 8);
   const [activeIndex, setActiveIndex] = useState(0);
   const [transition, setTransition] = useState(null);
   const [hovered, setHovered] = useState(false);
@@ -112,7 +111,7 @@ function StandSlider() {
     const Icon = standIcons[index];
     return <div key={`${index}-${phase}`} className={`${styles.aboutStandContent} ${phase === 'incoming' ? styles.aboutStandIncoming : phase === 'outgoing' ? styles.aboutStandOutgoing : ''}`} aria-hidden={phase === 'outgoing'}><span className={styles.aboutStandNumber}>{String(index + 1).padStart(2, '0')}</span><span className={styles.aboutStandIcon}><Icon aria-hidden="true"/></span><p>{standStatements[index]}</p></div>;
   };
-  return <div className={styles.aboutStandSlider} aria-label="What We Stand For">
+  return <div className={styles.aboutStandSlider} aria-label={section.title}>
     {reducedMotion ? <ol className={styles.aboutStandReducedList}>{standStatements.map((statement, index) => <li key={statement}><span>{String(index + 1).padStart(2, '0')}</span>{statement}</li>)}</ol> : <>
       <div className={styles.aboutStandCard} tabIndex={0} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocusWithin(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocusWithin(false); }} aria-live="polite">
         <div className={styles.aboutStandViewport}>{transition ? <>{renderPoint(transition.from, 'outgoing')}{renderPoint(transition.to, 'incoming')}</> : renderPoint(activeIndex, 'current')}</div>
@@ -123,6 +122,12 @@ function StandSlider() {
   </div>;
 }
 export function AboutPage() {
+  const { language } = useLocale();
+  const tamil = language === 'ta';
+  const aboutContent = tamil ? tamilContent : englishContent;
+  const valueDetails = aboutContent.visionMission[4].lines.slice(1).filter((_, i) => i % 2 === 1);
+  const missionAims = aboutContent.visionMission[1].lines.slice(3);
+  const commitments = aboutContent.visionMission[5].lines.slice(1);
 
 const { hash, key } = useLocation();
 
@@ -154,7 +159,6 @@ useEffect(() => {
   useEffect(() => {
     const oldTitle = document.title;
     document.title = 'About Us | LIVE IN PEACE GLOBAL';
-    document.documentElement.lang = 'en';
     return () => { document.title = oldTitle; };
   }, []);
   return <div className={styles.page} id="about-top">
@@ -164,9 +168,9 @@ useEffect(() => {
       <section className={styles.hero} aria-labelledby="about-hero-title">
         <div className={`${styles.heroInner} hero-entrance`}>
           <p className={styles.heroEyebrow}>About LIVE IN PEACE</p>
-          <h1 id="about-hero-title">Building a Better Humanity <em>Begins With Us.</em></h1>
+          <h1 id="about-hero-title">{tamil ? <>மனிதகுலத்தின் சிறந்த எதிர்காலம் நம்மிடமிருந்தே <em>தொடங்குகிறது!</em></> : <>Building a Better Humanity <em>Begins With Us.</em></>}</h1>
           <p className={styles.heroTagline}>Learn Peace <span>•</span> Live Peace <span>•</span> Share Peace</p>
-          <div className={styles.heroActions}><a className={styles.goldButton} href="#purpose">Explore Our Purpose <ArrowRight size={18}/></a><a className={styles.outlineButton} href="/#join">Join LIVE IN PEACE <ArrowRight size={17}/></a></div>
+          <div className={styles.heroActions}><a className={styles.goldButton} href="#purpose">Explore Our Purpose <ArrowRight size={18}/></a><LocaleAnchor className={styles.outlineButton} href="/#join">Join LIVE IN PEACE <ArrowRight size={17}/></LocaleAnchor></div>
         </div>
       </section>
 
@@ -181,24 +185,24 @@ useEffect(() => {
   className={styles.why}
   id="why-live-in-peace"
 >
-        <div className={styles.container}><SectionTitle label="Why LIVE IN PEACE?" title="Peaceful living grows through every part of life"/><div className={styles.restoredCopy}>{aboutContent.why[0].lines.map(line => <p key={line}>{line}</p>)}</div>
+        <div className={styles.container}><SectionTitle label={tamil ? 'ஏன் LIVE IN PEACE?' : 'Why LIVE IN PEACE?'} title="Peaceful living grows through every part of life"/><div className={styles.restoredCopy}>{aboutContent.why[0].lines.map(line => <p key={line}>{line}</p>)}</div>
           <div className={styles.journey}>{journey.map(([title, image, text], i) => <Reveal className={styles.journeyItem} key={title}><article className={styles.journeyCard}><div className={styles.journeyImage}><img src={asset(image)} alt="" loading="lazy" width="2121" height="1414" /></div><div className={styles.journeyText}><h3>{title}</h3><p>{text}</p></div></article>{i < journey.length - 1 && <ArrowRight className={styles.journeyArrow} aria-hidden="true"/>}</Reveal>)}</div>
         </div>
       </section>
 
-      <AboutDetails />
+      <AboutDetails tamil={tamil} content={aboutContent} />
 
-      <section className={styles.vision} id="vision"><div className={styles.visionStatement}><p className={styles.eyebrow}>Our Vision</p><h2>One Humanity.<br/>One Shared Future.</h2>{aboutContent.visionMission[0].lines.slice(1).map(line => <p key={line}>{line}</p>)}</div><div className={styles.mission}><p className={styles.eyebrow}>Our Mission</p><h2>Making Human Development a Lifelong Learning Journey</h2><p>{aboutContent.visionMission[1].lines[1]}</p></div></section>
+      <section className={styles.vision} id="vision"><div className={styles.visionStatement}><p className={styles.eyebrow}>{aboutContent.visionMission[0].title}</p><h2>{tamil ? aboutContent.visionMission[0].lines[0] : <>One Humanity.<br/>One Shared Future.</>}</h2>{aboutContent.visionMission[0].lines.slice(1).map(line => <p key={line}>{line}</p>)}</div><div className={styles.mission}><p className={styles.eyebrow}>{aboutContent.visionMission[1].title}</p><h2>{tamil ? aboutContent.visionMission[1].lines[0] : 'Making Human Development a Lifelong Learning Journey'}</h2><p>{aboutContent.visionMission[1].lines[1]}</p></div></section>
 
-      <MissionSlider />
+      <MissionSlider missionAims={missionAims} />
 
-      <section className={styles.purpose} aria-labelledby="about-purpose-title"><div className={styles.purposeInner}><p className={styles.eyebrow}>Our Purpose</p><h2 id="about-purpose-title">Education for a meaningful, healthy and peaceful life</h2><div className={styles.purposeDivider} aria-hidden="true"><span/><Leaf/><span/></div><Reveal className={styles.purposePanel}><div className={styles.purposeRow}><span className={styles.purposeIcon}><BookOpen aria-hidden="true"/></span><p>{aboutContent.visionMission[2].lines[0]}</p></div><div className={styles.purposeRow}><span className={styles.purposeIcon}><Sprout aria-hidden="true"/></span><p>{aboutContent.visionMission[2].lines[1]}</p></div><div className={styles.purposeRow}><span className={styles.purposeIcon}><Globe2 aria-hidden="true"/></span><p>{aboutContent.visionMission[2].lines[2]}</p></div></Reveal></div></section>
+      <section className={styles.purpose} aria-labelledby="about-purpose-title"><div className={styles.purposeInner}><p className={styles.eyebrow}>{aboutContent.visionMission[2].title}</p><h2 id="about-purpose-title">Education for a meaningful, healthy and peaceful life</h2><div className={styles.purposeDivider} aria-hidden="true"><span/><Leaf/><span/></div><Reveal className={styles.purposePanel}><div className={styles.purposeRow}><span className={styles.purposeIcon}><BookOpen aria-hidden="true"/></span><p>{aboutContent.visionMission[2].lines[0]}</p></div><div className={styles.purposeRow}><span className={styles.purposeIcon}><Sprout aria-hidden="true"/></span><p>{aboutContent.visionMission[2].lines[1]}</p></div><div className={styles.purposeRow}><span className={styles.purposeIcon}><Globe2 aria-hidden="true"/></span><p>{aboutContent.visionMission[2].lines[2]}</p></div></Reveal></div></section>
 
-      <section className={styles.valuesSection}><div className={styles.container}><SectionTitle label="Our Core Values" title="Values that guide how we live and learn"/><p className={styles.valuesIntro}>These values guide our thinking, learning, decisions, relationships and actions.</p><div className={styles.valueGrid}>{values.map(([name, Icon], index) => <Reveal key={name}><article className={styles.valueCard}><Icon aria-hidden="true"/><h3>{aboutContent.visionMission[4].lines[1 + index * 2].replace(/^\d+\. /, "")}</h3><p>{valueDetails[index]}</p></article></Reveal>)}</div></div></section>
+      <section className={styles.valuesSection}><div className={styles.container}><SectionTitle label={aboutContent.visionMission[4].title} title="Values that guide how we live and learn"/><p className={styles.valuesIntro}>These values guide our thinking, learning, decisions, relationships and actions.</p><div className={styles.valueGrid}>{values.map(([name, Icon], index) => <Reveal key={name}><article className={styles.valueCard}><Icon aria-hidden="true"/><h3>{aboutContent.visionMission[4].lines[1 + index * 2].replace(/^\d+\. /, "")}</h3><p>{valueDetails[index]}</p></article></Reveal>)}</div></div></section>
 
       <section className={styles.philosophy}>
         <div className={`${styles.philosophyImage} ${styles.philosophyTemple}`}><img src={asset('Tamil Heritage.jpg')} alt="Tamil heritage temple" loading="lazy" width="1280" height="850" /></div>
-        <div className={styles.philosophyShade}><p className={styles.eyebrow}>Our Guiding Philosophy</p><h2>Rooted in Tamil Heritage. Enriched by Indian Wisdom.<br className={styles.desktopBreak}/> Guided by Modern Knowledge. Dedicated to Humanity.</h2></div>
+        <div className={styles.philosophyShade}><p className={styles.eyebrow}>{aboutContent.visionMission[3].title}</p><h2>Rooted in Tamil Heritage. Enriched by Indian Wisdom.<br className={styles.desktopBreak}/> Guided by Modern Knowledge. Dedicated to Humanity.</h2></div>
         <div className={`${styles.philosophyImage} ${styles.philosophyBooks}`}><img src={asset('Knowledge & Wisdom.jpg')} alt="Books representing knowledge and wisdom" loading="lazy" width="1200" height="747" /></div>
       </section>
 
@@ -206,9 +210,9 @@ useEffect(() => {
 
       <section className={styles.approach} style={{ backgroundImage: `linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)),url("${asset('Knowledge & Wisdom.jpg')}")` }}><div className={styles.container}><SectionTitle label="Our Approach" title="Learning that leads to meaningful action"/><div className={styles.approachGrid}>{approaches.map(([name, Icon]) => <Reveal key={name}><article className={styles.approachCard}><Icon aria-hidden="true"/><h3>{name}</h3></article></Reveal>)}</div></div></section>
 
-      <section className={styles.commitments} id="commitment"><div className={styles.container}><SectionTitle label="Our Commitments" title="A responsible foundation for participation"/><div className={styles.commitmentGrid}>{commitments.map((item) => <p key={item}><CheckCircle2 aria-hidden="true"/>{item}</p>)}</div></div></section>
+      <section className={styles.commitments} id="commitment"><div className={styles.container}><SectionTitle label={aboutContent.visionMission[5].title} title="A responsible foundation for participation"/><div className={styles.commitmentGrid}>{commitments.map((item) => <p key={item}><CheckCircle2 aria-hidden="true"/>{item}</p>)}</div></div></section>
 
-      <section className={styles.invitation}><div className={styles.invitationInner}><p className={styles.eyebrow}>What We Stand For</p><h2>A healthier, kinder and more peaceful world grows together</h2><StandSlider/><p className={styles.collective}>{aboutContent.visionMission[6].lines.at(-1)}</p><div className={styles.invitationCall}><h3>A universal invitation</h3><div className={styles.invitationDivider} aria-hidden="true"><span/><Leaf/><span/></div><Reveal className={styles.invitationRibbon}>
+      <section className={styles.invitation}><div className={styles.invitationInner}><p className={styles.eyebrow}>{aboutContent.visionMission[6].title}</p><h2>A healthier, kinder and more peaceful world grows together</h2><StandSlider section={aboutContent.visionMission[6]} /><p className={styles.collective}>{aboutContent.visionMission[6].lines.at(-1)}</p><div className={styles.invitationCall}><h3>A universal invitation</h3><div className={styles.invitationDivider} aria-hidden="true"><span/><Leaf/><span/></div><Reveal className={styles.invitationRibbon}>
   <svg className={styles.invitationRibbonLine} viewBox="0 0 1120 64" preserveAspectRatio="none" aria-hidden="true">
     <path d="M80 32 Q160 16 240 32 T400 32 T560 32 T720 32 T880 32 T1040 32"/>
     <path className={styles.invitationRibbonGlint} d="M80 32 Q160 16 240 32 T400 32 T560 32 T720 32 T880 32 T1040 32"/>
@@ -223,7 +227,7 @@ useEffect(() => {
   </div>
 </Reveal><Reveal className={styles.invitationEditorial}><div>{aboutContent.visionMission[7].lines.slice(0,3).map(line => <p key={line}>{line}</p>)}</div></Reveal><Reveal className={styles.invitationQuote}><span aria-hidden="true">“</span><blockquote>A peaceful world is not built by words alone. It grows through the knowledge we share, the values we practise, the people we respect and the positive actions we take every day.</blockquote><span aria-hidden="true">”</span></Reveal></div></div></section>
 
-      <section className={styles.cta} id="join"><div className={styles.ctaInner}><div className={styles.ctaIntro}><p className={styles.eyebrow}>Be Part of the Movement</p><h2>A Better Future Is a Shared Responsibility</h2></div><div className={styles.ctaCards}>{[['Become a Member', UserRound], ['Volunteer', HandHeart], ['Become an Educator', GraduationCap], ['Partner With Us', Handshake]].map(([label, Icon]) => <a key={label} href="/#join" className={styles.ctaCard}><Icon aria-hidden="true"/><span>{label}</span><ArrowRight className={styles.ctaArrow} aria-hidden="true"/></a>)}</div></div></section>
+      <section className={styles.cta} id="join"><div className={styles.ctaInner}><div className={styles.ctaIntro}><p className={styles.eyebrow}>Be Part of the Movement</p><h2>A Better Future Is a Shared Responsibility</h2></div><div className={styles.ctaCards}>{[['Become a Member', UserRound], ['Volunteer', HandHeart], ['Become an Educator', GraduationCap], ['Partner With Us', Handshake]].map(([label, Icon]) => <LocaleAnchor key={label} href="/#join" className={styles.ctaCard}><Icon aria-hidden="true"/><span>{label}</span><ArrowRight className={styles.ctaArrow} aria-hidden="true"/></LocaleAnchor>)}</div></div></section>
     </main>
     <SiteFooter />
   </div>;

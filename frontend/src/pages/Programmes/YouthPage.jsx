@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from 'react';
+import { useLocale, LocaleAnchor } from '../../locale.jsx';
+﻿import { useEffect } from 'react';
 import { ArrowRight, Sprout, HeartPulse, Heart, HandHeart, Users, BookOpen, Coins, Briefcase, Cpu, Globe, Compass, MessageCircle, ShieldCheck, GraduationCap, Lightbulb, CheckCircle, PenLine, Target, Leaf, Flag } from 'lucide-react';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
 import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
@@ -59,12 +60,12 @@ function Cards({ items, photos, symbols }) {
 
 function Actions({ labels }) {
   return <div className={s.actions}>{labels.map((label,i) =>
-    <a key={label} href={'#' + (i === 3 ? 'partner' : roles[i])}>{label}<ArrowRight size={16} aria-hidden="true" /></a>
+    <LocaleAnchor key={label} href={'#' + (i === 3 ? 'partner' : roles[i])}>{label}<ArrowRight size={16} aria-hidden="true" /></LocaleAnchor>
   )}</div>;
 }
 
 export function YouthPage() {
-  const [language,setLanguage] = useState('en');
+  const { language } = useLocale();
   const ta = language === 'ta';
   const { seo, hero, actions, why, framework, programmes: courses, knowledge, club, model, participants, partners, measurement, commitment, closing } = content[language];
 
@@ -85,7 +86,7 @@ export function YouthPage() {
 
   return <>
     <a className="skip-link" href="#youth">{ta ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
-    <SiteHeader language={language} onLanguageChange={setLanguage} />
+    <SiteHeader />
     <main className={s.page} lang={language} id="youth">
       <section className={s.hero}>
         <Photo hero name="Hero-image" alt={ta ? 'இளம் மாணவர்கள்' : 'Young students looking ahead together'} />
@@ -113,7 +114,7 @@ export function YouthPage() {
         )}</div>
       </Section>
       <Section className={s.split} title={club.title} intro={club.intro[0]} note={club.note}>
-        <Photo name="liveinpeace club.png" />
+        <Photo name="Live-in-peace-club/liveinpeace club.png" />
         <p>{club.intro[1]}</p><h3>{club.intro[2]}</h3>
         <List items={club.items} symbols={[BookOpen,MessageCircle,Briefcase,Users,HeartPulse,Leaf,HandHeart,Lightbulb,Globe]} />
       </Section>

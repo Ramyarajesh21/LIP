@@ -20,7 +20,7 @@ const participationIcons = [
   Handshake,
 ];
 
-export function CommunitySections() {
+export function CommunitySections({ tamil }) {
   const clubsRef = useInView();
   const educatorsRef = useInView();
   const commitmentsRef = useInView();
@@ -30,8 +30,8 @@ export function CommunitySections() {
   return <>
     <section className="community-band">
       <div ref={clubsRef} className="page-container community-band__inner stagger-reveal">
-        <div id="clubs"><p className="eyebrow eyebrow--gold">LIVE IN PEACE CLUBS</p><h2>{homeContent.clubs.title}</h2><p>{homeContent.clubs.description}</p></div>
-        <a className="button button--outline-light" href="#join">Join LIVE IN PEACE <ArrowRight size={17} aria-hidden="true" /></a>
+        <div id="clubs"><p className="eyebrow eyebrow--gold">{tamil ? 'LIVE IN PEACE கழகங்கள்' : 'LIVE IN PEACE CLUBS'}</p><h2>{homeContent.clubs.title}</h2><p>{homeContent.clubs.description}</p></div>
+        <a className="button button--outline-light" href="#join">{tamil ? 'LIVE IN PEACE-இல் இணையுங்கள்' : 'Join LIVE IN PEACE'} <ArrowRight size={17} aria-hidden="true" /></a>
       </div>
     </section>
     <section ref={educatorsRef} id="educators" className="educator-section section-pad page-container stagger-reveal">
@@ -61,7 +61,7 @@ export function CommunitySections() {
     </section>
     <section id="commitment" className="commitment-section section-pad">
       <div ref={commitmentsRef} className="page-container commitment-section__inner stagger-reveal">
-        <div><SectionHeading eyebrow="OUR COMMITMENT" title="We are committed to:" animateTitle /></div>
+        <div><SectionHeading eyebrow={tamil ? 'எமது உறுதிப்பாடுகள்' : 'OUR COMMITMENT'} title="We are committed to:" animateTitle /></div>
         <ul ref={commitmentListRef} className="stagger-reveal">{homeContent.commitments.map((item) => <li key={item}><Heart size={16} aria-hidden="true" />{item}</li>)}</ul>
       </div>
     </section>

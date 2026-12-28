@@ -1,0 +1,391 @@
+{
+  "title": "LIVE IN PEACE Learning Centre | Knowledge Library & Lifelong Learning",
+  "description": "Explore the LIVE IN PEACE Learning Centre and Knowledge Library for human development, health awareness, family wellbeing, life skills, Tamil heritage, Indian wisdom and global peace education.",
+  "headline": "Learn. Explore. Understand. Grow.",
+  "sub": "A World of Knowledge for a Better Humanity.",
+  "welcome": [
+    "Welcome to the LIVE IN PEACE Learning Centre – a growing knowledge platform designed to make meaningful learning accessible to everyone.",
+    "Explore knowledge, develop life skills, understand human development, discover our heritage and learn how to contribute positively to society.",
+    "Rooted in Tamil Heritage. Enriched by Indian Wisdom. Guided by Modern Knowledge. Dedicated to Humanity.",
+    "Our Learning Motto:",
+    "Learn Peace • Live Peace • Share Peace."
+  ],
+  "explore": "Explore Learning Resources",
+  "discover": "Discover Knowledge Library",
+  "start": "Start Your Learning Journey",
+  "intro": "Knowledge for Every Stage of Life",
+  "about": [
+    "Learning is not limited to schools, colleges or a particular age. It is a lifelong journey.",
+    "The LIVE IN PEACE Learning Centre aims to provide structured educational resources that help people understand themselves, develop healthy habits, build meaningful relationships, strengthen character and contribute to a peaceful society.",
+    "Our learning resources will be developed for individuals, children, adolescents, youth, adults, senior citizens, families, educators, volunteers and institutions.",
+    "We believe that knowledge becomes valuable when it improves understanding, influences positive behaviour and inspires responsible action."
+  ],
+  "dimensions": "Three Dimensions of Knowledge",
+  "roots": [
+    {
+      "title": "Tamil Heritage",
+      "items": [
+        "Discover the richness of Tamil knowledge and cultural heritage through:",
+        "Thirukkural and Aathichudi.",
+        "Sangam literature and classical Tamil works.",
+        "Tamil arts, literature, music and architecture.",
+        "Traditional food, agriculture and water-management knowledge.",
+        "Contributions of Tamil scholars, poets, scientists and social reformers.",
+        "Ethical living, compassion and human values."
+      ]
+    },
+    {
+      "title": "Indian Wisdom",
+      "items": [
+        "Explore India's diverse intellectual and cultural contributions:",
+        "Ancient and classical knowledge traditions.",
+        "Philosophy, literature and ethical thought.",
+        "Yoga and traditional wellbeing knowledge.",
+        "Contributions of educators, reformers, scientists and social leaders.",
+        "Agriculture, ecology, arts and community knowledge.",
+        "Constitutional values, citizenship and social responsibility."
+      ]
+    },
+    {
+      "title": "Modern Knowledge",
+      "items": [
+        "Understand the world through contemporary learning:",
+        "Human development and psychology.",
+        "Education and learning sciences.",
+        "Nutrition and public health awareness.",
+        "Communication and relationship skills.",
+        "Environmental sustainability.",
+        "Digital literacy and artificial intelligence.",
+        "Financial awareness and life skills.",
+        "Science, technology and responsible innovation."
+      ]
+    }
+  ],
+  "respect": "We respect different cultures, traditions and beliefs. No single tradition is presented as superior. Traditional knowledge and modern scientific information will be distinguished carefully, with appropriate sources and evidence.",
+  "categories": [
+    {
+      "title": "Human Development",
+      "items": [
+        "Understanding human development.",
+        "Physical, mental and emotional wellbeing.",
+        "Character and personal growth.",
+        "Purpose, values and responsible living."
+      ]
+    },
+    {
+      "title": "Health, Nutrition & Wellbeing",
+      "items": [
+        "Balanced nutrition and healthy food habits.",
+        "Physical activity and healthy routines.",
+        "Sleep and lifestyle awareness.",
+        "Mental and emotional wellbeing.",
+        "Healthy ageing and preventive health awareness."
+      ]
+    },
+    {
+      "title": "Family & Relationships",
+      "items": [
+        "Understanding relationships.",
+        "Positive communication.",
+        "Parenting awareness and child development.",
+        "Family wellbeing and intergenerational relationships.",
+        "Respect, empathy and conflict resolution."
+      ]
+    },
+    {
+      "title": "Education & Lifelong Learning",
+      "items": [
+        "Learning methods and study skills.",
+        "Child-centred learning.",
+        "Educator development.",
+        "Critical thinking and creativity.",
+        "Lifelong learning practices."
+      ]
+    },
+    {
+      "title": "Character & Human Values",
+      "items": [
+        "Honesty and integrity.",
+        "Compassion and kindness.",
+        "Discipline and responsibility.",
+        "Respect and equality.",
+        "Cooperation and peaceful behaviour."
+      ]
+    },
+    {
+      "title": "Tamil Heritage & Indian Wisdom",
+      "items": [
+        "Thirukkural and classical literature.",
+        "Tamil and Indian cultural heritage.",
+        "Traditional knowledge and its context.",
+        "Historical personalities and contributions.",
+        "Ethical and philosophical ideas."
+      ]
+    },
+    {
+      "title": "Life Skills & Personal Development",
+      "items": [
+        "Communication and decision-making.",
+        "Time management and goal setting.",
+        "Financial awareness.",
+        "Leadership and teamwork.",
+        "Career awareness and professional development."
+      ]
+    },
+    {
+      "title": "Digital Knowledge & Artificial Intelligence",
+      "items": [
+        "Digital literacy.",
+        "Online safety and privacy.",
+        "Responsible use of technology.",
+        "Understanding artificial intelligence.",
+        "Ethical digital citizenship."
+      ]
+    },
+    {
+      "title": "Nature & Environment",
+      "items": [
+        "Environmental awareness.",
+        "Biodiversity and conservation.",
+        "Water and natural resources.",
+        "Sustainable living.",
+        "Community environmental initiatives."
+      ]
+    },
+    {
+      "title": "Humanity & Global Peace",
+      "items": [
+        "Human dignity and equality.",
+        "Compassion and empathy.",
+        "Non-violence and dialogue.",
+        "Cultural understanding.",
+        "Global citizenship and social responsibility."
+      ]
+    }
+  ],
+  "formatsIntro": "The Learning Centre is planned to offer different types of learning materials.",
+  "formats": [
+    [
+      "Articles",
+      " Informative and educational articles on human development and society."
+    ],
+    [
+      "Videos",
+      " Educational videos, expert discussions and practical demonstrations."
+    ],
+    [
+      "Audio Learning",
+      " Talks, discussions, short lessons and audio resources."
+    ],
+    [
+      "E-books and Guides",
+      " Downloadable educational publications and learning guides."
+    ],
+    [
+      "Infographics",
+      " Simple visual explanations of important concepts."
+    ],
+    [
+      "Lesson Materials",
+      " Structured learning resources connected to LIVE IN PEACE syllabuses."
+    ],
+    [
+      "Activities and Exercises",
+      " Reflection, discussion and practical learning activities."
+    ],
+    [
+      "Case Studies",
+      " Educational examples and real-world learning situations."
+    ],
+    [
+      "Research and References",
+      " Carefully selected studies, publications and reference materials."
+    ]
+  ],
+  "availability": "Availability of each resource will depend on its development, review and publication status.",
+  "pathsIntro": "The Learning Centre will provide age-appropriate learning pathways.",
+  "paths": [
+    [
+      "Children (3–6 years)",
+      "Play, curiosity, kindness, healthy habits and early development."
+    ],
+    [
+      "School Children (7–12 years)",
+      "Knowledge, values, communication, creativity and responsible behaviour."
+    ],
+    [
+      "Adolescents (13–17 years)",
+      "Self-awareness, emotional wellbeing, relationships, digital safety and life skills."
+    ],
+    [
+      "Youth (18–25 years)",
+      "Leadership, career awareness, financial literacy, decision-making and social responsibility."
+    ],
+    [
+      "Adults (26–59 years)",
+      "Personal development, family wellbeing, workplace relationships, health awareness and lifelong learning."
+    ],
+    [
+      "Senior Citizens (60+)",
+      "Healthy ageing, dignity, independence, social connection and sharing life experience."
+    ],
+    [
+      "Families",
+      "Intergenerational Learning. Shared learning for children, parents, adults and senior citizens."
+    ]
+  ],
+  "note": "These are educational pathways, not rigid age-based restrictions. Learning activities will be adapted to individual needs and circumstances.",
+  "model": "Learn. Reflect. Practise. Apply.",
+  "steps": [
+    "Connect – 5 minutes.",
+    "Learn – 10 minutes.",
+    "Reflect – 10 minutes.",
+    "Practise – 15 minutes.",
+    "Commit – 5 minutes."
+  ],
+  "apply": [
+    "This approach connects knowledge with everyday life.",
+    "Learners are encouraged to understand a concept, reflect on its meaning, practise a positive action and make a realistic personal commitment."
+  ],
+  "more": [
+    {
+      "title": "LEARNING FOR EDUCATORS & VOLUNTEERS",
+      "items": [
+        "The Learning Centre will also support people who facilitate LIVE IN PEACE programmes.",
+        "Proposed resources include:",
+        "Educator learning materials.",
+        "Volunteer orientation resources.",
+        "Facilitation and communication guidance.",
+        "Activity and session-planning materials.",
+        "Child safeguarding and participant safety guidance.",
+        "Programme evaluation resources.",
+        "Internal educator development materials.",
+        "Any internal educator recognition or training certificate will be clearly distinguished from government-recognised teaching qualifications or statutory professional licences."
+      ]
+    },
+    {
+      "title": "KNOWLEDGE SEARCH & DIGITAL LIBRARY",
+      "items": [
+        "Find the Knowledge You Need",
+        "The proposed digital Knowledge Library will make resources easier to discover and use.",
+        "Planned facilities include:",
+        "Search by keyword or topic.",
+        "Browse by learning category.",
+        "Filter by age group or learner category.",
+        "Filter by resource format: article, video, audio, PDF or activity.",
+        "Search in available languages.",
+        "Recommended learning pathways.",
+        "Related resources and suggested topics.",
+        "Save or bookmark resources, subject to user account availability.",
+        "Download permitted resources.",
+        "Share public learning resources.",
+        "The website will be designed for mobile phones, tablets and computers."
+      ]
+    },
+    {
+      "title": "MULTILINGUAL KNOWLEDGE ACCESS",
+      "items": [
+        "LIVE IN PEACE aims to make learning accessible across languages and communities.",
+        "Initial language priorities:",
+        "English",
+        "Tamil",
+        "Hindi",
+        "Additional Indian and international languages may be introduced in phases.",
+        "Translations will be reviewed for meaning, cultural context and clarity rather than relying solely on automated translation."
+      ]
+    },
+    {
+      "title": "KNOWLEDGE QUALITY & CONTENT REVIEW",
+      "items": [
+        "Reliable Knowledge. Responsible Learning.",
+        "Knowledge must be presented responsibly.",
+        "The proposed content review process will include:",
+        "Identifying the purpose and intended audience.",
+        "Checking the reliability of sources.",
+        "Reviewing factual accuracy and supporting evidence.",
+        "Consulting qualified subject experts where appropriate.",
+        "Reviewing language, accessibility and cultural sensitivity.",
+        "Checking child safeguarding and privacy implications.",
+        "Recording publication and revision dates.",
+        "Updating or withdrawing material when necessary.",
+        "Content may be identified as:",
+        "Educational article.",
+        "Expert-reviewed resource.",
+        "Research-based reference.",
+        "Traditional knowledge resource.",
+        "General awareness material.",
+        "These labels will be used only when the corresponding review has actually taken place."
+      ]
+    },
+    {
+      "title": "ACCESSIBILITY & INCLUSIVE LEARNING",
+      "items": [
+        "The Learning Centre will aim to support learners with different abilities, backgrounds and levels of digital access.",
+        "Proposed accessibility features include:",
+        "Clear and simple language.",
+        "Mobile-friendly pages.",
+        "Readable typography and sufficient contrast.",
+        "Captions or transcripts for suitable audio-visual materials.",
+        "Alternative text for meaningful images.",
+        "Downloadable resources where permitted.",
+        "Age-appropriate and culturally respectful content.",
+        "Consideration for learners with disabilities."
+      ]
+    },
+    {
+      "title": "CONTRIBUTORS & KNOWLEDGE SHARING",
+      "items": [
+        "Share Knowledge. Inspire Humanity.",
+        "LIVE IN PEACE may invite contributions from:",
+        "Educators and researchers.",
+        "Doctors and qualified healthcare professionals.",
+        "Nutrition and public health professionals.",
+        "Psychologists and other qualified subject specialists.",
+        "Historians and Tamil scholars.",
+        "Writers, artists and creators.",
+        "Environmental experts.",
+        "Experienced community contributors.",
+        "Proposed contribution formats include articles, interviews, educational videos, audio discussions, research summaries and learning activities.",
+        "All submissions will be subject to editorial review, permission checks and relevant quality and safeguarding requirements.",
+        "Submission does not guarantee publication. Contributors will retain or grant rights according to a clearly stated written agreement."
+      ]
+    },
+    {
+      "title": "RESPONSIBLE USE OF KNOWLEDGE",
+      "items": [
+        "The Learning Centre is an educational and awareness platform.",
+        "Its content does not replace:",
+        "Medical diagnosis or treatment.",
+        "Mental health assessment or therapy.",
+        "Legal or financial advice.",
+        "Formal school, university or professional qualifications.",
+        "Emergency or statutory public services.",
+        "Health-related information will be presented for general education and awareness. Individuals should seek appropriately qualified professional support for personal medical or other specialist needs.",
+        "We will respect copyright, acknowledge sources, obtain permission where required and avoid publishing misleading or unverified claims."
+      ]
+    },
+    {
+      "title": "OUR COMMITMENT",
+      "items": [
+        "We are committed to developing a knowledge platform that:",
+        "Encourages lifelong learning.",
+        "Respects human dignity and diversity.",
+        "Promotes critical thinking and responsible knowledge.",
+        "Values Tamil heritage, Indian wisdom and modern knowledge.",
+        "Supports healthy individuals and families.",
+        "Encourages compassion and social responsibility.",
+        "Makes learning more accessible.",
+        "Protects learner privacy and safety.",
+        "Improves continuously through feedback and expert review."
+      ]
+    }
+  ],
+  "share": "Knowledge Grows When It Is Shared.",
+  "invite": [
+    "Explore. Learn. Reflect. Practise. Share.",
+    "Be part of a global learning community that believes education can strengthen individuals, families, communities and humanity.",
+    "LIVE IN PEACE – Learn Peace • Live Peace • Share Peace."
+  ],
+  "contribute": "Contribute Knowledge",
+  "join": "Join LIVE IN PEACE"
+}

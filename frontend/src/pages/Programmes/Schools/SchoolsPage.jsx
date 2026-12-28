@@ -1,3 +1,4 @@
+import { useLocale, LocaleAnchor } from '../../../locale.jsx';
 ﻿import { useLayoutEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
@@ -182,7 +183,7 @@ function Hero({ data, tamil }) {
 }
 
 export function SchoolsPage() {
-  const [language, setLanguage] = useState('en');
+  const { language } = useLocale();
   const { key, hash } = useLocation();
   const d = content[language];
   const tamil = language === 'ta';
@@ -203,7 +204,7 @@ export function SchoolsPage() {
   return (
     <div id="home">
       <a className="skip-link" href="#schools-main">{tamil ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
-      <SiteHeader language={language} onLanguageChange={setLanguage} />
+      <SiteHeader />
       <main id="schools-main" className={s.page} lang={language}>
         <Hero data={d.hero} tamil={tamil} />
         <div id="schools-content" className={`page-container ${s.sections}`}>
@@ -243,10 +244,10 @@ export function SchoolsPage() {
           <Leaf aria-hidden="true" />
           <h2>{d.closing.title}</h2>
           <Paragraphs lines={d.closing.intro} />
-          <a href="/#join" className="button button--gold">
+          <LocaleAnchor href="/#join" className="button button--gold">
             {tamil ? d.closing.title.replace(/^\d+\. /, '') : 'Get in Touch for School Partnership'}
             <ArrowRight aria-hidden="true" size={18} />
-          </a>
+          </LocaleAnchor>
         </section>
       </main>
       <SiteFooter />

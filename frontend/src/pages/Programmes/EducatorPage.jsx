@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useLocale, LocaleAnchor } from '../../locale.jsx';
+import { useEffect, useLayoutEffect } from 'react';
 import { ArrowRight, BookOpen, Brain, CalendarDays, Check, Compass, Globe2, HandHeart, Heart, HeartPulse, Leaf, Lightbulb, MessageCircle, Network, ShieldCheck, Sprout, Target, UsersRound, UserRoundCheck, GraduationCap } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
@@ -26,31 +27,32 @@ function Numbered({ items }) {
 }
 
 export function EducatorPage() {
-  const [language, setLanguage] = useState('en');
-  const c = educatorContent[language];
   const { key, hash } = useLocation();
-  useLayoutEffect(() => { if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, [key, hash]);
+  const { language } = useLocale();
+  const c = educatorContent[language];
+  useLayoutEffect(() => {
+    if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    else if (hash === '#application') document.getElementById('application')?.scrollIntoView({ behavior: 'instant' });
+  }, [key, hash]);
   useEffect(() => {
     const oldTitle = document.title;
-    const oldLang = document.documentElement.lang;
     const tags = ['meta[name="description"]','meta[property="og:title"]','meta[property="og:description"]'].map(sel => document.querySelector(sel));
     const oldValues = tags.map(tag => tag?.content);
     document.title = c.title;
-    document.documentElement.lang = c.lang;
     tags[0]?.setAttribute('content', c.description);
     tags[1]?.setAttribute('content', c.title);
     tags[2]?.setAttribute('content', c.description);
-    return () => { document.title = oldTitle; document.documentElement.lang = oldLang; tags.forEach((tag, i) => { if (tag && oldValues[i]) tag.setAttribute('content', oldValues[i]); }); };
+    return () => { document.title = oldTitle; tags.forEach((tag, i) => { if (tag && oldValues[i]) tag.setAttribute('content', oldValues[i]); }); };
   }, [c]);
 
   return <div className={s.shell} lang={c.lang}>
     <a className="skip-link" href="#educator-main">{language === 'ta' ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
-    <SiteHeader language={language} onLanguageChange={setLanguage}/>
+    <SiteHeader />
     <main id="educator-main" className={s.page}>
       <section className={s.hero} aria-labelledby="educator-title">
         <Photo file="hero-background.png" alt="An educator facilitating a group learning conversation" className={s.heroImage} eager/>
         <div className={s.heroShade}/><div className={s.heroContent}><p className={s.heroEyebrow}>LIVE IN PEACE EDUCATOR</p><h1 id="educator-title">{c.hero}</h1><span className={s.goldRule}/><p>{c.heroBody}</p><p>{c.heroMore}</p><strong>{c.principle}</strong>
-          <div className={s.actions}><a className={s.goldButton} href="/#join">{c.actions[0]}<ArrowRight aria-hidden="true" size={16}/></a><a className={s.outlineButton} href="#training">{c.actions[1]}<ArrowRight aria-hidden="true" size={16}/></a><a className={s.outlineButton} href="/#join">{c.actions[2]}<ArrowRight aria-hidden="true" size={16}/></a></div>
+          <div className={s.actions}><LocaleAnchor className={s.goldButton} href="/#join">{c.actions[0]}<ArrowRight aria-hidden="true" size={16}/></LocaleAnchor><a className={s.outlineButton} href="#training">{c.actions[1]}<ArrowRight aria-hidden="true" size={16}/></a><LocaleAnchor className={s.outlineButton} href="/#join">{c.actions[2]}<ArrowRight aria-hidden="true" size={16}/></LocaleAnchor></div>
         </div><div className={s.heroEdge}/>
       </section>
 
@@ -80,9 +82,9 @@ export function EducatorPage() {
 
       <section className={s.section}><div className={s.container}><Heading title={c.supportTitle} intro={c.supportIntro}/><div className={s.supportGrid}>{c.support.map((title,i)=>{const Icon=[BookOpen,BookOpen,UsersRound,Network,HandHeart,MessageCircle,GraduationCap,Globe2][i];return <article key={title}><Icon aria-hidden="true"/><h3>{title}</h3></article>;})}</div><p className={s.note}>{c.supportEnd}</p></div></section>
 
-      <section className={`${s.section} ${s.ivory}`} id="application"><div className={s.container}><Heading title={c.applyTitle} intro={c.applyIntro}/><h3 className={s.minor}>{c.applyLabel}</h3><Numbered items={c.steps}/><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.applyNote}</p><a className={s.goldButton} href="/#join">{c.closingCta}<ArrowRight aria-hidden="true" size={16}/></a></div></section>
+      <section className={`${s.section} ${s.ivory}`} id="application"><div className={s.container}><Heading title={c.applyTitle} intro={c.applyIntro}/><h3 className={s.minor}>{c.applyLabel}</h3><Numbered items={c.steps}/><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.applyNote}</p><LocaleAnchor className={s.goldButton} href="/#join">{c.closingCta}<ArrowRight aria-hidden="true" size={16}/></LocaleAnchor></div></section>
 
-      <section className={s.closing}><Photo file="closing-cta.jpg" alt="Educators and learners looking toward a shared future"/><div className={s.closingShade}/><div className={s.closingContent}><p className={s.heroEyebrow}>LIVE IN PEACE EDUCATOR</p><h2>{c.closingTitle}</h2>{c.closingLines.map(line=><p key={line}>{line}</p>)}<strong>{c.closingSlogan}</strong><p className={s.closingMotto}>{c.motto}</p><a className={s.goldButton} href="/#join">{c.closingCta}<ArrowRight aria-hidden="true" size={16}/></a></div></section>
+      <section className={s.closing}><Photo file="closing-cta.jpg" alt="Educators and learners looking toward a shared future"/><div className={s.closingShade}/><div className={s.closingContent}><p className={s.heroEyebrow}>LIVE IN PEACE EDUCATOR</p><h2>{c.closingTitle}</h2>{c.closingLines.map(line=><p key={line}>{line}</p>)}<strong>{c.closingSlogan}</strong><p className={s.closingMotto}>{c.motto}</p><LocaleAnchor className={s.goldButton} href="/#join">{c.closingCta}<ArrowRight aria-hidden="true" size={16}/></LocaleAnchor></div></section>
     </main><SiteFooter/>
   </div>;
 }

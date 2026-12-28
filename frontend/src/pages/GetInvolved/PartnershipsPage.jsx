@@ -1,3 +1,4 @@
+import { useLocale } from '../../locale.jsx';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { ArrowRight, Building2, Check, Compass, FileText, Globe2, HandHeart, Heart, HeartPulse, Landmark, Leaf, LockKeyhole, MessageCircle, Network, Scale, ShieldCheck, Sprout, Target, UsersRound, BookOpen, GraduationCap, Eye, BadgeCheck, ClipboardList, Lightbulb } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
@@ -20,25 +21,25 @@ function Heading({title,intro,eyebrow}){return <header className={s.heading}>{ey
 function Checks({items,icons=[]}){return <ul className={s.checks}>{items.map((item,i)=>{const Icon=icons[i]||Check;return <li key={`${i}-${item}`}><Icon aria-hidden="true"/>{item}</li>;})}</ul>;}
 
 export function PartnershipsPage(){
- const [language,setLanguage]=useState('en');
+ const { language } = useLocale();
  const [formStatus,setFormStatus]=useState('');
  const c=partnershipContent[language];
  const {key,hash}=useLocation();
  useLayoutEffect(()=>{if(!hash)window.scrollTo({top:0,left:0,behavior:'instant'});},[key,hash]);
  useEffect(()=>{
-  const prevTitle=document.title,prevLang=document.documentElement.lang;
+  const prevTitle=document.title;
   const tags=['meta[name="description"]','meta[property="og:title"]','meta[property="og:description"]'].map(selector=>document.querySelector(selector));
   const prevValues=tags.map(tag=>tag?.content);
-  document.title=c.title;document.documentElement.lang=c.lang;
+  document.title=c.title;
   tags[0]?.setAttribute('content',c.description);tags[1]?.setAttribute('content',c.title);tags[2]?.setAttribute('content',c.description);
   setFormStatus('');
-  return()=>{document.title=prevTitle;document.documentElement.lang=prevLang;tags.forEach((tag,i)=>{if(tag&&prevValues[i])tag.setAttribute('content',prevValues[i]);});};
+  return()=>{document.title=prevTitle;tags.forEach((tag,i)=>{if(tag&&prevValues[i])tag.setAttribute('content',prevValues[i]);});};
  },[c]);
  const labels=c.formLabels;
  const handleSubmit=event=>{event.preventDefault();setFormStatus(labels.unavailable);};
  return <div className={s.shell} lang={c.lang}>
   <a className="skip-link" href="#partnership-main">{language==='ta'?'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்':'Skip to main content'}</a>
-  <SiteHeader language={language} onLanguageChange={setLanguage}/>
+  <SiteHeader />
   <main className={s.page} id="partnership-main">
    <section className={s.hero} aria-labelledby="partnership-title"><Photo file="corporate.jpg" alt="Professionals from different backgrounds discussing a shared collaboration" className={s.heroImage} eager position="center 48%"/><div className={s.heroOverlay}/><div className={s.heroInner}><p className={s.heroEyebrow}>LIVE IN PEACE · {language==='ta'?'கூட்டாண்மைகள்':'Partnerships'}</p><h1 id="partnership-title">{c.heroTitle}</h1><span className={s.goldRule}/><p className={s.heroLead}>{c.heroLead}</p><p>{c.heroBody}</p><p>{c.heroMore}</p><p>{c.heroEnd}</p><div className={s.actions}><a className={s.goldButton} href="#partnership-enquiry">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton} href="#opportunities">{c.actions[1]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton} href="#partnership-enquiry">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></a></div></div><div className={s.heroEdge}/></section>
 

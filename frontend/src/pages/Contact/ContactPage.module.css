@@ -2,3 +2,24 @@
 @media(max-width:760px){.wrap{width:min(calc(100% - 2rem),580px)}.hero{min-height:720px;align-items:flex-end}.hero>img{object-position:68% center}.shade{background:linear-gradient(0deg,rgba(4,34,44,.97),rgba(4,34,44,.8) 48%,rgba(4,34,44,.1))}.hero>.wrap{padding-block:17rem 4rem}.hero h1{font-size:clamp(2.5rem,10vw,3.6rem)}.section{padding-block:3.1rem}.topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.topics article{padding:.85rem}.topics h3{font-size:.98rem}.topics p{font-size:.84rem}.faq{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column}.actions>*{width:100%}}
 @media(max-width:440px){.wrap{width:calc(100% - 1.4rem)}.hero{min-height:760px}.hero>.wrap{padding-top:15rem}.topics{grid-template-columns:1fr}.topics article{padding:1rem}}
 @media(prefers-reduced-motion:reduce){.contact *,.contact *::before,.contact *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+.contact main { overflow-wrap:anywhere; line-height:1.6 }
+.contact main section[id] { scroll-margin-top:8rem }
+.contact main :focus-visible { outline:3px solid #398a3b; outline-offset:3px; box-shadow:0 0 0 3px white }
+.contact main :is(label,input,select,textarea,button,a,details) { min-width:0; max-width:100%; box-sizing:border-box }
+.contact main :is(a,button) { white-space:normal }
+.section h3 { color:var(--navy); margin-block:2rem .8rem }
+.section .outline { background:#154b40 }
+.section .actions { align-items:center }
+.section .actions > p { margin:0 }
+.fields select { text-overflow:ellipsis }
+.fields [aria-invalid=true] { border-color:#9a3229 }
+.error { color:#91291e }
+.policies { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; padding-left:1.3rem }
+.policies li::marker { color:var(--green) }
+.contact:lang(ta) main :is(h1,h2,h3,summary,label) { line-height:1.55; letter-spacing:normal }
+@media(max-width:760px) {
+  .policies { grid-template-columns:1fr }
+  .contact:lang(ta) .hero h1 { font-size:clamp(1.65rem,7vw,3rem) }
+  .contact:lang(ta) .hero { background-color:#082f38 }
+  .contact:lang(ta) .shade { background:linear-gradient(0deg,#04222cf7,#04222cda 75%,transparent) }
+}

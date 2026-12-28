@@ -258,3 +258,7 @@
 .detailsIcon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: #edf5ed; color: #398a3b; }
 @media(max-width: 760px) { .detailsGrid { columns: 1; } }
 @media(prefers-reduced-motion: reduce) { .detailsCard { transition: none; } .detailsCard:hover { transform: none; } }
+
+@media (max-width: 768px) {
+  .vision:lang(ta) { grid-template-columns: minmax(0, 1fr); }
+}

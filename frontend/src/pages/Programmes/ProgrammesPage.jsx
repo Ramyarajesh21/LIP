@@ -1,5 +1,5 @@
-﻿import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useLocale, LocaleLink as Link } from '../../locale.jsx';
+﻿import { useEffect } from 'react';
 import {
   ArrowRight, BookOpen, Building2, Globe2, GraduationCap, Handshake,
   HeartPulse, Leaf, Sprout, Users, Flower2,
@@ -62,16 +62,9 @@ function ProgrammeGroup({ group, tamil }) {
                   <h3>{tamil ? card.taTitle : title}</h3>
                   <p>{tamil ? card.taDescription : card.description}</p>
                 </div>
-                {slug === 'youth' || slug === 'schools' || slug === 'teachers' || slug === 'healthcare' ? (
-                  <Link to={target} className={s.pending} style={{ cursor: 'pointer' }}>
-                    Explore Programme <ArrowRight size={17} aria-hidden="true" />
-                  </Link>
-                ) : (
-                  <span className={s.pending} aria-disabled="true" role="link"
-                    data-href={`/programmes/${slug}`} title="Page development pending">
-                    Explore Programme <ArrowRight size={17} aria-hidden="true" />
-                  </span>
-                )}
+                <Link to={target} className={s.pending} style={{ cursor: 'pointer' }}>
+                  {tamil ? 'திட்டங்களை ஆராயுங்கள்' : 'Explore Programme'} <ArrowRight size={17} aria-hidden="true" />
+                </Link>
               </div>
             </article>
           );
@@ -103,7 +96,7 @@ function Approach() {
 }
 
 export function ProgrammesPage() {
-  const [language, setLanguage] = useState('en');
+  const { language } = useLocale();
   const tamil = language === 'ta';
   useEffect(() => {
     const previous = document.title;
@@ -114,14 +107,14 @@ export function ProgrammesPage() {
 
   return (
     <>
-      <a className="skip-link" href="#programme-main">Skip to main content</a>
-      <SiteHeader language={language} onLanguageChange={setLanguage} />
+      <a className="skip-link" href="#programme-main">{tamil ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
+      <SiteHeader />
       <main id="programme-main" className={s.page}>
         <section className={s.hero}>
           <img src={base + 'hero image.png'} fetchPriority="high" alt="An intergenerational learning circle outdoors" />
           <div className="hero-entrance">
-            <p className="eyebrow eyebrow--gold">Our Programmes</p>
-            <h1>Programmes</h1>
+            <p className="eyebrow eyebrow--gold">{tamil ? 'எங்கள் திட்டங்கள்' : 'Our Programmes'}</p>
+            <h1>{tamil ? 'திட்டங்கள்' : 'Programmes'}</h1>
             <p lang={language}>{tamil ? 'அமைதியைக் கற்போம் • அமைதியாக வாழ்வோம் • அமைதியைப் பகிர்வோம்' : 'Learn Peace • Live Peace • Share Peace'}</p>
             <a className="button button--gold" href="#programme-list">
               {tamil ? 'திட்டங்களை ஆராயுங்கள்' : 'Explore Programmes'}
@@ -136,7 +129,7 @@ export function ProgrammesPage() {
         </section>
         <section className={s.purpose}>
           <Flower2 aria-hidden="true" />
-          <h2>Our Purpose</h2>
+          <h2>{tamil ? 'எமது நோக்கம்' : 'Our Purpose'}</h2>
           <p>LIVE IN PEACE brings practical human development education to schools, workplaces and communities. Our programmes help people care for their wellbeing, build respectful relationships and put human values into practice.</p>
         </section>
         <div id="programme-list" tabIndex={-1}>
@@ -152,7 +145,7 @@ export function ProgrammesPage() {
           <div className={s.ruled}><Leaf aria-hidden="true" size={34} /></div>
           <h2>Be a Part of Our Programmes</h2>
           <p>{tamil ? <span lang="ta">ஒரே மனிதகுலம். ஒரே பகிரப்பட்ட எதிர்காலம்.</span> : 'Learn, participate and help create a more peaceful, caring society.'}</p>
-          <a className="button button--gold" href="#programme-list">Explore Programmes <ArrowRight size={18} aria-hidden="true" /></a>
+          <a className="button button--gold" href="#programme-list">{tamil ? 'திட்டங்களை ஆராயுங்கள்' : 'Explore Programmes'} <ArrowRight size={18} aria-hidden="true" /></a>
         </section>
       </main>
       <SiteFooter />

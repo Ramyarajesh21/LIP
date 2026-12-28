@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLocale } from '../../../locale.jsx';
 import { Languages, ShieldCheck, Users, ChevronDown } from 'lucide-react';
 import content from '../../../data/governanceContent.json';
 import { useInView } from '../../../hooks/useInView.js';
@@ -7,7 +7,7 @@ import s from './Governance.module.css';
 const paragraphs = lines => lines.map(line => <p key={line}>{line}</p>);
 
 export function Governance() {
-  const [lang, setLang] = useState('en');
+  const { language: lang, setLanguage: setLang } = useLocale();
   const ref = useInView();
   const commitmentRef = useInView();
   const structureRef = useInView();
@@ -16,7 +16,7 @@ export function Governance() {
   const promiseRef = useInView();
   const c = content[lang];
   const tamil = lang === 'ta';
-  
+
   return (
     <section className={s.section} id="transparency-governance" lang={lang} aria-labelledby="transparency-governance-title">
       <div className={s.inner}>

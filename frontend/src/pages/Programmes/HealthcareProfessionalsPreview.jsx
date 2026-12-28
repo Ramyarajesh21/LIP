@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useLocale } from '../../locale.jsx';
+import { useEffect, useLayoutEffect } from 'react';
 import { Activity, ArrowRight, Brain, Check, Heart, Leaf, ShieldCheck, Users } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
@@ -180,7 +181,7 @@ function HealthcareSections({ data, language }) {
 }
 
 export function HealthcareProfessionalsPreview() {
-  const [language, setLanguage] = useState('en');
+  const { language } = useLocale();
   const { key, pathname } = useLocation();
   const isPreview = pathname === '/preview/healthcare-professionals';
   const data = content[language];
@@ -191,12 +192,11 @@ export function HealthcareProfessionalsPreview() {
     const previousDescription = description?.content;
     document.title = `${language === 'ta' ? '\u0b9a\u0bc1\u0b95\u0bbe\u0ba4\u0bbe\u0bb0 \u0ba8\u0bbf\u0baa\u0bc1\u0ba3\u0bb0\u0bcd\u0b95\u0bb3\u0bcd' : 'Healthcare Professionals'} | LIVE IN PEACE GLOBAL${isPreview ? ' — Preview' : ''}`;
     if (description) description.content = data[0].lines[0];
-    document.documentElement.lang = language;
-    return () => { document.title = previousTitle; if (description && previousDescription) description.content = previousDescription; document.documentElement.lang = 'en'; };
+    return () => { document.title = previousTitle; if (description && previousDescription) description.content = previousDescription; };
   }, [data, language, isPreview]);
   return <div className={s.page}>
     <a className="skip-link" href="#healthcare-main">{language === 'ta' ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
-    <SiteHeader language={language} onLanguageChange={setLanguage} />
+    <SiteHeader />
     <main id="healthcare-main" lang={language}>
       <Hero item={data[0]} language={language} />
       <Section item={data[0]} number={1} variant={s.openingSection}>

@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useLocale, LocaleAnchor } from '../../locale.jsx';
+import { useEffect, useLayoutEffect } from 'react';
 import { Activity, ArrowRight, Brain, Building2, Check, Compass, Factory, Handshake, Heart, HeartHandshake, Leaf, Lightbulb, Sprout, Users, UsersRound } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
@@ -23,7 +24,7 @@ function BulletList({ items, className = '' }) {
 
 export function CorporatesPage() {
   const { key, hash } = useLocation();
-  const [lang, onLanguageChange] = useState(() => document.documentElement.lang === 'ta' ? 'ta' : 'en');
+  const { language: lang } = useLocale();
   const content = corporatesContent[lang];
 
   useLayoutEffect(() => { if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, [key, hash]);
@@ -31,20 +32,17 @@ export function CorporatesPage() {
     const previousTitle = document.title;
     const description = document.querySelector('meta[name="description"]');
     const previousDescription = description?.content;
-    const previousLanguage = document.documentElement.lang;
     document.title = content.title;
     description?.setAttribute('content', content.description);
-    document.documentElement.lang = lang;
     return () => {
       document.title = previousTitle;
       if (previousDescription) description?.setAttribute('content', previousDescription);
-      document.documentElement.lang = previousLanguage;
     };
   }, [content, lang]);
 
   return <div className={s.shell}>
     <a className="skip-link" href="#corporates-main">{content.skip}</a>
-    <SiteHeader language={lang} onLanguageChange={onLanguageChange} />
+    <SiteHeader />
     <main id="corporates-main" className={s.page} lang={lang}>
       <section className={s.hero} aria-labelledby="corporates-title">
         <img className={s.heroPhoto} src={corporateAssets.hero.src} width={corporateAssets.hero.width} height={corporateAssets.hero.height} alt={corporateAssets.hero.alt} fetchPriority="high" decoding="async" />
@@ -116,7 +114,7 @@ export function CorporatesPage() {
 
       <section className={s.closing} aria-labelledby="corporate-closing-title">
         <img src={corporateAssets.partnership.src} width={corporateAssets.partnership.width} height={corporateAssets.partnership.height} alt={corporateAssets.partnership.alt} loading="lazy" decoding="async" />
-        <div className={s.closingInner}><p className={s.sectionEyebrow}>A SHARED COMMITMENT</p><h2 id="corporate-closing-title">{content.closingTitle}</h2><span className={s.goldRule} aria-hidden="true" /><p className={s.closingLead}>{content.closingLead}</p><p>{content.closingBody}</p><p>{content.closingLine}</p><div className={s.closingActions}>{content.closingActions.map((label, i) => <a key={label} href={i === 1 ? '#corporate-programmes' : '#corporate-partnerships'}>{label}<ArrowRight aria-hidden="true" size={16} /></a>)}</div></div>
+        <div className={s.closingInner}><p className={s.sectionEyebrow}>A SHARED COMMITMENT</p><h2 id="corporate-closing-title">{content.closingTitle}</h2><span className={s.goldRule} aria-hidden="true" /><p className={s.closingLead}>{content.closingLead}</p><p>{content.closingBody}</p><p>{content.closingLine}</p><div className={s.closingActions}>{content.closingActions.map((label, i) => <LocaleAnchor key={label} href={i === 1 ? '#corporate-programmes' : '#corporate-partnerships'}>{label}<ArrowRight aria-hidden="true" size={16} /></LocaleAnchor>)}</div></div>
       </section>
     </main>
     <SiteFooter />

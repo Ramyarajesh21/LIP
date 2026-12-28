@@ -1,3 +1,5 @@
+import { useLocale, localized } from '../../locale.jsx';
+import { navLabel } from '../../data/navigationTamil.js';
 
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -19,59 +21,49 @@ const sectionRoutes = {
   3: '/about#vision',
   4: '/human-development#framework',
 };
-const directPageRoutes = new Set([
-  '/about/founders-message',
-  '/about/roadmap',
-  '/about/transparency-governance',
-  '/about/impact',
-]);
-const existingRoutes = new Set([
-  '/', '/about', '/about/founders-message', '/about/roadmap',
-  '/about/transparency-governance', '/about/impact', '/human-development',
-  '/human-development/lifelong-journey', '/human-development/individuals',
-  '/human-development/families', '/programmes/schools', '/programmes/teachers',
-  '/programmes/corporates',
-  '/programmes/communities', '/programmes/youth',
-  '/programmes/clubs', '/live-in-peace-club', '/programmes/educators', '/live-in-peace-educator',
-  '/programmes/volunteers', '/volunteer-network',
-  '/get-involved/partnerships', '/partnerships',
-  '/get-involved/membership', '/join-membership', '/join-membership/', '/ta/join-membership', '/ta/join-membership/',
-  '/recognition-awards-certification/', '/get-involved/recognition', '/get-involved/recognition/', '/ta/recognition-awards-certification', '/ta/recognition-awards-certification/',
-  '/programmes/healthcare-professionals',
-]);
-const navigationTarget = child => directPageRoutes.has(child.href)
-  ? child.href
-  : sectionRoutes[child.page] || child.href;
+function menuPath(path) {
+  const english = localized(path, 'en').split(/[?#]/)[0].replace(/\/$/, '') || '/';
+  return ({
+    '/future-civilization': '/global-vision/future-civilization',
+    '/global-movement': '/global-vision/global-movement',
+    '/humanity-global-peace': '/global-vision/humanity-global-peace',
+    '/learning-centre-knowledge-library': '/learning-centre/learning-resources',
+    '/join-membership': '/get-involved/membership',
+    '/recognition-awards-certification': '/get-involved/recognition',
+    '/partnerships': '/get-involved/partnerships',
+    '/volunteer-network': '/programmes/volunteers',
+    '/live-in-peace-club': '/programmes/clubs',
+    '/live-in-peace-educator': '/programmes/educators',
+    '/preview/healthcare-professionals': '/programmes/healthcare-professionals',
+  })[english] || english;
+}
 
 function DropdownChild({ child, closeMenus, pathname }) {
-  const target = navigationTarget(child);
-  const available = existingRoutes.has(child.href) || Boolean(sectionRoutes[child.page]);
-  const active = pathname === child.href || pathname === target.split('#')[0];
+  const { hrefFor, language } = useLocale();
+  const { hash } = useLocation();
+  const target = sectionRoutes[child.page] || child.href;
+  const section = target.split('#')[1];
+  const active = pathname === menuPath(target) && (!section || hash === '#' + section);
 
-  return available ? (
+  return (
     <Link
-      to={target}
+      to={hrefFor(target)}
       className={`nav-dropdown__link${active ? ' is-active' : ''}`}
       aria-current={active ? 'page' : undefined}
       onClick={closeMenus}
     >
-      <span>{child.label}</span>
+      <span>{navLabel(child.label, language)}</span>
       <ChevronRight size={14} aria-hidden="true" />
     </Link>
-  ) : (
-    <span
-      className="nav-dropdown__link nav-dropdown__pending"
-      aria-disabled="true"
-      title="Page development pending"
-    >
-      <span>{child.label}</span>
-      <ChevronRight size={14} aria-hidden="true" />
-    </span>
   );
 }
 
-export function SiteHeader({ language, onLanguageChange }) {
+export function SiteHeader() {
   const { pathname, hash, key } = useLocation();
+  const { language, setLanguage: onLanguageChange, available, hrefFor } = useLocale();
+  const activePath = menuPath(pathname);
+  const label = text => navLabel(text, language);
+  const partial = ['/', '/about', '/programmes', '/programmes/communities'].includes(activePath);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
@@ -87,7 +79,7 @@ export function SiteHeader({ language, onLanguageChange }) {
   useEffect(() => {
     setMenuOpen(false);
     setOpenDropdown(null);
-  }, [pathname]);
+  }, [pathname, language]);
 
   useEffect(() => {
     if (pathname !== '/human-development' || hash !== '#framework') return;
@@ -139,8 +131,8 @@ export function SiteHeader({ language, onLanguageChange }) {
     }
 
     return (
-      pathname === item.href ||
-      pathname.startsWith(`${item.href}/`)
+      activePath === item.href ||
+      activePath.startsWith(`${item.href}/`)
     );
   };
 
@@ -160,22 +152,23 @@ export function SiteHeader({ language, onLanguageChange }) {
 
           <p>
             <Globe2 size={15} aria-hidden="true" />
-            {brand.motto}
+            {language === 'ta' ? 'அமைதியைக் கற்போம் • அமைதியாக வாழ்வோம் • அமைதியைப் பகிர்வோம்' : brand.motto}
           </p>
 
           <div className="utility-bar__actions">
 
-            {onLanguageChange ? (
+            {available ? (
               <button
                 className="language-label"
+                title={partial ? "Tamil translation is partial" : undefined}
                 type="button"
                 onClick={() =>
                   onLanguageChange(language === 'ta' ? 'en' : 'ta')
                 }
                 aria-label={
                   language === 'ta'
-                    ? 'Switch page language to English'
-                    : 'பக்க மொழியை தமிழுக்கு மாற்று'
+                    ? 'தமிழ் · Switch page language to English'
+                    : 'English · பக்க மொழியை தமிழுக்கு மாற்று'
                 }
                 style={{
                   border: 0,
@@ -184,10 +177,10 @@ export function SiteHeader({ language, onLanguageChange }) {
                   cursor: 'pointer',
                 }}
               >
-                {language === 'ta' ? 'தமிழ்' : 'English'}
+                {language === 'ta' ? 'தமிழ்' : 'English'}{partial && language === 'ta' && <span lang="en"> (partial)</span>}
               </button>
             ) : (
-              <span className="language-label">English</span>
+              <span className="language-label" title="Tamil translation unavailable">English only</span>
             )}
 
             <button
@@ -197,11 +190,11 @@ export function SiteHeader({ language, onLanguageChange }) {
               title="Search is not available yet"
             >
               <Search size={15} aria-hidden="true" />
-              <span>Search</span>
+              <span>{label('Search')}</span>
             </button>
 
-            <a className="utility-join" href="/#join">
-              Join LIVE IN PEACE
+            <a className="utility-join" href={hrefFor('/join-membership')}>
+              {label('Join LIVE IN PEACE')}
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
 
@@ -214,9 +207,9 @@ export function SiteHeader({ language, onLanguageChange }) {
       <div className="nav-shell">
 
         <Link
-          to="/"
+          to={hrefFor('/')}
           className="brand-link"
-          aria-label="LIVE IN PEACE GLOBAL home"
+          aria-label={'LIVE IN PEACE GLOBAL ' + label('Home')}
           onClick={closeMenus}
         >
           <img
@@ -261,7 +254,7 @@ export function SiteHeader({ language, onLanguageChange }) {
 
             return (
               <div
-                key={item.label}
+                key={item.href}
                 className={`nav-item${active ? ' is-active' : ''}`}
                       >
 
@@ -270,19 +263,19 @@ export function SiteHeader({ language, onLanguageChange }) {
 <div className="nav-split">
 
   <Link
-    to={item.href}
+    to={hrefFor(item.href)}
     className={`nav-trigger${active ? ' is-active' : ''}`}
-    aria-current={pathname === item.href ? 'page' : undefined}
+    aria-current={activePath === item.href ? 'page' : undefined}
     onClick={closeMenus}
   >
-    {item.label}
+    {label(item.label)}
   </Link>
 
   <button
     id={`nav-trigger-${index}`}
     type="button"
     className="nav-arrow-toggle"
-    aria-label={`Toggle ${item.label} submenu`}
+    aria-label={label(item.label)}
     aria-expanded={expanded}
     aria-controls={`nav-dropdown-${index}`}
     onClick={() => toggleDropdown(index)}
@@ -298,12 +291,12 @@ export function SiteHeader({ language, onLanguageChange }) {
 
                 ) : (
                   <Link
-                    to={item.href}
+                    to={hrefFor(item.href)}
                     className={`nav-trigger${active ? ' is-active' : ''}`}
                     aria-current={active ? 'page' : undefined}
                     onClick={closeMenus}
                   >
-                    {item.label}
+                    {label(item.label)}
                   </Link>
                 )}
 
@@ -324,17 +317,17 @@ export function SiteHeader({ language, onLanguageChange }) {
                             className="nav-dropdown__group"
                             aria-labelledby={`nav-dropdown-${index}-${group.id}`}
                           >
-                            <h3 id={`nav-dropdown-${index}-${group.id}`}>{group.label}</h3>
+                            <h3 id={`nav-dropdown-${index}-${group.id}`}>{label(group.label)}</h3>
                             <div className="nav-dropdown__group-links">
                               {item.children.filter(child => child.group === group.id).map(child => (
-                                <DropdownChild key={child.href} child={child} closeMenus={closeMenus} pathname={pathname} />
+                                <DropdownChild key={child.href} child={child} closeMenus={closeMenus} pathname={activePath} />
                               ))}
                             </div>
                           </section>
                         ))}
                       </div>
                     ) : item.children.map(child => (
-                      <DropdownChild key={child.href} child={child} closeMenus={closeMenus} pathname={pathname} />
+                      <DropdownChild key={child.href} child={child} closeMenus={closeMenus} pathname={activePath} />
                     ))}
 
                   </div>

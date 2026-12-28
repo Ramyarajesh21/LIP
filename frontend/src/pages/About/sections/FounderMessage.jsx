@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useLocale } from '../../../locale.jsx';
+import { useEffect } from 'react';
 import { useInView } from '../../../hooks/useInView.js';
 import founderContent from '../../../data/founderContent.json';
 import styles from './FounderMessage.module.css';
@@ -15,7 +16,7 @@ function EditorialSection({ children, className = '' }) {
 }
 
 export function FounderMessage() {
-  const [language, setLanguage] = useState('en');
+  const { language, setLanguage } = useLocale();
   const openingRef = useInView();
   const closingRef = useInView();
   const c = language === 'ta' ? founderContent.tamil : founderContent.english;
@@ -25,14 +26,11 @@ export function FounderMessage() {
     const previousTitle = document.title;
     const description = document.querySelector('meta[name="description"]');
     const previousDescription = description?.content;
-    const previousLanguage = document.documentElement.lang;
     document.title = founderContent.pageTitle;
     description?.setAttribute('content', founderContent.metaDescription);
-    document.documentElement.lang = language;
     return () => {
       document.title = previousTitle;
       if (previousDescription) description?.setAttribute('content', previousDescription);
-      document.documentElement.lang = previousLanguage;
     };
   }, [language]);
 

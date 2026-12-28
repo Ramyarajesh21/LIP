@@ -983,3 +983,20 @@
     scroll-margin-top: 110px;
   }
 }
+
+/* Tamil labels need to wrap within the existing header and dropdown widths. */
+.site-header:lang(ta) .nav-item { flex-shrink: 1; min-width: 0; }
+.site-header:lang(ta) .primary-navigation a { white-space: normal; overflow-wrap: anywhere; }
+.site-header:lang(ta) .nav-arrow-toggle { flex-shrink: 0; }
+.site-header:lang(ta) .utility-bar__actions { flex-shrink: 0; }
+.site-footer:lang(ta) .footer-group { min-width: 0; overflow-wrap: anywhere; }
+.site-header:lang(ta) .utility-bar p { min-width: 0; }
+@media (max-width: 600px) {
+  .site-header:lang(ta) .utility-bar__actions { max-width: 100%; flex-wrap: wrap; justify-content: center; }
+  .site-header:lang(ta) .utility-bar__inner { flex-wrap: wrap; justify-content: center; }
+  .site-header:lang(ta) .utility-bar p { max-width: 100%; white-space: normal; }
+}
+
+#main-content:lang(ta), #about-main:lang(ta), #communities-main:lang(ta) { overflow-wrap: anywhere; }
+#main-content:lang(ta) .section-heading__word { max-width: 100%; white-space: normal; }
+#main-content:lang(ta) .journey-heading .section-heading h2 { white-space: normal; }

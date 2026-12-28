@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useLocale, LocaleAnchor } from '../../locale.jsx';
+import { useEffect, useLayoutEffect } from 'react';
 import { ArrowRight, BookOpen, CalendarDays, Check, Compass, Globe2, HandHeart, Heart, HeartPulse, Leaf, Lightbulb, LockKeyhole, MessageCircle, Monitor, Network, ShieldCheck, Sprout, Star, Target, UsersRound, UserRoundCheck, Megaphone, ClipboardList, GraduationCap, Building2 } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
@@ -30,24 +31,24 @@ function Steps({ items }) {
 }
 
 export function VolunteerNetworkPage() {
-  const [language,setLanguage]=useState('en');
+  const { language } = useLocale();
   const c=volunteerContent[language];
   const {key,hash}=useLocation();
   useLayoutEffect(()=>{if(!hash)window.scrollTo({top:0,left:0,behavior:'instant'});},[key,hash]);
   useEffect(()=>{
-    const oldTitle=document.title,oldLang=document.documentElement.lang;
+    const oldTitle=document.title;
     const tags=['meta[name="description"]','meta[property="og:title"]','meta[property="og:description"]'].map(sel=>document.querySelector(sel));
     const oldValues=tags.map(tag=>tag?.content);
-    document.title=c.title;document.documentElement.lang=c.lang;
+    document.title=c.title;
     tags[0]?.setAttribute('content',c.description);tags[1]?.setAttribute('content',c.title);tags[2]?.setAttribute('content',c.description);
-    return()=>{document.title=oldTitle;document.documentElement.lang=oldLang;tags.forEach((tag,i)=>{if(tag&&oldValues[i])tag.setAttribute('content',oldValues[i]);});};
+    return()=>{document.title=oldTitle;tags.forEach((tag,i)=>{if(tag&&oldValues[i])tag.setAttribute('content',oldValues[i]);});};
   },[c]);
 
   return <div className={s.shell} lang={c.lang}>
     <a className="skip-link" href="#volunteer-main">{language==='ta'?'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்':'Skip to main content'}</a>
-    <SiteHeader language={language} onLanguageChange={setLanguage}/>
+    <SiteHeader />
     <main id="volunteer-main" className={s.page}>
-      <section className={s.hero} aria-labelledby="volunteer-title"><Photo file="Hero-image.png" alt="Community volunteers sharing knowledge and supporting one another" className={s.heroImage} eager/><div className={s.heroShade}/><div className={s.heroContent}><p className={s.heroEyebrow}>LIVE IN PEACE · {language==='ta'?'தன்னார்வலர் வலையமைப்பு':'Volunteer Network'}</p><h1 id="volunteer-title">{c.heroTitle}</h1><span className={s.goldRule}/><p>{c.heroBody}</p><p>{c.heroMore}</p><p>{c.heroInvite}</p><strong>{c.heroMessage}</strong><div className={s.actions}><a className={s.goldButton} href="/#join">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton} href="#opportunities">{c.actions[1]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton} href="#team">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></a></div></div><div className={s.heroEdge}/></section>
+      <section className={s.hero} aria-labelledby="volunteer-title"><Photo file="Hero-image.png" alt="Community volunteers sharing knowledge and supporting one another" className={s.heroImage} eager/><div className={s.heroShade}/><div className={s.heroContent}><p className={s.heroEyebrow}>LIVE IN PEACE · {language==='ta'?'தன்னார்வலர் வலையமைப்பு':'Volunteer Network'}</p><h1 id="volunteer-title">{c.heroTitle}</h1><span className={s.goldRule}/><p>{c.heroBody}</p><p>{c.heroMore}</p><p>{c.heroInvite}</p><strong>{c.heroMessage}</strong><div className={s.actions}><LocaleAnchor className={s.goldButton} href="/#join">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor><a className={s.outlineButton} href="#opportunities">{c.actions[1]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton} href="#team">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></a></div></div><div className={s.heroEdge}/></section>
 
       <section className={s.section}><div className={s.container}><div className={s.aboutGrid}><div><Heading title={c.aboutTitle}/>{c.about.map(p=><p className={s.prose} key={p}>{p}</p>)}<h3 className={s.minor}>{language==='ta'?'தன்னார்வலர்கள் ஆதரவளிக்கக்கூடியவை:':'Volunteers may support activities such as:'}</h3><Checks items={c.contributionAreas} icons={contributionIcons}/></div><Photo file="about-volunteer.jpg" alt="Volunteers learning and planning a community activity" className={s.aboutPhoto}/></div><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.volunteerLimit}</p></div></section>
 
@@ -61,7 +62,7 @@ export function VolunteerNetworkPage() {
 
       <section className={`${s.section} ${s.ivory}`}><div className={s.container}><Heading title={c.serveTitle} intro={c.serveIntro}/><div className={s.environmentGrid}>{c.environments.map((item,i)=>{const Icon=environmentIcons[i];return <article key={item}><Icon aria-hidden="true"/><h3>{item}</h3></article>;})}</div><p className={s.note}>{c.serveNote}</p></div></section>
 
-      <section className={s.section}><div className={s.container}><Heading title={c.joinTitle} intro={c.joinIntro}/><h3 className={s.minor}>{c.joinLabel}</h3><ol className={s.joinTimeline}>{c.joinSteps.map(([title,body],i)=><li key={title}><span>{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.joinNote}</p><a className={s.goldButton} href="/#join">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></a></div></section>
+      <section className={s.section}><div className={s.container}><Heading title={c.joinTitle} intro={c.joinIntro}/><h3 className={s.minor}>{c.joinLabel}</h3><ol className={s.joinTimeline}>{c.joinSteps.map(([title,body],i)=><li key={title}><span>{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.joinNote}</p><LocaleAnchor className={s.goldButton} href="/#join">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor></div></section>
 
       <section className={`${s.section} ${s.ivory}`}><div className={s.container}><Heading title={c.orientationTitle} intro={c.orientationIntro}/><div className={s.orientation}><div className={s.orientationMark}><BookOpen aria-hidden="true"/><strong>{language==='ta'?'அறிமுகப் பயிற்சி':'Orientation'}</strong></div><Checks items={c.orientation}/></div><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.orientationEnd}</p></div></section>
 
@@ -77,9 +78,9 @@ export function VolunteerNetworkPage() {
 
       <section className={s.section}><div className={s.container}><Heading title={c.wellbeingTitle} intro={c.wellbeingIntro}/><div className={s.wellbeingGrid}>{c.wellbeing.map((item,i)=>{const Icon=wellbeingIcons[i];return <article key={item}><Icon aria-hidden="true"/><h3>{item}</h3></article>;})}</div><p className={s.note}>{c.wellbeingEnd}</p></div></section>
 
-      <section className={`${s.section} ${s.ivory}`} id="team"><div className={s.container}><Heading title={c.teamTitle} intro={c.teamIntro}/><Steps items={c.teamSteps}/><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.teamNote}</p><a className={s.goldButton} href="/#join">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></a></div></section>
+      <section className={`${s.section} ${s.ivory}`} id="team"><div className={s.container}><Heading title={c.teamTitle} intro={c.teamIntro}/><Steps items={c.teamSteps}/><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.teamNote}</p><LocaleAnchor className={s.goldButton} href="/#join">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor></div></section>
 
-      <section className={s.closing}><Photo file="closing-cta.jpg" alt="A multigenerational group standing together and looking toward the horizon"/><div className={s.closingShade}/><div className={s.closingContent}><p className={s.heroEyebrow}>LIVE IN PEACE · {language==='ta'?'தன்னார்வலர் வலையமைப்பு':'Volunteer Network'}</p><h2>{c.closingTitle}</h2>{c.closingLines.map(line=><p key={line}>{line}</p>)}<strong>{c.closingTagline}</strong><p className={s.closingMotto}>{c.motto}</p><div className={s.actions}><a className={s.goldButton} href="/#join">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton} href="#team">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton} href="#opportunities">{c.actions[1]}<ArrowRight size={16} aria-hidden="true"/></a></div></div></section>
+      <section className={s.closing}><Photo file="closing-cta.jpg" alt="A multigenerational group standing together and looking toward the horizon"/><div className={s.closingShade}/><div className={s.closingContent}><p className={s.heroEyebrow}>LIVE IN PEACE · {language==='ta'?'தன்னார்வலர் வலையமைப்பு':'Volunteer Network'}</p><h2>{c.closingTitle}</h2>{c.closingLines.map(line=><p key={line}>{line}</p>)}<strong>{c.closingTagline}</strong><p className={s.closingMotto}>{c.motto}</p><div className={s.actions}><LocaleAnchor className={s.goldButton} href="/#join">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor><a className={s.outlineButton} href="#team">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton} href="#opportunities">{c.actions[1]}<ArrowRight size={16} aria-hidden="true"/></a></div></div></section>
     </main><SiteFooter/>
   </div>;
 }

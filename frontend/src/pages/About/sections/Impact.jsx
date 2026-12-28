@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useLocale, LocaleLink as Link } from '../../../locale.jsx';
 import { Languages, Users, HandHeart, BookOpen, Sprout, Handshake, Globe2, ChevronDown, CheckCircle2 } from 'lucide-react';
 import content from '../../../data/impactContent.json';
 import { useInView } from '../../../hooks/useInView.js';
@@ -10,7 +9,7 @@ const paragraphs = lines => lines.map(line => <p key={line}>{line}</p>);
 const icons = [Users, HandHeart, BookOpen, Sprout, Handshake, Globe2];
 
 export function Impact() {
-  const [lang, setLang] = useState('en');
+  const { language: lang, setLanguage: setLang } = useLocale();
   const ref = useInView();
   const stepsRef = useInView();
   const areasRef = useInView();
@@ -19,7 +18,7 @@ export function Impact() {
   const joinRef = useInView();
   const c = content[lang];
   const tamil = lang === 'ta';
-  
+
   return (
     <section className={s.section} id="impact" lang={lang} aria-labelledby="impact-title">
       <div className={s.inner}>

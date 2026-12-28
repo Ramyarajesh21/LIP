@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLocale } from '../../locale.jsx';
 import { ChevronDown, Languages } from 'lucide-react';
 import { useInView } from '../../hooks/useInView.js';
 import s from './DevelopmentContent.module.css';
@@ -42,7 +42,7 @@ export function Expandable({ section, icon: Icon, className = '' }) {
 }
 
 export function DevelopmentContent({ content, children }) {
-  const [lang, setLang] = useState('en');
+  const { language: lang, setLanguage: setLang } = useLocale();
   const ref = useInView();
   const { title, brand, motto, sections } = content[lang];
   const next = lang === 'en' ? 'ta' : 'en';

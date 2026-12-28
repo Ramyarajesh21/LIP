@@ -1,10 +1,16 @@
-import { useState } from 'react';
+import { useLocale } from '../../locale.jsx';
+import { useSearchParams } from 'react-router-dom';
+import { useLayoutEffect, useState } from 'react';
 import content from '../../data/lifelongJourney.json';
 import { Blocks, DevelopmentContent, Expandable, Topic } from './DevelopmentContent.jsx';
 import s from './LifelongJourney.module.css';
 
-function Timeline({ stages }) {
-  const [active, setActive] = useState(0);
+function Timeline({ stages, requested }) {
+  const valid = Number.isInteger(requested) && requested >= 1 && requested <= stages.length;
+  const [active, setActive] = useState(valid ? requested - 1 : 0);
+  useLayoutEffect(() => {
+    if (valid) document.getElementById('life-stage')?.scrollIntoView({behavior:'instant'});
+  }, [valid, requested]);
   const stage = stages[active];
   return (
     <div className={s.timeline}>
@@ -26,10 +32,13 @@ function Timeline({ stages }) {
 }
 
 export function LifelongJourney() {
+  const [params] = useSearchParams();
+  const { language: lang } = useLocale();
+  const stage = Number(params.get('stage'));
   return (
-    <DevelopmentContent content={content}>
+    <DevelopmentContent key={lang} content={content}>
       {parts => <>
-        <Topic section={parts[1]}><Timeline stages={parts[1].panels} /></Topic>
+        <Topic section={parts[1]}><Timeline key={stage} requested={stage} stages={parts[1].panels} /></Topic>
         <div className={s.context}>
           <Topic section={parts[2]} />
           <Topic section={parts[3]} />

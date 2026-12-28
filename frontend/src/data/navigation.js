@@ -159,15 +159,11 @@ export const navigation = [
     children: [
       {
         label: 'Learning Resources',
-        href: '/learning-centre#learning-resources',
+        href: '/learning-centre/learning-resources',
       },
       {
         label: 'Educational Programmes',
-        href: '/learning-centre#educational-programmes',
-      },
-      {
-        label: 'Educator Resources',
-        href: '/learning-centre#educator-resources',
+        href: '/learning-centre/educational-programmes',
       },
     ],
   },

@@ -1,0 +1,90 @@
+﻿.page { font-size:clamp(.94rem,1.06vw,1.05rem); }
+.page h1 { font-size:clamp(2rem,3.55vw,4rem); text-wrap:balance; }
+.page h1+p { max-width:36ch; line-height:1.3; }
+.page section a:last-child { flex-direction:row; }
+.wrap { width:min(96%,1450px); margin:auto; padding:1rem 0 1.5rem; display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; }
+.wrap h2 { font-size:clamp(1.42rem,1.95vw,2rem); }
+.wrap h3 { font-size:1.05em; line-height:1.18; }
+.wrap svg { width:2.5em; height:2.5em; color:var(--green-dark); stroke-width:1.8; }
+.wrap summary { padding-block:.35em; }
+.intro,.pair,.tiles,.numbered,.steps,.levels { display:grid; gap:.65rem; }
+.intro { grid-template-columns:24% 30% 42%; gap:2%; align-items:center; }
+.intro img { width:100%; height:auto; min-height:190px; object-fit:cover; border-radius:20px; }
+.intro>div:last-child { padding-left:5%; border-left:2px solid var(--gold); }
+.tiles,.numbered,.steps,.levels { margin-top:.8rem; clear:both; }
+.tiles { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.tiles>*,.numbered>*,.levels article {
+  position:relative; background:linear-gradient(135deg,#fffef9,#fff8df);
+  border:1px solid #ece6ce; border-radius:13px; box-shadow:0 4px 7px #46370424;
+  padding:.8em .55em; transition:transform .2s;
+}
+.tiles>*,.numbered>* { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:.5em; font-weight:700; font-size:.91em; text-align:center; line-height:1.22; }
+.page .tiles a:last-child { flex-direction:column; }
+.tiles a svg:last-child { position:absolute; right:.5em; top:.5em; width:1.1em; height:1.1em; }
+.tiles a:hover { transform:translateY(-3px); background:#fff0aa; }
+.dimensions { text-align:center; }
+.dimensions h2 { display:flex; justify-content:center; align-items:center; gap:1rem; font-size:clamp(1.7rem,2.6vw,2.6rem); }
+.dimensions h2::before,.dimensions h2::after { content:''; height:2px; width:15%; background:var(--gold); }
+.dimensions .tiles { grid-template-columns:repeat(10,minmax(0,1fr)); gap:.45rem; }
+.dimensions .tiles>* { justify-content:start; padding-inline:.4em; }
+.pair { grid-template-columns:1fr 1fr; gap:1.4rem; }
+.pair section { min-width:0; padding:1.15em; background:linear-gradient(125deg,#fffef5,#f7f3de); border-radius:20px; }
+.pair section>svg { float:left; margin-right:.75em; }
+.pair section>p { margin-block:.65em; }
+.pair .philosophy { position:relative; isolation:isolate; overflow:hidden; padding-right:46%; align-content:center; }
+.philosophy img { position:absolute; inset:0 0 0 auto; height:100%; width:50%; object-fit:cover; object-position:60% center; mask-image:linear-gradient(90deg,transparent,#000 34%); z-index:-1; }
+.philosophy:has(details[open]) { padding-right:1.15em; }
+.philosophy:has(details[open]) img { opacity:.1; }
+.checks { list-style:none; margin:0; padding:0; display:grid; gap:.4em; font-size:.96em; }
+.checks li { display:flex; align-items:start; gap:.5em; }
+.checks svg { flex:none; width:1.28em; height:1.28em; stroke-width:3; }
+.training { grid-template-columns:34fr 66fr; }
+.training section:first-child { background:linear-gradient(120deg,#fffdf1,#edf1ca); align-content:center; }
+.numbered { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.numbered>* { padding:.65em; justify-content:start; }
+.numbered b { position:absolute; left:.45em; top:.45em; width:1.6em; line-height:1.6em; background:var(--yellow); border-radius:50%; }
+.levels { grid-template-columns:repeat(3,minmax(0,1fr)); font-size:.94em; }
+.levels article { background:linear-gradient(135deg,#fffef7,#f1f2cf); }
+.levels svg { margin-bottom:.5rem; }
+.levels article:last-child svg { color:#a27608; }
+.notice { background:#ffea93; padding:.65em 1em; border-radius:12px; font-size:.9em; }
+.pair .model { background:linear-gradient(130deg,#004926,#00291f); color:white; align-content:center; }
+.model h2 { color:var(--yellow); }
+.steps { grid-template-columns:repeat(5,minmax(0,1fr)); font-size:.91em; text-align:center; margin-block:2em; }
+.steps article { position:relative; }
+.steps svg { margin:0 auto 1em; color:var(--forest); background:var(--yellow); padding:.5em; width:3.2em; height:3.2em; border-radius:50%; }
+.steps article+article:before { content:'→'; position:absolute; left:-.65em; color:var(--yellow); font-size:1.8em; }
+.materials { grid-template-columns:60fr 40fr; }
+.materials .tiles { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.page:lang(ta) .dimensions .tiles { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.page:lang(ta) .steps { grid-template-columns:1fr; }
+.page:lang(ta) .steps article:before { display:none; }
+@media(max-width:1240px){
+  .dimensions .tiles { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .pair:not(.training,.materials) { grid-template-columns:1fr; }
+  .pair .philosophy { min-height:260px; }
+  .training,.materials { grid-template-columns:1fr; }
+  .materials .tiles { grid-template-columns:repeat(7,minmax(0,1fr)); }
+  .checks { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:980px){
+  .intro { grid-template-columns:40% 58%; gap:1rem 2%; }
+  .intro>div:last-child { grid-column:1/-1; padding:0; border:0; }
+  .materials .tiles { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .wrap { width:94%; }
+}
+@media(max-width:740px){
+  .page .dimensions .tiles,.page:lang(ta) .dimensions .tiles,.materials .tiles,.numbered { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .intro,.levels,.steps,.checks { grid-template-columns:1fr; }
+  .intro img { min-height:0; }
+  .dimensions h2:before,.dimensions h2:after,.steps article:before { display:none; }
+  .steps article { text-align:left; }
+  .steps svg { float:left; margin:0 1em 1em 0; }
+  .pair .philosophy { padding:1.15em; }
+  .philosophy img,.philosophy:has(details[open]) img { position:static; width:100%; height:auto; mask-image:none; opacity:1; border-radius:14px; margin-bottom:1em; }
+  .tiles a { padding:1.25em .25em .75em; font-size:.85rem; }
+  .tiles a svg:last-child { top:.2em; right:.2em; }
+  .wrap summary { min-height:44px; }
+  .page h1 { font-size:clamp(1.85rem,7.8vw,2.7rem); }
+  .page:lang(ta) .intro .tiles { grid-template-columns:1fr; }
+}

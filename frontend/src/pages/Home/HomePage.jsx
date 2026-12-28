@@ -1,4 +1,4 @@
-
+import { useLocale } from '../../locale.jsx';
 import { useEffect } from 'react';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
 import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
@@ -14,6 +14,8 @@ import { homeContent } from '../../data/homeContent.js';
 import styles from './HomePage.module.css';
 
 export function HomePage() {
+  const { language } = useLocale();
+  const tamil = language === 'ta';
   useEffect(() => {
     document.title = homeContent.seo.title;
 
@@ -26,35 +28,34 @@ export function HomePage() {
       homeContent.seo.description
     );
 
-    document.documentElement.lang = 'en';
   }, []);
 
   return (
     <div className={styles.page}>
 
       <a className="skip-link" href="#main-content">
-        Skip to main content
+        {tamil ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}
       </a>
 
       <SiteHeader />
 
       <main id="main-content">
 
-        <Hero />
+        <Hero tamil={tamil} />
 
-        <WelcomeSection />
+        <WelcomeSection tamil={tamil} />
 
-        <VisionMission />
+        <VisionMission tamil={tamil} />
 
-        <FrameworkSection />
+        <FrameworkSection tamil={tamil} />
 
-        <LearningJourney />
+        <LearningJourney tamil={tamil} />
 
-        <PhilosophyProgrammes />
+        <PhilosophyProgrammes tamil={tamil} />
 
-        <CommunitySections />
+        <CommunitySections tamil={tamil} />
 
-        <FinalInvitation />
+        <FinalInvitation tamil={tamil} />
 
       </main>
 

@@ -1,3 +1,4 @@
+import { useLocale, LocaleAnchor } from '../../locale.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Brain, CheckCircle2, ChevronDown, Heart, HeartHandshake, HeartPulse, Leaf, Lightbulb, Network, ShieldCheck, Sprout, Users, Globe2, Compass, Sparkles, HandHeart, BriefcaseBusiness, Baby, PersonStanding, House, Stethoscope } from 'lucide-react';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
@@ -20,7 +21,7 @@ function cleanHeading(text = '') { return text.replace(/^\d+\.\s*/, ''); }
 function SectionHeading({ eyebrow, title, intro, centered = false }) { return <div className={`${styles.sectionHeading} ${centered ? styles.centered : ''}`}><p className={styles.eyebrow}>{eyebrow}</p><h2>{title}</h2>{intro && <p className={styles.sectionIntro}>{intro}</p>}</div>; }
 
 export function HumanDevelopmentPage() {
-  const [language, setLanguage] = useState('en');
+  const { language } = useLocale();
   const [activeDimension, setActiveDimension] = useState(0);
   const copy = source[language === 'ta' ? 'tamil' : 'english'];
   const understanding = copy.understanding, wheel = copy.wheel, dimensions = copy.dimensions;
@@ -40,14 +41,13 @@ export function HumanDevelopmentPage() {
     const meta = document.querySelector('meta[name="description"]');
     const previousDescription = meta?.getAttribute('content');
     document.title = language === 'ta' ? 'மனித மேம்பாட்டுக் கட்டமைப்பு | LIVE IN PEACE GLOBAL' : 'Human Development Framework | LIVE IN PEACE GLOBAL';
-    document.documentElement.lang = language;
     meta?.setAttribute('content', understanding[2]);
-    return () => { document.title = previousTitle; document.documentElement.lang = 'en'; if (previousDescription) meta?.setAttribute('content', previousDescription); };
+    return () => { document.title = previousTitle; if (previousDescription) meta?.setAttribute('content', previousDescription); };
   }, [language, understanding]);
 
   return <div className={`${styles.page} ${language === 'ta' ? styles.tamil : ''}`} id="human-development-top">
     <a className="skip-link" href="#human-main">{language === 'ta' ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
-    <SiteHeader language={language} onLanguageChange={setLanguage}/>
+    <SiteHeader />
     <main id="human-main">
       <section className={styles.hero} aria-labelledby="human-hero-title" aria-label={language === 'ta' ? 'கையில் ஒளிரும் வண்ணத்துப்பூச்சியைக் காணும் சிறுமி' : 'A girl looking at a glowing butterfly in a forest'}>
         <div className={styles.heroShade}/><div className={`${styles.heroInner} hero-entrance`}>
@@ -90,7 +90,7 @@ export function HumanDevelopmentPage() {
 
       <section className={styles.ctaSection}><div className={styles.ctaOverlay}/><div className={styles.ctaInner}><p className={styles.eyebrow}>{cleanHeading(belief[0])}</p><h2>{belief[4]}</h2><p>{belief[1]}</p><p>{belief[2]} {belief[3]}</p><p>
   <strong>{belief[5]}</strong>
-</p><a className={styles.goldButton} href="/#join">{language==='ta'?'LIVE IN PEACE-இல் இணையுங்கள்':'Join LIVE IN PEACE'} <ArrowUpRight aria-hidden="true"/></a></div></section>
+</p><LocaleAnchor className={styles.goldButton} href="/#join">{language==='ta'?'LIVE IN PEACE-இல் இணையுங்கள்':'Join LIVE IN PEACE'} <ArrowUpRight aria-hidden="true"/></LocaleAnchor></div></section>
     </main><SiteFooter/>
   </div>;
 }

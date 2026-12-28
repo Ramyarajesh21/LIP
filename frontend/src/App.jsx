@@ -1,3 +1,4 @@
+import { LocaleProvider } from './locale.jsx';
 import { lazy, Suspense } from 'react';
 import { YouthPage } from './pages/Programmes/YouthPage.jsx';
 import { HomePage } from './pages/Home/HomePage.jsx';
@@ -10,7 +11,7 @@ import { HumanDevelopmentPage } from './pages/HumanDevelopment/HumanDevelopmentP
 import { LifelongJourney } from './pages/HumanDevelopment/LifelongJourney.jsx';
 import { Individuals } from './pages/HumanDevelopment/Individuals.jsx';
 import { Families } from './pages/HumanDevelopment/Families.jsx';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, useLocation, Route, Routes } from 'react-router-dom';
 import { AboutSectionLayout } from './pages/About/AboutSectionLayout.jsx';
 import { FounderMessage } from './pages/About/sections/FounderMessage.jsx';
 import { Roadmap } from './pages/About/sections/Roadmap.jsx';
@@ -35,10 +36,38 @@ function RecognitionPageRoute() {
   );
 }
 
+const FutureCivilization = lazy(() => import('./pages/GlobalVision/FutureCivilization.jsx'));
+const GlobalMovement = lazy(() => import('./pages/GlobalVision/GlobalMovement.jsx'));
+const HumanityPeace = lazy(() => import('./pages/GlobalVision/HumanityPeace.jsx'));
+const EducationalProgrammes = lazy(() => import('./pages/LearningCentre/EducationalProgrammes.jsx'));
+const LearningResources = lazy(() => import('./pages/LearningCentre/LearningResources.jsx'));
+
+function Redirect({ to }) {
+  const { search, hash } = useLocation();
+  return <Navigate replace to={{ pathname: to, search, hash }} />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
+      <LocaleProvider>
       <Routes>
+        <Route path="/global-vision/future-civilization" element={<Redirect to="/future-civilization/" />} />
+        {['/future-civilization/', '/ta/future-civilization/'].map(path => (
+          <Route key={path} path={path} element={<Suspense fallback={null}><FutureCivilization /></Suspense>} />
+        ))}
+        <Route path="/global-vision/global-movement" element={<Redirect to="/global-movement/" />} />
+        {['/global-movement/', '/ta/global-movement/'].map(path => (
+          <Route key={path} path={path} element={<Suspense fallback={null}><GlobalMovement /></Suspense>} />
+        ))}
+        <Route path="/global-vision" element={<Redirect to="/global-vision/humanity-global-peace" />} />
+        {['/global-vision/humanity-global-peace', '/humanity-global-peace/'].map(path => (
+          <Route key={path} path={path} element={<Suspense fallback={null}><HumanityPeace /></Suspense>} />
+        ))}
+        <Route path="/learning-centre/educational-programmes" element={<Suspense fallback={null}><EducationalProgrammes /></Suspense>} />
+        {['/learning-centre', '/learning-centre/learning-resources', '/learning-centre-knowledge-library/', '/ta/learning-centre-knowledge-library/'].map(path => (
+          <Route key={path} path={path} element={<Suspense fallback={null}><LearningResources /></Suspense>} />
+        ))}
         <Route path="/" element={<HomePage />} />
         <Route path="/programmes/schools" element={<SchoolsPage />} />
         <Route path="/programmes/teachers" element={<TeachersPage />} />
@@ -87,6 +116,7 @@ export default function App() {
         </Route>
         <Route path="/human-development" element={<HumanDevelopmentPage />} />
       </Routes>
+      </LocaleProvider>
     </BrowserRouter>
   );
 }

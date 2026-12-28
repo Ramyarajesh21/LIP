@@ -1,3 +1,4 @@
+import { useLocale } from '../../../locale.jsx';
 import { useState } from 'react';
 import { Languages, Building2, Sprout, Users, Globe2, Compass, CheckCircle2 } from 'lucide-react';
 import content from '../../../data/roadmapContent.json';
@@ -19,7 +20,7 @@ function Milestones({ lines, lang }) {
 }
 
 export function Roadmap() {
-  const [lang, setLang] = useState('en');
+  const { language: lang, setLanguage: setLang } = useLocale();
   const ref = useInView();
   const timelineRef = useInView();
   const phaseRef = useInView();

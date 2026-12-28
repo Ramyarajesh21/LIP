@@ -42,7 +42,7 @@ export const cards = {
     "taDescription": "இளைய மனங்களை மேம்படுத்துவோம். சிறந்த எதிர்காலத்தை உருவாக்குவோம்."
   },
   "clubs": {
-    "file": "liveinpeace club.png",
+    "file": "Live-in-peace-club/liveinpeace club.png",
     "alt": "Club members talking outdoors",
     "description": "Members learn together and put human values into practice through local projects.",
     "taTitle": "LIVE IN PEACE கழகம்",

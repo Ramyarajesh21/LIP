@@ -1,6 +1,6 @@
+import { useLocale, LocaleAnchor } from '../../locale.jsx';
 import { useEffect, useState } from 'react';
 import { ArrowRight } from "lucide-react";
-import { useLocation } from 'react-router-dom';
 import { Award, BadgeCheck, BookOpen, Check, ChevronDown, CircleHelp, ClipboardCheck, FileCheck2, FileWarning, GraduationCap, HandHeart, HeartHandshake, Landmark, Leaf, LockKeyhole, Megaphone, Network, Scale, Search, ShieldCheck, Star, UsersRound } from 'lucide-react';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
 import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
@@ -22,14 +22,14 @@ function Checks({items,icons=[],numbered=false,className=''}){return <ul classNa
 function splitLetters(lines){const result=[];let item=null;for(const line of lines){const m=line.match(/^([A-G])\.\s+(.+)$/);if(m){item={letter:m[1],title:m[2],lines:[]};result.push(item);}else if(item)item.lines.push(line);}return result;}
 function paragraphs(lines,cls=''){return lines.filter(Boolean).map((line,i)=><p className={cls} key={`${i}-${line}`}>{line}</p>);}
 export function RecognitionPage(){
- const {pathname}=useLocation();const [language,setLanguage]=useState(pathname.startsWith('/ta/')?'ta':'en');const [certificateIndex,setCertificateIndex]=useState(0);const c=recognitionContent[language];const ta=language==='ta';const sections=c.sections;
- useEffect(()=>{const oldTitle=document.title;const desc=document.querySelector('meta[name="description"]');const oldDesc=desc?.content;document.title=c.seo.title;document.documentElement.lang=language;desc?.setAttribute('content',c.seo.description);return()=>{document.title=oldTitle;document.documentElement.lang='en';if(desc&&oldDesc)desc.setAttribute('content',oldDesc);};},[c,language]);
+ const { language } = useLocale();const [certificateIndex,setCertificateIndex]=useState(0);const c=recognitionContent[language];const ta=language==='ta';const sections=c.sections;
+ useEffect(()=>{const oldTitle=document.title;const desc=document.querySelector('meta[name="description"]');const oldDesc=desc?.content;document.title=c.seo.title;desc?.setAttribute('content',c.seo.description);return()=>{document.title=oldTitle;if(desc&&oldDesc)desc.setAttribute('content',oldDesc);};},[c,language]);
  const awards=sections[3].lines.slice(3,19);const awardRows=Array.from({length:8},(_,i)=>[awards[i*2],awards[i*2+1]]);
  const frameworks=splitLetters(sections[2].lines);const certificates=splitLetters(sections[4].lines);const selected=certificates[certificateIndex];
  const process=sections[5].lines.filter(x=>/^Step \d/.test(x)).map(line=>{const i=sections[5].lines.indexOf(line);return[line.replace(/^Step \d+\s*[–-]\s*/,''),sections[5].lines[i+1]];});
  const criteria=sections[6].lines.slice(2,11);const ethics=sections[7].lines.slice(2,12);const verification=sections[8].lines.slice(3,11);const appeals=sections[9].lines.slice(2,8);const events=sections[10].lines.slice(2,9);const clarifications=sections[11].lines.slice(2,8);
  const hero=sections[0].lines;const why=sections[1].lines;const final=sections[12].lines;const awardDisclaimer=sections[3].lines.slice(-2);const certificateLevels=certificates.find(x=>x.letter==='E')?.lines.filter(x=>/[123]/.test(x))||[];
- return <div className={s.page} lang={ta?'ta':'en'}><a className="skip-link" href="#recognition-main">Skip to main content</a><SiteHeader language={language} onLanguageChange={setLanguage}/><main id="recognition-main">
+ return <div className={s.page} lang={ta?'ta':'en'}><a className="skip-link" href="#recognition-main">Skip to main content</a><SiteHeader /><main id="recognition-main">
   <section className={s.hero} aria-labelledby="recognition-title"><img src="/assets/images/Get%20involved/recognition-awards-certification/recognition-hero.png" alt={ta?'விருதுக் கோப்பை, சான்றிதழ் மற்றும் புத்தகங்கள்':'A trophy, certificate and books representing recognition and learning'} fetchPriority="high"/><div className={s.heroShade}/><div className={s.wrap}><p className={s.eyebrow}>{ta?'LIVE IN PEACE':'LIVE IN PEACE'}</p><h1 id="recognition-title">{hero[0]}</h1><h2>{hero[1]}</h2><span className={s.goldRule}/>{paragraphs(hero.slice(2,5),s.heroCopy)}<strong>{hero[5]}</strong></div><div className={s.heroWave}/></section>
 
   <section className={`${s.section} ${s.why}`}><div className={s.wrap}><div className={s.whyCopy}><SectionTitle>{sections[1].title}</SectionTitle>{paragraphs(why.slice(0,2))}<p className={s.lead}>{why[2]}</p><p className={s.principle}>{why.at(-1)}</p></div><div className={s.objectives}>{why.slice(3,11).map((text,i)=>{const Icon=objectiveIcons[i];return <article key={text}><Icon aria-hidden="true"/><p>{text}</p></article>;})}</div></div></section>
@@ -55,7 +55,7 @@ export function RecognitionPage(){
   <section className={`${s.section} ${s.clarification}`}><div className={s.wrap}><div className={s.clarifyHead}><ShieldCheck aria-hidden="true"/><div><SectionTitle>{sections[11].title}</SectionTitle><p>{sections[11].lines[0]}</p><p>{sections[11].lines[1]}</p></div></div><Checks items={clarifications} icons={[ShieldCheck,GraduationCap,Scale,BriefcaseIcon,GraduationCap,Landmark]}/><p className={s.note}>{sections[11].lines.at(-1)}</p></div></section>
 
 
-  <section className={s.cta} id="nomination-note"><img src="/assets/images/Get%20involved/recognition-awards-certification/recognition-cta.png" alt={ta?'சமூக உறுப்பினர்கள் சூரிய அஸ்தமனத்தில் ஒன்றாக நிற்கிறார்கள்':'Community members standing together at sunset'} loading="lazy" decoding="async"/><div className={s.ctaShade}/><div className={s.wrap}><h2>{final[0]}</h2>{paragraphs(final.slice(1,3))}<strong>{final[3]}</strong><p className={s.ctaNote}>{final[9]}</p><div className={s.actions}>{final.slice(5,9).map((label,i)=><a className={i===0?s.goldButton:s.outlineButton} href={["#recognition-framework","#nomination-note","#certificate-verification","/contact#contact-form"][i]} key={label}>{label}<ArrowRight size={16}/></a>)}</div></div><div className={s.ctaWave}/></section>
+  <section className={s.cta} id="nomination-note"><img src="/assets/images/Get%20involved/recognition-awards-certification/recognition-cta.png" alt={ta?'சமூக உறுப்பினர்கள் சூரிய அஸ்தமனத்தில் ஒன்றாக நிற்கிறார்கள்':'Community members standing together at sunset'} loading="lazy" decoding="async"/><div className={s.ctaShade}/><div className={s.wrap}><h2>{final[0]}</h2>{paragraphs(final.slice(1,3))}<strong>{final[3]}</strong><p className={s.ctaNote}>{final[9]}</p><div className={s.actions}>{final.slice(5,9).map((label,i)=><LocaleAnchor className={i===0?s.goldButton:s.outlineButton} href={["#recognition-framework","#nomination-note","#certificate-verification","/contact#contact-form"][i]} key={label}>{label}<ArrowRight size={16}/></LocaleAnchor>)}</div></div><div className={s.ctaWave}/></section>
  </main><SiteFooter/></div>;
 }
 function BriefcaseIcon(p){return <Landmark {...p}/>;}

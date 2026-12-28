@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useLocale } from '../../locale.jsx';
+import { useEffect, useLayoutEffect } from 'react';
 import { Activity, Brain, Check, Compass, Globe2, HandHeart, Heart, Home, Leaf, Sprout, Users } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
@@ -68,7 +69,7 @@ function Section({ item, index }) {
 }
 
 export function TeachersPage() {
-  const [language, setLanguage] = useState('en');
+  const { language } = useLocale();
   const { key, hash } = useLocation();
   const data = source[language];
   const hero = data[0];
@@ -81,12 +82,11 @@ export function TeachersPage() {
     const previousDescription = description?.content;
     document.title = `${language === 'ta' ? 'ஆசிரியர்கள்' : 'Teachers & Educators'} | LIVE IN PEACE GLOBAL`;
     if (description) description.content = hero.lines[0];
-    document.documentElement.lang = language;
-    return () => { document.title = previous; if (description && previousDescription) description.content = previousDescription; document.documentElement.lang = 'en'; };
+    return () => { document.title = previous; if (description && previousDescription) description.content = previousDescription; };
   }, [language, hero.lines]);
   return <div className={s.page}>
     <a className="skip-link" href="#teachers-main">{language === 'ta' ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
-    <SiteHeader language={language} onLanguageChange={setLanguage} />
+    <SiteHeader />
     <main id="teachers-main" lang={language}>
       <section className={s.hero} aria-labelledby="teachers-title">
         <img src={base + 'hero image.webp'} alt="Teacher guiding students during a classroom activity" fetchPriority="high" />

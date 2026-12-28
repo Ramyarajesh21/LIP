@@ -1,7 +1,7 @@
 
 import { useInView } from '../../hooks/useInView.js';
 
-export function FinalInvitation() {
+export function FinalInvitation({ tamil }) {
   const sectionRef = useInView();
 
   return (
@@ -20,7 +20,7 @@ export function FinalInvitation() {
         />
 
         <h2 id="final-invitation-title">
-          A Better Humanity Begins With Us.
+          {tamil ? 'மனிதகுலத்தின் சிறந்த எதிர்காலம் நம்மிடமிருந்தே தொடங்குகிறது!' : 'A Better Humanity Begins With Us.'}
         </h2>
 
         <h3>

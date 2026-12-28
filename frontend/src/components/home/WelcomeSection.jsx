@@ -3,7 +3,7 @@ import { homeContent } from '../../data/homeContent.js';
 import { SectionHeading } from '../common/SectionHeading.jsx';
 import { useInView } from '../../hooks/useInView.js';
 
-export function WelcomeSection() {
+export function WelcomeSection({ tamil }) {
   const { welcome, why } = homeContent;
   const artRef = useInView();
   const copyRef = useInView();
@@ -20,7 +20,7 @@ export function WelcomeSection() {
       <svg className="welcome-art__leaf" viewBox="0 0 120 150" aria-hidden="true"><path d="M15 143 C24 93 44 44 101 8 C109 70 82 121 15 143Z" /><path className="welcome-art__leaf-vein" d="M17 139 C46 93 70 57 101 9" /></svg>
     </div>
     <div ref={copyRef} className="welcome-copy">
-      <SectionHeading eyebrow="WHO WE ARE" title={welcome.title} animateTitle />
+      <SectionHeading eyebrow={tamil ? 'LIVE IN PEACE அறிமுகம்' : 'WHO WE ARE'} title={tamil ? 'மனித மேம்பாட்டிற்கான ஓர் உலகளாவிய முன்னெடுப்பு.' : welcome.title} animateTitle />
       {welcome.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       <p>{why.introduction}</p>
       <a className="welcome-cta" href="#vision">Explore Our Mission <ArrowRight size={18} aria-hidden="true" /></a>

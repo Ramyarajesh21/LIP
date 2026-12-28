@@ -8,7 +8,7 @@ const heroSlides = [
   { image: 'hero', position: 'center 50%' },
 ];
 
-export function Hero() {
+export function Hero({ tamil }) {
   const { hero } = homeContent;
   const [activeSlide, setActiveSlide] = useState(0);
 
@@ -26,11 +26,11 @@ export function Hero() {
       <div className="hero__inner page-container">
         <div className="hero__copy hero-entrance">
           <p className="eyebrow eyebrow--gold">{hero.eyebrow}</p>
-          <h1 id="hero-title"><span>Building a Better</span><span>Humanity Begins</span><em>With Us.</em></h1>
-          <p className="hero__lead">{hero.subheading}</p>
-          <p className="hero__description">{hero.description}</p>
+          <h1 id="hero-title">{tamil ? <>மனிதகுலத்தின் சிறந்த எதிர்காலம் நம்மிடமிருந்தே <em>தொடங்குகிறது!</em></> : <><span>Building a Better</span><span>Humanity Begins</span><em>With Us.</em></>}</h1>
+          <p className="hero__lead">{tamil ? 'ஒரே மனிதகுலம். ஒரே பகிரப்பட்ட எதிர்காலம்.' : hero.subheading}</p>
+          <p className="hero__description">{tamil ? 'LIVE IN PEACE என்பது தனிமனிதர்கள், குடும்பங்கள் மற்றும் சமூகங்கள் ஆரோக்கியம், அன்பு, மனிதநேயம் மற்றும் அமைதியுடன் வளர்ந்து, சிறந்த உலகை உருவாக்கப் பங்களிக்க உதவும் உலகளாவிய மனித மேம்பாடு மற்றும் அமைதிக் கல்வி முன்னெடுப்பாகும்.' : hero.description}</p>
           <div className="hero__actions">
-            <a className="button button--gold" href="#join">{hero.primaryCta}<ArrowRight size={17} aria-hidden="true" /></a>
+            <a className="button button--gold" href="#join">{tamil ? 'LIVE IN PEACE-இல் இணையுங்கள்' : hero.primaryCta}<ArrowRight size={17} aria-hidden="true" /></a>
             <a className="button button--outline-light" href="#vision">{hero.secondaryCta}<ArrowDownRight size={16} aria-hidden="true" /></a>
           </div>
         </div>

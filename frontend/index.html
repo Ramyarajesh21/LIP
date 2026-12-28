@@ -4,12 +4,9 @@
     <meta charset="UTF-8" />
     <script>
       // Prevent the browser from restoring the previous offset before React renders.
-      if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
         const previousMode = history.scrollRestoration;
         history.scrollRestoration = 'manual';
-        if (location.hash) {
-          history.replaceState(history.state, '', location.pathname + location.search);
-        }
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         window.addEventListener('pageshow', () => {
           requestAnimationFrame(() => {
