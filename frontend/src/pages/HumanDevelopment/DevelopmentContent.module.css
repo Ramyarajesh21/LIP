@@ -7,7 +7,7 @@
   overflow-wrap: anywhere;
 }
 .inner { width: min(92%, var(--container)); margin-inline: auto; }
-.inner header { max-width: 84ch; margin-inline: auto; text-align: center; }
+.inner header { overflow-wrap: anywhere; max-width: 84ch; margin-inline: auto; text-align: center; }
 .inner p { margin: .7rem 0; color: inherit; white-space: pre-line; }
 .inner :is(h1,h2,h3) {
   margin: 0 0 1rem;
@@ -15,7 +15,7 @@
   font: 650 clamp(1.35rem, 2vw, 1.85rem)/1.35 var(--font-serif);
   text-wrap: balance;
 }
-.inner h1 { font-size: clamp(1.95rem, 4vw, 3.4rem); margin-top: 1rem; }
+.inner h1 { font-size: var(--type-page); margin-top: 1rem; }
 .inner h3 { font-size: 1.3rem; }
 .inner header h2 { margin-top: 1.5rem; color: var(--green-dark); }
 .inner header > p:first-of-type { font-weight: 700; letter-spacing: .13em; }

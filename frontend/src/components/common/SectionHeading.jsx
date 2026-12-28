@@ -4,7 +4,7 @@ import { useInView } from '../../hooks/useInView.js';
 const graphemes = typeof Intl.Segmenter === 'function'
   ? new Intl.Segmenter('ta', { granularity: 'grapheme' }) : null;
 
-export function SectionHeading({ eyebrow, title, intro, centered = false, light = false, animateTitle = false }) {
+export function SectionHeading({ eyebrow, title, titleLang, intro, centered = false, light = false, animateTitle = false }) {
   const ref = useInView();
   let letterIndex = 0;
   const titleParts = animateTitle ? title.split(/(\s+)/).map((part, partIndex) => {
@@ -21,7 +21,7 @@ export function SectionHeading({ eyebrow, title, intro, centered = false, light 
   return (
     <div ref={ref} className={`section-heading${centered ? ' section-heading--center' : ''}${light ? ' section-heading--light' : ''}${animateTitle ? ' section-heading--animate-title' : ''}`}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className={animateTitle ? 'section-heading__title--animated' : undefined} aria-label={animateTitle ? title : undefined}>{titleParts}</h2>
+      <h2 lang={titleLang} className={animateTitle ? 'section-heading__title--animated' : undefined} aria-label={animateTitle ? title : undefined}>{titleParts}</h2>
       {intro && <p className="section-heading__intro">{intro}</p>}
     </div>
   );

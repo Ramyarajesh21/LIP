@@ -1,7 +1,7 @@
 import { useLocale, LocaleLink as Link, LocaleAnchor } from '../../locale.jsx';
 import { useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, BookOpen, Landmark, Laptop, UsersRound, HeartPulse, Scale, Brain, Cpu, Sprout, Globe, Newspaper, CirclePlay, Headphones, BookMarked, ChartColumn, Layers, ClipboardPen, Search, Library, Baby, Backpack, GraduationCap, UserRound, HeartHandshake, Lightbulb, Settings, Target, Languages, BadgeCheck, HandHeart, Leaf } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Landmark, Laptop, UsersRound, HeartPulse, Scale, Brain, Cpu, Sprout, Globe, Newspaper, CirclePlay, Headphones, BookMarked, ChartColumn, Layers, ClipboardPen, Search, Library, Baby, Backpack, GraduationCap, UserRound, HeartHandshake, Lightbulb, Settings, Target, Languages, BadgeCheck, HandHeart } from 'lucide-react';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
 import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
 import { Details, Reveal, useMetadata } from './LearningShared.jsx';
@@ -79,13 +79,12 @@ export default function LearningResources() {
     <a href="#learning" className="skip-link">{t('Skip to content','உள்ளடக்கத்திற்குச் செல்லவும்')}</a>
     <SiteHeader />
     <main id="learning" className={s.page} lang={lang}>
-      <section className={s.hero}>
+      <section data-hero="panorama" className={s.hero}>
         <img src={asset+'Hero.png'} width="1774" height="887" fetchPriority="high" alt={t('Generations reading together in a library','நூலகத்தில் இணைந்து படிக்கும் குடும்பம்')}/>
-        <Leaf className={s.leaf} aria-hidden="true"/>
         <Reveal className={s.copy}>
           <strong>{t('Learning Resources','கற்றல் வளங்கள்')}</strong>
           <h1>{c.headline.replace(/(Explore\.) /,'$1\n')}</h1>
-          <p>{c.sub}</p>
+          <p data-hero-lead="">{c.sub}</p>
           <div className={s.actions}>{explore}<a href="#library">{c.discover}<small>{status}</small></a></div>
         </Reveal>
         <svg className={s.wave} viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffbf1" stroke="#f6cf42" strokeWidth="7" d="M-5 20 Q120 95 380 63 T700 60 Q900 90 1005 6 V100 H-5Z"/></svg>

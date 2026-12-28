@@ -53,17 +53,17 @@ export function ClubPage() {
     <a className="skip-link" href="#club-main">{language === 'ta' ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
     <SiteHeader />
     <main id="club-main" className={s.page}>
-      <section className={s.hero} aria-labelledby="club-title">
+      <section data-hero="story" className={s.hero} aria-labelledby="club-title">
         <Photo file="hero.png" className={s.heroImage} alt="A multigenerational group sharing a conversation outdoors" eager />
-        <div className={s.heroShade} />
+        <div data-hero-shade="" className={s.heroShade} />
         <div className={s.heroContent}><p className={s.heroEyebrow}>{c.eyebrow}</p><h1 id="club-title">{c.heroTitle}</h1><span className={s.goldRule} />
-          <p>{c.heroBody}</p><p className={s.heroMore}>{c.heroMore}</p><strong className={s.motto}>{c.motto}</strong>
+          <p>{c.heroBody}</p>
           <div className={s.actions}>{c.actions.map((label, i) => <LocaleAnchor className={i === 0 ? s.goldButton : s.outlineButton} key={label} href={actionHref(i)}>{label}<ArrowRight size={16} aria-hidden="true" /></LocaleAnchor>)}</div>
         </div><div className={s.heroBottom} aria-hidden="true" />
       </section>
 
       <section className={s.section} aria-labelledby="about-title"><div className={s.container}>
-        <div className={s.aboutGrid}><div><Heading eyebrow={c.eyebrow} title={c.aboutTitle} /><span className={s.rule} />{c.about.map(x => <p className={s.prose} key={x}>{x}</p>)}</div><Photo file="membership.jpg" className={s.aboutPhoto} alt="Club participants learning together" /></div>
+        <div className={s.aboutGrid}><div><Heading eyebrow={c.eyebrow} title={c.aboutTitle} /><span className={s.rule} /><p className={s.prose}>{c.heroMore}</p>{c.about.map(x => <p className={s.prose} key={x}>{x}</p>)}</div><Photo file="membership.jpg" className={s.aboutPhoto} alt="Club participants learning together" /></div>
         <div className={s.subsection}><Heading title={c.settingsTitle} /><div className={s.settingGrid}>{c.settings.map((item, i) => { const Icon = [BookOpen,BookOpen,UsersRound,Network,Compass,UsersRound,Heart][i]; return <article key={item}><Icon aria-hidden="true"/><h3>{item}</h3></article>; })}</div></div>
       </div></section>
 

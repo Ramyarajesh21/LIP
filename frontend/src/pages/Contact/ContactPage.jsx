@@ -152,21 +152,20 @@ export function ContactPage() {
     <a className="skip-link" href="#contact-main">{ta ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
     <SiteHeader />
     <main id="contact-main">
-      <section className={s.hero}>
-        <img src="/assets/images/Get%20involved/Membership/membership-hero-photo.png"
+      <section data-hero="story" className={s.hero}>
+        <img src="/assets/images/Program/Volunteer-network/community-members.jpg"
           alt={ta ? 'கருத்துகளைப் பகிரும் LIVE IN PEACE உறுப்பினர்கள்' : 'LIVE IN PEACE community members sharing ideas'} fetchPriority="high"/>
-        <div className={s.shade}/>
+        <div data-hero-shade="" className={s.shade}/>
         <div className={s.wrap}>
           <p className={s.eyebrow}>LIVE IN PEACE · {ta ? 'தொடர்பு' : 'CONTACT'}</p>
           <h1>{c.hero[0]}</h1><h2>{c.hero[1]}</h2>
-          {paragraphs(c.hero.slice(2,4))}{slogans(c.hero.slice(4))}
           <div className={s.actions}>
             <a className={s.gold} href="#contact-form">{c.send}<ArrowRight size={17}/></a>
             <LocaleAnchor className={s.outline} href={involved}>{c.explore}</LocaleAnchor>
           </div>
         </div>
       </section>
-      <Section id="contact-topics" title={c.helpTitle} intro={[c.helpIntro]}>
+      <Section id="contact-topics" title={c.helpTitle} intro={[...c.hero.slice(2,4), c.helpIntro]}>
         <div className={s.topics}>{c.subjects.map(([title,body],i)=>{
           const Icon = icons[i];
           return <article key={title}><Icon aria-hidden="true"/><h3>{title}</h3><p>{body}</p></article>;

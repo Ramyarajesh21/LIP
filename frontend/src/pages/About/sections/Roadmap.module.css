@@ -11,16 +11,16 @@
 .inner { width: min(92%, var(--container)); margin-inline: auto; }
 .inner header { max-width: 84ch; margin-inline: auto; text-align: center; }
 .inner p { margin: .7rem 0; white-space: pre-line; color: inherit; }
-.inner h2, .inner h3, .inner h4 {
+.inner h1, .inner h2, .inner h3 {
   color: inherit;
   font: 650 clamp(1.35rem, 2vw, 1.85rem)/1.35 var(--font-serif);
   margin: 2.5rem 0 1rem;
   text-wrap: balance;
 }
-.inner h2 { font-size: clamp(1.95rem, 4vw, 3.4rem); margin-top: 1rem; }
-.inner header h3 { margin-top: 1rem; color: var(--green-dark); }
-.inner h4 { margin: .6rem 0; font-size: 1.3rem; }
-.section:lang(ta) :is(h2, h3, h4) { line-height: 1.6; }
+.inner h1 { font-size: var(--type-page); margin-top: 1rem; }
+.inner header h2 { margin-top: 1rem; color: var(--green-dark); }
+.inner h3 { margin: .6rem 0; font-size: 1.3rem; }
+.section:lang(ta) :is(h1, h2, h3) { line-height: 1.6; }
 .inner button, .inner nav a {
   display: inline-flex;
   align-items: center;
@@ -95,10 +95,14 @@
   background: var(--white);
   box-shadow: var(--shadow-soft);
 }
-.phase h4 { font-size: 1.5rem; color: var(--green-dark); }
-.phase h5 { margin: 0; font-size: 1.1rem; }
-.phase .grid > div { padding: 1.2rem; border-radius: var(--radius-sm); background: var(--ivory); }
-.phase .grid > div:nth-child(2) { background: var(--green-light); border-top: 3px solid var(--gold); }
+.phase h3 { font-size: 1.5rem; color: var(--green-dark); }
+.phase h4 { margin: 0; font-size: 1.1rem; }
+.phaseGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 1rem; margin-block: 1.5rem; }
+.phaseGrid > div { min-width: 0; padding: 1.2rem; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--ivory); }
+.phaseGrid > .initiativesCard { grid-column: 1 / -1; border-top: 3px solid var(--gold); }
+.phaseGrid > .phaseInfoCard { border-top: 3px solid var(--gold); }
+.initiativeColumns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 1.5rem; }
+.initiativeColumns ul { margin-block: .6rem 0; }
 .phase ul { margin-bottom: 0; }
 .inner .notice { padding: 1rem; border-left: 4px solid var(--gold); background: var(--green-light); }
 .scroll { overflow-x: auto; border-radius: var(--radius-sm); }
@@ -106,10 +110,12 @@
 .progress { columns: 2 22rem; column-gap: 3rem; }
 .progress li { break-inside: avoid; }
 .closing { color: var(--ivory); background: var(--navy-deep); text-align: center; }
-.closing h3 { color: var(--gold-light); }
-.closing h3:first-child { margin-top: 0; }
-@media (max-width: 850px) {
+.closing h2 { color: var(--gold-light); }
+.closing h2:first-child { margin-top: 0; }
+@media (max-width: 680px) {
   .timeline { grid-template-columns: 1fr; background-size: 2px 100%; }
   .timeline button { flex-direction: row; padding: .75rem; }
-  .phase .grid { grid-template-columns: 1fr; }
+  .phaseGrid { grid-template-columns: 1fr; }
+  .phaseGrid > .initiativesCard { grid-column: auto; }
+  .initiativeColumns { grid-template-columns: 1fr; gap: 0; }
 }

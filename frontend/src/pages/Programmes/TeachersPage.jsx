@@ -1,6 +1,6 @@
-import { useLocale } from '../../locale.jsx';
+import { useLocale, LocaleAnchor } from '../../locale.jsx';
 import { useEffect, useLayoutEffect } from 'react';
-import { Activity, Brain, Check, Compass, Globe2, HandHeart, Heart, Home, Leaf, Sprout, Users } from 'lucide-react';
+import { Activity, ArrowRight, Brain, Check, Compass, Globe2, HandHeart, Heart, Home, Leaf, Sprout, Users } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
 import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
@@ -88,10 +88,10 @@ export function TeachersPage() {
     <a className="skip-link" href="#teachers-main">{language === 'ta' ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
     <SiteHeader />
     <main id="teachers-main" lang={language}>
-      <section className={s.hero} aria-labelledby="teachers-title">
+      <section data-hero="photo" className={s.hero} aria-labelledby="teachers-title">
         <img src={base + 'hero image.webp'} alt="Teacher guiding students during a classroom activity" fetchPriority="high" />
-        <div className={`${s.heroCopy} hero-entrance`}><p className="eyebrow eyebrow--gold">{language === 'ta' ? 'ஆசிரியர்கள்' : 'Teachers & Educators'}</p><h1 id="teachers-title">{hero.title.replace(/^\d+\.\s*/, '')}</h1><span className={s.rule} aria-hidden="true" /></div>
-        <svg viewBox="0 0 1200 84" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--gold-light)" d="M0 4Q158 95 420 49T862 46Q1090 84 1200 6V84H0Z" /><path fill="var(--paper)" d="M0 12Q158 98 420 53T862 52Q1090 90 1200 21V84H0Z" /></svg>
+        <div className={`${s.heroCopy} hero-entrance`}><p className="eyebrow eyebrow--gold">{language === 'ta' ? 'ஆசிரியர்கள்' : 'Teachers & Educators'}</p><h1 id="teachers-title">{hero.title.replace(/^\d+\.\s*/, '')}</h1><span className={s.rule} aria-hidden="true" /><LocaleAnchor className="button button--gold" href="/programmes/educators">{language === 'ta' ? data[14].title.replace(/^\d+\.\s*/, '').replace(/^LIVE IN PEACE\s*/, '') : 'Join the Educator Community'}<ArrowRight aria-hidden="true" size={17}/></LocaleAnchor></div>
+        <svg viewBox="0 0 1200 84" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--gold-light)" d="M0 4Q158 95 420 49T862 46Q1090 84 1200 6V84H0Z" /><path fill="#fcf9f1" d="M0 12Q158 98 420 53T862 52Q1090 90 1200 21V84H0Z" /></svg>
       </section>
       <section className={s.opening} aria-label={hero.title}><div ref={openingRef} className={`${s.container} stagger-reveal`}><Copy lines={hero.lines} /></div></section>
       {data.slice(1, 14).map((item, index) => <Section key={item.number} item={item} index={index} />)}

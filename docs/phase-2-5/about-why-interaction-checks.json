@@ -1,0 +1,162 @@
+[
+  {
+    "locale": "en",
+    "width": 320,
+    "lang": "en",
+    "path": "/about",
+    "scrollWidth": 320,
+    "sectionY": 2806.5,
+    "sectionHeight": 1339.9375,
+    "cards": 0,
+    "interaction": {
+      "ok": true,
+      "count": 11,
+      "initial": true,
+      "firstOpen": true,
+      "exclusive": true,
+      "closes": true,
+      "contentPresent": true
+    },
+    "screenshot": "about-why-after/about-why-en-320.jpg"
+  },
+  {
+    "locale": "en",
+    "width": 375,
+    "lang": "en",
+    "path": "/about",
+    "scrollWidth": 360,
+    "sectionY": 2746.40625,
+    "sectionHeight": 1295.890625,
+    "cards": 0,
+    "interaction": {
+      "ok": true,
+      "count": 11,
+      "initial": true,
+      "firstOpen": true,
+      "exclusive": true,
+      "closes": true,
+      "contentPresent": true
+    },
+    "screenshot": "about-why-after/about-why-en-375.jpg"
+  },
+  {
+    "locale": "en",
+    "width": 768,
+    "lang": "en",
+    "path": "/about",
+    "scrollWidth": 753,
+    "sectionY": 2396.734375,
+    "sectionHeight": 874.671875,
+    "cards": 0,
+    "interaction": {
+      "ok": true,
+      "count": 11,
+      "initial": true,
+      "firstOpen": true,
+      "exclusive": true,
+      "closes": true,
+      "contentPresent": true
+    },
+    "screenshot": "about-why-after/about-why-en-768.jpg"
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "lang": "en",
+    "path": "/about",
+    "scrollWidth": 1425,
+    "sectionY": 1878.953125,
+    "sectionHeight": 941.25,
+    "cards": 0,
+    "interaction": {
+      "ok": true,
+      "count": 11,
+      "initial": true,
+      "firstOpen": true,
+      "exclusive": true,
+      "closes": true,
+      "contentPresent": true
+    },
+    "screenshot": "about-why-after/about-why-en-1440.jpg"
+  },
+  {
+    "locale": "ta",
+    "width": 320,
+    "lang": "ta",
+    "path": "/about",
+    "scrollWidth": 320,
+    "sectionY": 3651.09375,
+    "sectionHeight": 1441.953125,
+    "cards": 0,
+    "interaction": {
+      "ok": true,
+      "count": 11,
+      "initial": true,
+      "firstOpen": true,
+      "exclusive": true,
+      "closes": true,
+      "contentPresent": true
+    },
+    "screenshot": "about-why-after/about-why-ta-320.jpg"
+  },
+  {
+    "locale": "ta",
+    "width": 375,
+    "lang": "ta",
+    "path": "/about",
+    "scrollWidth": 360,
+    "sectionY": 3382.734375,
+    "sectionHeight": 1350.890625,
+    "cards": 0,
+    "interaction": {
+      "ok": true,
+      "count": 11,
+      "initial": true,
+      "firstOpen": true,
+      "exclusive": true,
+      "closes": true,
+      "contentPresent": true
+    },
+    "screenshot": "about-why-after/about-why-ta-375.jpg"
+  },
+  {
+    "locale": "ta",
+    "width": 768,
+    "lang": "ta",
+    "path": "/about",
+    "scrollWidth": 753,
+    "sectionY": 2777.53125,
+    "sectionHeight": 1022.234375,
+    "cards": 0,
+    "interaction": {
+      "ok": true,
+      "count": 11,
+      "initial": true,
+      "firstOpen": true,
+      "exclusive": true,
+      "closes": true,
+      "contentPresent": true
+    },
+    "screenshot": "about-why-after/about-why-ta-768.jpg"
+  },
+  {
+    "locale": "ta",
+    "width": 1440,
+    "lang": "ta",
+    "path": "/about",
+    "scrollWidth": 1425,
+    "sectionY": 2197.5,
+    "sectionHeight": 987.75,
+    "cards": 0,
+    "interaction": {
+      "ok": true,
+      "count": 11,
+      "initial": true,
+      "firstOpen": true,
+      "exclusive": true,
+      "closes": true,
+      "contentPresent": true
+    },
+    "screenshot": "about-why-after/about-why-ta-1440.jpg"
+  }
+]

@@ -3,7 +3,6 @@
 .page h1+h2 {max-width:33vw;font-size:clamp(1.55rem,2.22vw,2.6rem)}
 .page>section:first-child>img {width:64%;object-position:center 42%}
 .page>section:first-child p {max-width:31vw}
-.page>section:first-child>div {padding-left:6vw}
 .wrap {width:min(96%,1480px);display:grid;grid-template-columns:minmax(0,1fr);margin:1.25rem auto;gap:1.4rem}
 .wrap h2,.join h2 {font-size:clamp(1.42rem,1.92vw,2.1rem)}
 .wrap summary,.join summary {min-height:44px;display:list-item;padding-block:.65em}
@@ -31,7 +30,7 @@
 .wheel .hub {fill:white;font:bold 24px var(--font-serif)}
 .slogan:before {content:' / '}
 .legend {display:none}
-.legend button {text-align:left;min-height:44px;background:#fffdf0;border:1px solid var(--gold);border-radius:10px;padding:.5em}
+.legend button {text-align:left;min-height:44px;background:#fffdf0;border:1px solid var(--gold);border-radius:var(--radius-sm);padding:.5em}
 .legend button[aria-pressed=true] {background:#ffe18a;font-weight:bold;text-decoration:underline}
 .page:lang(ta) .legend {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em;margin-top:.8em}
 .wheel .number {display:none;font-size:24px}

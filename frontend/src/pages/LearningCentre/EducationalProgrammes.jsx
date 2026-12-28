@@ -59,14 +59,14 @@ export default function EducationalProgrammes() {
     <a href="#learning" className="skip-link">{t('Skip to content','உள்ளடக்கத்திற்குச் செல்லவும்')}</a>
     <SiteHeader />
     <main id="learning" lang={lang} className={base.page+' '+s.page}>
-      <section className={base.hero}>
+      <section data-hero="panorama" className={base.hero}>
         <img src={assets+'hero.png'} width="1774" height="887" fetchPriority="high"
           alt={t('Teacher leading a discussion with schoolchildren','மாணவர்களுடன் கலந்துரையாடும் ஆசிரியர்')}/>
         <Leaf className={base.leaf} aria-hidden="true"/>
         <Reveal className={base.copy}>
           <strong>{t('Learning Centre','கற்றல் மையம்')}</strong>
           <h1>{titles[lang]}</h1>
-          <p>{c.hero}</p>
+          <p data-hero-lead="">{c.hero}</p>
           <div className={base.actions}>
             <a href="#training" className={base.gold}>{c.actions[1]} {arrow}</a>
             <Link to={application}>{t('Become an Educator',c.actions[0])} {arrow}</Link>

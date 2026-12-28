@@ -53,12 +53,12 @@ export function CommunitiesPage() {
     <a className="skip-link" href="#communities-main">{tamil ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
     <SiteHeader />
     <main id="communities-main" className={s.page}>
-      <section className={s.hero} aria-labelledby="communities-title">
+      <section data-hero="split" className={s.hero} aria-labelledby="communities-title">
         <img className={s.heroImage} src={assets.hero.src} width={assets.hero.width} height={assets.hero.height} alt={assets.hero.alt} fetchPriority="high" decoding="async" />
         <div className={s.heroContent}>
           <p className={s.eyebrow}>{tamil ? 'சமூகங்கள் மற்றும் சமூக மேம்பாடு' : 'Communities Programme'}</p>
           <h1 id="communities-title">{tamil ? 'சமூகங்கள் மற்றும் சமூக மேம்பாடு' : 'Communities Programme'}</h1>
-          <p lang="en" className={s.heroLead}>{content.purpose}</p>
+          <p data-hero-lead="" lang="en" className={s.heroLead}>{content.purpose}</p>
           <div className={s.actions}>
             <LocaleAnchor className={s.goldButton} href="/#join">{tamil ? 'LIVE IN PEACE இல் இணையுங்கள்' : 'Join LIVE IN PEACE'} <ArrowRight size={17} aria-hidden="true" /></LocaleAnchor>
             <a className={s.outlineButton} href="#community-programmes">Explore community programmes <ArrowRight size={17} aria-hidden="true" /></a>

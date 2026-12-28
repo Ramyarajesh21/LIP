@@ -49,10 +49,10 @@ export function HumanDevelopmentPage() {
     <a className="skip-link" href="#human-main">{language === 'ta' ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
     <SiteHeader />
     <main id="human-main">
-      <section className={styles.hero} aria-labelledby="human-hero-title" aria-label={language === 'ta' ? 'கையில் ஒளிரும் வண்ணத்துப்பூச்சியைக் காணும் சிறுமி' : 'A girl looking at a glowing butterfly in a forest'}>
-        <div className={styles.heroShade}/><div className={`${styles.heroInner} hero-entrance`}>
+      <section data-hero="scenic" className={styles.hero} aria-labelledby="human-hero-title" aria-label={language === 'ta' ? 'கையில் ஒளிரும் வண்ணத்துப்பூச்சியைக் காணும் சிறுமி' : 'A girl looking at a glowing butterfly in a forest'}>
+        <div data-hero-shade="" className={styles.heroShade}/><div className={`${styles.heroInner} hero-entrance`}>
           <p className={styles.heroEyebrow}>{language === 'ta' ? 'மனித மேம்பாட்டுக் கட்டமைப்பு' : 'Human Development Framework'}</p><h1 id="human-hero-title">{understanding[1]}</h1>
-          <p className={styles.heroTagline}>{language === 'ta' ? 'அமைதியைக் கற்போம் • அமைதியாக வாழ்வோம் • அமைதியைப் பகிர்வோம்' : 'Learn Peace • Live Peace • Share Peace'}</p>
+          <p data-hero-lead="" className={styles.heroTagline}>{language === 'ta' ? 'அமைதியைக் கற்போம் • அமைதியாக வாழ்வோம் • அமைதியைப் பகிர்வோம்' : 'Learn Peace • Live Peace • Share Peace'}</p>
           <a className={styles.goldButton} href="#framework">{language === 'ta' ? 'கட்டமைப்பைப் பாருங்கள்' : 'Explore Our Framework'} <ArrowRight aria-hidden="true"/></a>
         </div>
         <div className={styles.heroCurve} aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 20 C300 92 520 82 720 54 C960 18 1190 90 1440 26 L1440 100 L0 100Z"/><path className={styles.curveStroke} d="M0 19 C300 91 520 81 720 53 C960 17 1190 89 1440 25"/></svg></div>

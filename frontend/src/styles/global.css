@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import './site.css';
+@import './heroes.css';
 
 :root { font-family: var(--font-sans); color: var(--text); background: var(--white); font-synthesis: none; text-rendering: optimizeLegibility; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -10,16 +11,35 @@ a { color: inherit; text-decoration: none; }
 button { color: inherit; }
 img, svg { display: block; }
 ::selection { color: var(--white); background: var(--green); }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-.page-container { width: min(calc(100% - 3rem), var(--container)); margin-inline: auto; }
-.section-pad { padding-block: clamp(4.5rem, 7vw, 7rem); }
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+.page-container { width: var(--content-width); margin-inline: auto; }
+.section-pad { padding-block: var(--section-pad); }
+.reading-container { width: min(100% - 2 * var(--gutter), var(--container-reading)); margin-inline: auto; }
+.wide-container { width: var(--wide-width); margin-inline: auto; }
+.full-bleed { width: 100%; }
+.split-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--split-gap); }
+@media (max-width: 767px) { .split-content { grid-template-columns: 1fr; } }
+
+/* Keep the Latin face for English fragments, including partial translations. */
+:root:lang(ta) {
+  --font-sans: Inter, "Segoe UI", Arial, var(--font-tamil);
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, var(--font-tamil);
+  --font-editorial: Georgia, "Times New Roman", var(--font-tamil);
+  --tracking-display: normal;
+  --tracking-section: normal;
+  --tracking-heading: normal;
+}
+main:lang(ta) { overflow-wrap: anywhere; }
+main :is(h1, h2, h3):lang(ta) { letter-spacing: normal; }
+main h1:lang(ta) { line-height: var(--leading-tamil-heading); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .skip-link { position: fixed; z-index: 999; top: .5rem; left: .5rem; padding: .75rem 1rem; color: var(--white); background: var(--navy); transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }
-.eyebrow { margin: 0 0 .8rem; color: var(--gold-deep); font-size: .72rem; font-weight: 800; line-height: 1.3; letter-spacing: .24em; text-transform: uppercase; }
+.eyebrow { margin: 0 0 .8rem; color: var(--gold-text); font-size: var(--type-eyebrow); font-weight: var(--weight-action); line-height: 1.3; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
 .eyebrow--gold { color: var(--gold-light); }
-.section-heading h2 { max-width: 19ch; margin: 0; color: var(--navy); font-family: var(--font-serif); font-size: clamp(2rem, 3.4vw, 3.25rem); font-weight: 600; line-height: 1.06; letter-spacing: -.035em; }
-.section-heading__intro { max-width: 67ch; margin: .9rem 0 0; font-size: .98rem; line-height: 1.65; }
+.section-heading h2 { max-width: 19ch; margin: 0; color: var(--navy); font-family: var(--font-serif); font-size: var(--type-section-large); font-weight: var(--weight-heading); line-height: var(--leading-section); letter-spacing: var(--tracking-section); }
+.section-heading h2[lang="en"] { letter-spacing: var(--tracking-section-en); }
+.section-heading__intro { max-width: 67ch; margin: var(--heading-gap) 0 0; font-size: .98rem; line-height: var(--leading-body); }
 .section-heading--center { text-align: center; }
 .section-heading--center h2, .section-heading--center .section-heading__intro { margin-inline: auto; }
 .section-heading--light h2 { color: var(--white); }
@@ -29,14 +49,14 @@ img, svg { display: block; }
 .section-heading__letter { display: inline-block; transform-origin: 50% 0; }
 .section-heading.reveal-ready.is-visible .section-heading__title--animated .section-heading__letter { animation: heading-letter-fall 520ms cubic-bezier(.2,.75,.25,1) both; animation-delay: calc(var(--letter-index) * 16ms); }
 @keyframes heading-letter-fall { 0% { opacity: 0; transform: translateY(-.38em) rotateX(-48deg); } 72% { opacity: 1; transform: translateY(.045em) rotateX(0); } 100% { opacity: 1; transform: translateY(0) rotateX(0); } }
-.text-link { display: inline-flex; align-items: center; gap: .65rem; margin-top: 1.3rem; color: var(--green-dark); font-weight: 800; }
-.text-link svg { transition: transform .2s ease; }
+.text-link { display: inline-flex; align-items: center; gap: .65rem; margin-top: 1.3rem; color: var(--link-color); font-weight: var(--weight-action); }
+.text-link svg { transition: transform var(--duration-action) ease; }
 .text-link:hover svg { transform: translateX(4px); }
-.button { display: inline-flex; min-height: 2.9rem; align-items: center; justify-content: center; gap: .9rem; padding: .75rem 1.1rem; border: 1px solid transparent; border-radius: 999px; font-size: .87rem; font-weight: 800; transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease; }
+.button { display: inline-flex; min-height: 2.9rem; align-items: center; justify-content: center; gap: .9rem; padding: .75rem 1.1rem; border: 1px solid transparent; border-radius: var(--radius-pill); font-size: var(--type-button); font-weight: var(--weight-action); transition: color var(--duration-action) ease, background-color var(--duration-action) ease, border-color var(--duration-action) ease, transform var(--duration-action) ease; }
 .button:hover { transform: translateY(-2px); }
-.button--gold { color: var(--navy-deep); background: var(--gold-light); }
-.button--gold:hover { background: #f2cb67; }
-.button--outline-light { color: var(--white); border-color: var(--gold-light); background: transparent; }
+.button--gold { color: var(--navy-deep); background: var(--button-primary); }
+.button--gold:hover { background: var(--gold-hover); }
+.button--outline-light { color: var(--white); border-color: var(--button-outline); background: transparent; }
 .button--outline-light:hover { color: var(--navy-deep); background: var(--gold-light); }
 .round-link { display: grid; width: 2.8rem; aspect-ratio: 1; place-items: center; color: var(--navy); border: 1px solid var(--gold); border-radius: 50%; transition: color .2s, background .2s; }
 .round-link:hover { color: var(--white); background: var(--green); border-color: var(--green); }

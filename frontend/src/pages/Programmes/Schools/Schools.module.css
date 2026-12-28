@@ -13,7 +13,7 @@
 .page :is(h1, h2, h3) {
   font-family: var(--font-serif);
   line-height: 1.12;
-  letter-spacing: -.025em;
+  letter-spacing:var(--tracking-heading);
   text-wrap: balance;
 }
 .page h2 { font-size: clamp(1.6rem, 2.7vw, 2.55rem); }
@@ -49,7 +49,7 @@
   content: '';
   background: linear-gradient(90deg, rgb(2 37 33 / 96%), rgb(3 48 42 / 85%) 31%, rgb(4 52 44 / 28%) 68%, transparent);
 }
-.heroInner { width: min(calc(100% - 3rem), var(--container)); margin-inline: auto; }
+.heroInner { width: var(--content-width); margin-inline: auto; }
 .hero h1 { max-width: 16ch; font-size: clamp(2.55rem, 4.15vw, 4.5rem); text-wrap: balance; }
 .hero h1 > span { display: block; }
 .heroInner > p { max-width: 55ch; margin: 1.15rem 0 1.4rem; font-size: clamp(1rem, 1.3vw, 1.2rem); }

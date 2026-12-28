@@ -9,11 +9,15 @@ const paragraphs = lines => lines.map(line => <p key={line}>{line}</p>);
 
 const icons = [Building2, Sprout, Users, Compass, Globe2];
 
-function Milestones({ lines, lang }) {
+function Milestones({ lines, lang, columns = false }) {
+  const items = lines.slice(1, lines.length === 7 ? -1 : undefined);
+  const split = Math.ceil(items.length / 2);
   return (
     <div lang={lang}>
-      <h5>{lines[0]}</h5>
-      <ul>{lines.slice(1, lines.length === 7 ? -1 : undefined).map(line => <li key={line}>{line}</li>)}</ul>
+      <h4>{lines[0]}</h4>
+      {columns ? <div className={s.initiativeColumns}>
+        {[items.slice(0, split), items.slice(split)].map((group, i) => <ul key={i}>{group.map(line => <li key={line}>{line}</li>)}</ul>)}
+      </div> : <ul>{items.map(line => <li key={line}>{line}</li>)}</ul>}
       {lines.length === 7 && <p>{lines[6]}</p>}
     </div>
   );
@@ -39,12 +43,12 @@ export function Roadmap() {
           <button type="button" lang={tamil ? 'en' : 'ta'} onClick={() => setLang(tamil ? 'en' : 'ta')}>
             <Languages size={18} aria-hidden="true" />{tamil ? 'English' : 'தமிழ்'}
           </button>
-          <h2 id="roadmap-title">{c.title}</h2>
+          <h1 id="roadmap-title">{c.title}</h1>
           {paragraphs(c.brand)}
-          <h3>{c.intro[0]}</h3>
+          <h2>{c.intro[0]}</h2>
           {paragraphs(c.intro.slice(1))}
         </header>
-        <h3>{c.timeline}</h3>
+        <h2>{c.timeline}</h2>
         <div ref={timelineRef} className={`${s.timeline} stagger-reveal`}>
           {c.phases.map((item, i) => {
             const Icon = icons[i];
@@ -57,16 +61,16 @@ export function Roadmap() {
           })}
         </div>
         <article ref={phaseRef} id="roadmap-phase" className={`${s.phase} stagger-reveal`}>
-          <h4 aria-live="polite">{phase.title}</h4>
+          <h3 aria-live="polite">{phase.title}</h3>
           <p>{phase.objective}</p>
-          <div className={s.grid}>
-            <Milestones lines={phase.initiatives} />
-            <Milestones lines={phase.targets} />
-            <Milestones lines={phase.indicators.length ? phase.indicators : content.en.phases[active].indicators} lang="en" />
+          <div className={s.phaseGrid}>
+            <div className={s.initiativesCard}><Milestones lines={phase.initiatives} columns /></div>
+            <div className={s.phaseInfoCard}><Milestones lines={phase.targets} /></div>
+            <div className={s.phaseInfoCard}><Milestones lines={phase.indicators.length ? phase.indicators : content.en.phases[active].indicators} lang="en" /></div>
           </div>
           {paragraphs(phase.note)}
         </article>
-        <h3>{c.summary}</h3>
+        <h2>{c.summary}</h2>
         <p className={s.notice}>{c.notice}</p>
         <div ref={tableRef} className={`${s.scroll} stagger-reveal`} tabIndex={0} role="region" aria-label={c.summary}>
           <table>
@@ -76,22 +80,22 @@ export function Roadmap() {
             ))}</tbody>
           </table>
         </div>
-        <h3>{c.priorities[0]}</h3>
+        <h2>{c.priorities[0]}</h2>
         {paragraphs(c.priorities.slice(1))}
         <div ref={cardsRef} className={`${s.grid} stagger-reveal`}>
           {c.cards.map(line => {
             const [title, ...body] = line.split('\n');
-            return <article key={title}><CheckCircle2 aria-hidden="true" /><h4>{title}</h4>{paragraphs(body)}</article>;
+            return <article key={title}><CheckCircle2 aria-hidden="true" /><h3>{title}</h3>{paragraphs(body)}</article>;
           })}
         </div>
-        <h3>{c.progress[0]}</h3>
+        <h2>{c.progress[0]}</h2>
         <p>{c.progress[1]}</p>
         <ul ref={progressRef} className={`${s.progress} stagger-reveal`}>{c.progress.slice(2, -1).map(line => <li key={line}>{line}</li>)}</ul>
         <p>{c.progress.at(-1)}</p>
         <div ref={closingRef} className={`${s.closing} stagger-reveal`}>
-          <h3>{c.commitment[0]}</h3>
+          <h2>{c.commitment[0]}</h2>
           {paragraphs(c.commitment.slice(1))}
-          <h3>{c.join[0]}</h3>
+          <h2>{c.join[0]}</h2>
           {paragraphs(c.join.slice(1))}
         </div>
       </div>

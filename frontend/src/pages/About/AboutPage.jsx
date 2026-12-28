@@ -165,11 +165,11 @@ useEffect(() => {
     <a className="skip-link" href="#about-main">Skip to main content</a>
     <SiteHeader />
     <main id="about-main">
-      <section className={styles.hero} aria-labelledby="about-hero-title">
+      <section data-hero="scenic" className={styles.hero} aria-labelledby="about-hero-title">
         <div className={`${styles.heroInner} hero-entrance`}>
           <p className={styles.heroEyebrow}>About LIVE IN PEACE</p>
           <h1 id="about-hero-title">{tamil ? <>மனிதகுலத்தின் சிறந்த எதிர்காலம் நம்மிடமிருந்தே <em>தொடங்குகிறது!</em></> : <>Building a Better Humanity <em>Begins With Us.</em></>}</h1>
-          <p className={styles.heroTagline}>Learn Peace <span>•</span> Live Peace <span>•</span> Share Peace</p>
+          <p data-hero-lead="" className={styles.heroTagline}>Learn Peace <span>•</span> Live Peace <span>•</span> Share Peace</p>
           <div className={styles.heroActions}><a className={styles.goldButton} href="#purpose">Explore Our Purpose <ArrowRight size={18}/></a><LocaleAnchor className={styles.outlineButton} href="/#join">Join LIVE IN PEACE <ArrowRight size={17}/></LocaleAnchor></div>
         </div>
       </section>

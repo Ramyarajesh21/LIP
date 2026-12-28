@@ -5,7 +5,7 @@ import {
   ArrowRight, ArrowUpRight, Baby, BookOpen, Brain, BriefcaseBusiness,
   ChartNoAxesCombined, ChevronRight, CircleCheck, Compass, Earth, GraduationCap,
   HandHeart, Handshake, Heart, HeartHandshake, HeartPulse, House, Landmark,
-  Laptop, Leaf, PersonStanding, Settings, ShieldCheck, Sprout, UserRound, UsersRound, X
+  Laptop, PersonStanding, Settings, ShieldCheck, Sprout, UserRound, UsersRound, X
 } from 'lucide-react';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
 import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
@@ -184,9 +184,8 @@ export default function FutureCivilization() {
     <a className="skip-link" href="#future">{tamil?'உள்ளடக்கத்திற்குச் செல்லவும்':'Skip to content'}</a>
     <SiteHeader />
     <main id="future" lang={lang} key={lang} className={base.page+' '+s.page}>
-      <section className={base.hero}>
+      <section data-hero="panorama" className={base.hero}>
         <img src={assets+'hero.webp'} width="2100" height="700" fetchPriority="high" alt={c.heading}/>
-        <Leaf className={base.leaf}/>
         <Reveal className={base.copy}>
           <strong>{c.eyebrow}</strong>
           <h1>{c.heading}</h1><h2>{c.headline}</h2><p>{c.subtitle}</p>

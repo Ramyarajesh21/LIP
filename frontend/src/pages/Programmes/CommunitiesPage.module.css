@@ -1,16 +1,16 @@
 ﻿.shell { color: var(--navy-deep); background: var(--ivory); }
-.page { --community-forest: #073b32; overflow: hidden; background: var(--ivory); color: var(--navy-deep); font: 400 1rem/1.7 var(--font-sans); }
+.page { --community-forest: var(--navy-deep); overflow: hidden; background: var(--ivory); color: var(--navy-deep); font: 400 1rem/1.7 var(--font-sans); }
 .page :is(h1,h2,h3,p) { margin: 0; }
-.page :is(h1,h2,h3) { font-family: var(--font-serif); letter-spacing: -.025em; text-wrap: balance; }
+.page :is(h1,h2,h3) { font-family: var(--font-serif); letter-spacing:var(--tracking-heading); text-wrap: balance; }
 .container { width: min(calc(100% - 3rem), 1280px); margin-inline: auto; }
 .hero { position: relative; isolation: isolate; display: grid; min-height: clamp(510px, 46vw, 680px); align-items: center; overflow: hidden; padding: clamp(3.5rem, 5vw, 5rem) max(1.5rem, calc((100vw - 1280px) / 2)) clamp(5rem, 7vw, 6rem); color: #fff; background: var(--community-forest); }
 .heroImage { position: absolute; inset: 0 0 0 auto; z-index: -2; width: 65%; height: 100%; object-fit: cover; object-position: 55% center; }
-.hero::before { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#073b32 0%,#073b32 31%,rgb(7 59 50 / 92%) 45%,rgb(7 59 50 / 22%) 75%,rgb(7 59 50 / 5%)),linear-gradient(0deg,rgb(4 39 33 / 42%),transparent 60%); content: ''; }
+.hero::before { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#08253b 0%,#08253b 31%,rgb(8 37 59 / 92%) 45%,rgb(8 37 59 / 22%) 75%,rgb(8 37 59 / 5%)),linear-gradient(0deg,rgb(3 29 43 / 42%),transparent 60%); content: ''; }
 .heroContent { width: min(100%,1280px); margin-inline: auto; animation: community-rise 650ms cubic-bezier(.2,.7,.25,1) both; }
 .eyebrow { color: var(--green-dark); font-size: .73rem; font-weight: 800; letter-spacing: .15em; line-height: 1.5; text-transform: uppercase; }
 .hero .eyebrow { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; color: var(--gold-light); }
 .hero .eyebrow::after { width: 3rem; height: 1px; background: currentColor; content: ''; }
-.hero h1 { max-width: 12ch; color: #fff; font-size: clamp(2.7rem,5vw,4.75rem); line-height: 1.03; }
+.hero h1 { max-width: 12ch; color: #fff; font-size: var(--type-display); font-weight: var(--weight-heading); line-height: 1.03; }
 .heroLead { max-width: 34rem; margin-top: 1.15rem !important; color: #fff2cc; font: 600 clamp(1.15rem,1.7vw,1.4rem)/1.5 var(--font-serif); }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
 .goldButton,.outlineButton { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: .5rem; padding: .7rem 1rem; border: 1px solid var(--gold-light); border-radius: 999px; font-size: .86rem; font-weight: 750; text-decoration: none; transition: transform 200ms ease,background-color 200ms ease,color 200ms ease; }
@@ -33,7 +33,7 @@
 .focusGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; margin-top: 1rem; }
 .focusGrid article { display: flex; min-height: 88px; align-items: center; gap: .65rem; padding: .8rem; border: 1px solid #e9dfc9; border-radius: 10px; background: #fffdf7; box-shadow: 0 5px 15px rgb(17 38 53 / 4%); }
 .focusGrid svg { flex: 0 0 auto; width: 25px; height: 25px; color: var(--green-dark); stroke-width: 1.8; }
-.focusGrid h3 { color: var(--navy); font-size: .95rem; line-height: 1.25; }
+.focusGrid h3 { overflow-wrap: anywhere; color: var(--navy); font-size: .95rem; line-height: 1.25; }
 .programmes { padding-block: clamp(3.6rem,6vw,5rem); background: #fff; }
 .sectionHeading { max-width: 800px; margin: 0 auto 1.8rem; text-align: center; }
 .sectionHeading h2 { font-size: clamp(1.9rem,3.3vw,2.8rem); }
@@ -51,7 +51,7 @@
 .cardImage img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 450ms ease; }
 .card:hover .cardImage img { transform: scale(1.035); }
 .cardBody { position: relative; min-height: 160px; padding: 1rem 1rem 1.15rem; }
-.cardIndex { display: inline-block; margin-bottom: .4rem; color: var(--gold-deep); font: 700 .82rem/1 var(--font-sans); letter-spacing: .1em; }
+.cardIndex { display: inline-block; margin-bottom: .4rem; color: var(--gold-text); font: 700 .82rem/1 var(--font-sans); letter-spacing: .1em; }
 .card h3 { color: var(--navy-deep); font-size: clamp(1.08rem,1.45vw,1.3rem); line-height: 1.2; }
 .cardBody p { margin-top: .55rem; color: #536167; font-size: .9rem; line-height: 1.52; }
 .club { padding-block: clamp(2.8rem,4vw,3.8rem); background: var(--ivory); }
@@ -69,7 +69,7 @@
 .closing { position: relative; isolation: isolate; display: grid; min-height: 420px; align-items: center; overflow: hidden; padding: clamp(3.5rem,6vw,5rem) max(1.5rem,calc((100vw - 1280px)/2)); color: #fff; background: var(--community-forest); }
 .closing > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
 .closing::before { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,rgb(5 42 36 / 96%),rgb(5 42 36 / 87%) 35%,rgb(5 42 36 / 48%) 68%,rgb(5 42 36 / 32%)); content: ''; }
-.closingInner { width: min(100%,780px); margin-inline: auto; }
+.closingInner { width: min(100%,var(--container-reading)); margin-inline: auto; }
 .closingInner h2 { max-width: 19ch; color: #fff; font-size: clamp(2.1rem,4vw,3.6rem); line-height: 1.08; }
 .closingInner > p:not(.eyebrow) { margin: .75rem 0 1.2rem; color: #fff2cc; font: 600 1.2rem/1.5 var(--font-serif); }
 @keyframes community-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
@@ -87,7 +87,7 @@
   .container { width: min(calc(100% - 2rem),1280px); }
   .hero { min-height: 0; align-items: end; padding: 0 1.25rem 5rem; }
   .heroImage { inset: 0 0 auto; width: 100%; height: min(68vw,340px); object-position: 58% center; }
-  .hero::before { background: linear-gradient(180deg,rgb(7 59 50 / 3%) 0,rgb(7 59 50 / 9%) 19%,#073b32 52%,#073b32 100%); }
+  .hero::before { background: linear-gradient(180deg,rgb(8 37 59 / 3%) 0,rgb(8 37 59 / 9%) 19%,#08253b 52%,#08253b 100%); }
   .heroContent { padding-top: clamp(245px,60vw,355px); }
   .hero h1 { max-width: 14ch; font-size: clamp(2.45rem,9vw,3.7rem); }
   .introGrid { grid-template-columns: 1fr; }

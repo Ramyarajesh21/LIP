@@ -44,14 +44,12 @@ export function CorporatesPage() {
     <a className="skip-link" href="#corporates-main">{content.skip}</a>
     <SiteHeader />
     <main id="corporates-main" className={s.page} lang={lang}>
-      <section className={s.hero} aria-labelledby="corporates-title">
+      <section data-hero="split" className={s.hero} aria-labelledby="corporates-title">
         <img className={s.heroPhoto} src={corporateAssets.hero.src} width={corporateAssets.hero.width} height={corporateAssets.hero.height} alt={corporateAssets.hero.alt} fetchPriority="high" decoding="async" />
         <div className={s.heroInner}>
           <p className={s.eyebrow}>{content.heroEyebrow}</p>
           <h1 id="corporates-title">{content.heroTitle}</h1>
-          <p className={s.heroLead}>{content.heroLead}</p>
-          <p className={s.heroBody}>{content.heroBody}</p>
-          <p className={s.heroBelief}>{content.heroBelief}</p>
+          <p data-hero-lead="" className={s.heroLead}>{content.heroLead}</p>
           <div className={s.heroActions}>
             <a className={s.primaryAction} href="#corporate-partnerships">{content.heroActions[0]} <ArrowRight aria-hidden="true" size={17} /></a>
             <a className={s.secondaryAction} href="#corporate-programmes">{content.heroActions[1]} <ArrowRight aria-hidden="true" size={17} /></a>
@@ -65,7 +63,7 @@ export function CorporatesPage() {
           <Reveal className={s.introLayout}>
             <div className={s.introStory}>
               <img src={corporateAssets.workplace.src} width={corporateAssets.workplace.width} height={corporateAssets.workplace.height} alt={corporateAssets.workplace.alt} loading="lazy" decoding="async" />
-              <div><p className={s.sectionEyebrow}>LIVE IN PEACE</p><h2>{content.whyTitle}</h2><span className={s.goldRule} aria-hidden="true" /><p>{content.whyBody}</p><p className={s.introLead}>{content.whyLead}</p><BulletList items={content.whyPoints} /></div>
+              <div><p className={s.sectionEyebrow}>LIVE IN PEACE</p><h2>{content.whyTitle}</h2><span className={s.goldRule} aria-hidden="true" /><p>{content.whyBody}</p><p className={s.introLead}>{content.whyLead}</p><p>{content.heroBody}</p><p>{content.heroBelief}</p><BulletList items={content.whyPoints} /></div>
             </div>
             <div className={s.approach}>
               <p className={s.sectionEyebrow}>A HUMAN-CENTRED FRAMEWORK</p><h2>{content.approachTitle}</h2><p>{content.approachLead}</p><p className={s.approachIntro}>{content.approachIntro}</p>

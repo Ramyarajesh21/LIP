@@ -1,4 +1,4 @@
-import { useLocale } from '../../locale.jsx';
+import { useLocale, LocaleAnchor } from '../../locale.jsx';
 import { useEffect, useLayoutEffect } from 'react';
 import { Activity, ArrowRight, Brain, Check, Heart, Leaf, ShieldCheck, Users } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
@@ -48,12 +48,12 @@ function Section({ item, number, children, variant = '' }) {
 }
 
 function Hero({ item, language }) {
-  return <section className={s.hero} aria-labelledby="healthcare-title">
+  return <section data-hero="clinical" className={s.hero} aria-labelledby="healthcare-title">
     <Photo slot="hero" className={s.heroPhoto} priority decorative />
     <div className={`${s.heroInner} hero-entrance`}>
       <h1 id="healthcare-title">{language === 'ta' ? '\u0b9a\u0bc1\u0b95\u0bbe\u0ba4\u0bbe\u0bb0 \u0ba8\u0bbf\u0baa\u0bc1\u0ba3\u0bb0\u0bcd\u0b95\u0bb3\u0bcd' : 'Healthcare Professionals Programmes'}</h1>
-      <p className={s.heroLead}>{item.lines[0]}</p>
-      <span className={s.goldRule} aria-hidden="true" />
+      <p data-hero-lead="" className={s.heroLead}>{item.lines[0]}</p>
+      <span className={s.goldRule} aria-hidden="true" /><LocaleAnchor className="button button--gold" href="/get-involved/partnerships">{language === 'ta' ? '\u0b95\u0bc2\u0b9f\u0bcd\u0b9f\u0bbe\u0ba3\u0bcd\u0bae\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0b95 \u0b8e\u0b99\u0bcd\u0b95\u0bb3\u0bc8\u0ba4\u0bcd \u0ba4\u0bca\u0b9f\u0bb0\u0bcd\u0baa\u0bc1\u0b95\u0bca\u0bb3\u0bcd\u0bb3\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd' : 'Get in Touch for Partnership'} <ArrowRight size={18} aria-hidden="true" /></LocaleAnchor>
     </div>
     <svg viewBox="0 0 1200 84" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--gold-light)" d="M0 4Q158 95 420 49T862 46Q1090 84 1200 6V84H0Z" /><path fill="#fcf9f1" d="M0 12Q158 98 420 53T862 52Q1090 90 1200 21V84H0Z" /></svg>
   </section>;
@@ -174,7 +174,6 @@ function HealthcareSections({ data, language }) {
       <Photo slot="closing" className={s.closingPhoto} decorative />
       <div className={s.closingContent}><h2 id="healthcare-15">{closing.title.replace(/^\d+\.\s*/, '')}</h2><span className={s.goldRule} />
         <Paragraphs lines={closing.lines.slice(0, 2)} /><p className={s.closingStatement}>{closing.lines[2]}</p><p className={s.closingMotto}>{closing.lines[3]}</p>
-        <a className={s.closingAction} href="#healthcare-11">{language === 'ta' ? '\u0b95\u0bc2\u0b9f\u0bcd\u0b9f\u0bbe\u0ba3\u0bcd\u0bae\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0b95 \u0b8e\u0b99\u0bcd\u0b95\u0bb3\u0bc8\u0ba4\u0bcd \u0ba4\u0bca\u0b9f\u0bb0\u0bcd\u0baa\u0bc1\u0b95\u0bca\u0bb3\u0bcd\u0bb3\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd' : 'Get in Touch for Partnership'} <ArrowRight size={18} aria-hidden="true" /></a>
       </div>
     </section>
   </>;

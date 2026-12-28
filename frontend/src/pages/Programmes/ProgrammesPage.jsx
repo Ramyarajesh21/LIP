@@ -110,7 +110,7 @@ export function ProgrammesPage() {
       <a className="skip-link" href="#programme-main">{tamil ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
       <SiteHeader />
       <main id="programme-main" className={s.page}>
-        <section className={s.hero}>
+        <section data-hero="photo" className={s.hero}>
           <img src={base + 'hero image.png'} fetchPriority="high" alt="An intergenerational learning circle outdoors" />
           <div className="hero-entrance">
             <p className="eyebrow eyebrow--gold">{tamil ? 'எங்கள் திட்டங்கள்' : 'Our Programmes'}</p>

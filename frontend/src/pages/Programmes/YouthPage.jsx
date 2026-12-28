@@ -88,7 +88,7 @@ export function YouthPage() {
     <a className="skip-link" href="#youth">{ta ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
     <SiteHeader />
     <main className={s.page} lang={language} id="youth">
-      <section className={s.hero}>
+      <section data-hero="split" className={s.hero}>
         <Photo hero name="Hero-image" alt={ta ? 'இளம் மாணவர்கள்' : 'Young students looking ahead together'} />
         <div>
           <strong>LIVE IN PEACE<br />{ta ? 'இளைஞர் திட்டம்' : 'Youth Programme'}</strong>

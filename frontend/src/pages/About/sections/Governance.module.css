@@ -11,16 +11,16 @@
 .inner { width: min(92%, var(--container)); margin-inline: auto; }
 .inner header { max-width: 84ch; margin-inline: auto; text-align: center; }
 .inner p { margin: .7rem 0; white-space: pre-line; color: inherit; }
-.inner h2, .inner h3, .inner h4 {
+.inner h1, .inner h2, .inner h3 {
   color: inherit;
   font: 650 clamp(1.35rem, 2vw, 1.85rem)/1.35 var(--font-serif);
   margin: 2.5rem 0 1rem;
   text-wrap: balance;
 }
-.inner h2 { font-size: clamp(1.95rem, 4vw, 3.4rem); margin-top: 1rem; }
-.inner header h3 { margin-top: 1rem; color: var(--green-dark); }
-.inner h4 { margin: .6rem 0; font-size: 1.3rem; }
-.section:lang(ta) :is(h2, h3, h4) { line-height: 1.6; }
+.inner h1 { font-size: var(--type-page); margin-top: 1rem; }
+.inner header h2 { margin-top: 1rem; color: var(--green-dark); }
+.inner h3 { margin: .6rem 0; font-size: 1.3rem; }
+.section:lang(ta) :is(h1, h2, h3) { line-height: 1.6; }
 .inner button {
   display: inline-flex;
   align-items: center;
@@ -83,7 +83,7 @@
   font-weight: 650;
 }
 .inner summary::-webkit-details-marker { display: none; }
-.inner summary h3 { font: inherit; margin: 0; }
+.inner summary h2 { font: inherit; margin: 0; }
 .inner summary:hover, .inner details[open] summary { color: var(--green-dark); }
 .inner details[open] { border-color: var(--gold); padding-bottom: 1rem; }
 .inner details[open] summary svg:last-child { transform: rotate(180deg); }
@@ -97,7 +97,7 @@
   border-top: 4px solid var(--gold);
 }
 .commitment svg { width: 2.5rem; height: 2.5rem; color: var(--gold-light); }
-.commitment h3, .promise h3 { margin-top: 0; color: var(--gold-light); }
+.commitment h2, .promise h2 { margin-top: 0; color: var(--gold-light); }
 .commitment ul { columns: 2 22rem; column-gap: 3rem; }
 .commitment li { break-inside: avoid; }
 .commitment li::marker { color: var(--gold-light); }
@@ -113,4 +113,4 @@
 .inner details > div { max-width: 85ch; }
 .inner details p + p { border-top: 1px solid var(--line); padding-top: .7rem; }
 .promise { text-align: center; background: var(--green-dark); }
-.promise h3 { color: var(--white); }
+.promise h2 { color: var(--white); }

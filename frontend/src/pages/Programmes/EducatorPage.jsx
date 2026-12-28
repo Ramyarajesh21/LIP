@@ -49,14 +49,14 @@ export function EducatorPage() {
     <a className="skip-link" href="#educator-main">{language === 'ta' ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
     <SiteHeader />
     <main id="educator-main" className={s.page}>
-      <section className={s.hero} aria-labelledby="educator-title">
+      <section data-hero="story" className={s.hero} aria-labelledby="educator-title">
         <Photo file="hero-background.png" alt="An educator facilitating a group learning conversation" className={s.heroImage} eager/>
-        <div className={s.heroShade}/><div className={s.heroContent}><p className={s.heroEyebrow}>LIVE IN PEACE EDUCATOR</p><h1 id="educator-title">{c.hero}</h1><span className={s.goldRule}/><p>{c.heroBody}</p><p>{c.heroMore}</p><strong>{c.principle}</strong>
+        <div data-hero-shade="" className={s.heroShade}/><div className={s.heroContent}><p className={s.heroEyebrow}>LIVE IN PEACE EDUCATOR</p><h1 id="educator-title">{c.hero}</h1><span className={s.goldRule}/><p>{c.heroBody}</p>
           <div className={s.actions}><LocaleAnchor className={s.goldButton} href="/#join">{c.actions[0]}<ArrowRight aria-hidden="true" size={16}/></LocaleAnchor><a className={s.outlineButton} href="#training">{c.actions[1]}<ArrowRight aria-hidden="true" size={16}/></a><LocaleAnchor className={s.outlineButton} href="/#join">{c.actions[2]}<ArrowRight aria-hidden="true" size={16}/></LocaleAnchor></div>
         </div><div className={s.heroEdge}/>
       </section>
 
-      <section className={s.section}><div className={s.container}><div className={s.introGrid}><div><Heading title={c.who}/><p className={s.lead}>{c.definition}</p><h3 className={s.minor}>An educator helps participants:</h3><Checks items={c.helps}/><p className={s.note}>{c.roleSummary}</p></div><Photo file="about-educator.png" alt="An educator guiding a small group of learners" className={s.introPhoto}/></div></div></section>
+      <section className={s.section}><div className={s.container}><div className={s.introGrid}><div><Heading title={c.who}/><p className={s.lead}>{c.definition}</p><p>{c.heroMore}</p><p>{c.principle}</p><h3 className={s.minor}>An educator helps participants:</h3><Checks items={c.helps}/><p className={s.note}>{c.roleSummary}</p></div><Photo file="about-educator.png" alt="An educator guiding a small group of learners" className={s.introPhoto}/></div></div></section>
 
       <section className={`${s.section} ${s.ivory}`}><div className={s.container}><Heading title={c.why} intro={c.whyIntro}/><div className={s.objectives}>{c.objectives.map((item,i) => { const Icon = [BookOpen,HeartPulse,Heart,UsersRound,Lightbulb,Network,Globe2,HandHeart][i]; return <article key={item}><Icon aria-hidden="true"/><p>{item}</p></article>; })}</div></div></section>
 

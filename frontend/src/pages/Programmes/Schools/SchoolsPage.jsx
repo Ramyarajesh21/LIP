@@ -161,7 +161,7 @@ function Hero({ data, tamil }) {
   }
   return (
     <>
-      <section className={s.hero}>
+      <section data-hero="photo" className={s.hero}>
         <img src={base + 'hero.png'} alt="" fetchPriority="high" />
         <div className={`${s.heroInner} hero-entrance`}>
           <span className="eyebrow eyebrow--gold" lang={tamil ? 'ta' : 'en'}>{tamil ? 'பள்ளிகள் மற்றும் கல்வி நிறுவனங்கள்' : 'Schools & Educational Institutions'}</span>
@@ -174,7 +174,7 @@ function Hero({ data, tamil }) {
         </div>
         <svg viewBox="0 0 1200 84" preserveAspectRatio="none" aria-hidden="true">
           <path fill="var(--gold-light)" d="M0 4Q158 95 420 49T862 46Q1090 84 1200 6V84H0Z" />
-          <path fill="var(--paper)" d="M0 12Q158 98 420 53T862 52Q1090 90 1200 21V84H0Z" />
+          <path fill="var(--school-paper)" d="M0 12Q158 98 420 53T862 52Q1090 90 1200 21V84H0Z" />
         </svg>
       </section>
       <div ref={introRef} className={`page-container ${s.intro} stagger-reveal`}><Paragraphs lines={data.intro.slice(1)} /></div>

@@ -66,7 +66,7 @@ export default function GlobalMovement() {
     <a className="skip-link" href="#movement">{tamil ? 'உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to content'}</a>
     <SiteHeader />
     <main id="movement" lang={lang} key={lang} className={base.page+' '+s.page}>
-      <section className={base.hero}>
+      <section data-hero="panorama" className={base.hero}>
         <img src={assets+'hero.png'} alt={tamil ? c.slogan : 'People of different generations joining hands'} fetchPriority="high" width="2172" height="724"/>
         <Leaf className={base.leaf} aria-hidden="true"/>
         <Reveal className={base.copy}>

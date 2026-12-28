@@ -1,0 +1,30 @@
+﻿function getAreas(){
+let h=document.querySelector('main h1'),hero=h.closest('section,header'),top=hero.getBoundingClientRect().top,areas=[],tree=document.createTreeWalker(hero,NodeFilter.SHOW_TEXT)
+while(tree.nextNode()){
+let t=tree.currentNode,e=t.parentElement,z=getComputedStyle(e)
+if(!t.textContent.trim()||e.closest('svg,.sr-only,.why-feature-section')||!e.getClientRects().length)continue
+let r=document.createRange();r.selectNodeContents(t)
+for(let b of r.getClientRects())if(b.width>1&&b.height>1)areas.push([b.left,b.top-top,b.right,b.bottom-top,z.color,t.textContent.trim().slice(0,13),parseFloat(z.fontSize)>=(+z.fontWeight>=700?18.67:24)?3:4.5])
+}
+return areas
+}
+async function pixels(src,areas){
+let im=new Image;im.src='data:image/png;base64,'+src;await im.decode()
+let canvas=document.createElement('canvas');canvas.width=im.width;canvas.height=im.height
+let c=canvas.getContext('2d');c.drawImage(im,0,0)
+let d=c.getImageData(0,0,im.width,im.height).data
+function lum(rgb){return rgb.reduce((a,x,i)=>a+[.2126,.7152,.0722][i]*(x<=10?x/3294.6:((x/255+.055)/1.055)**2.4),.05)}
+return areas.map(([l,t,r,b,color,label,limit])=>{
+let f=lum(color.match(/\d+/g).slice(0,3).map(Number)),min=22
+for(let y=Math.max(0,Math.round((t*.8+b*.2)/2));y<Math.min(im.height,(t*.2+b*.8)/2);y++)for(let x=Math.max(0,Math.round(l/2)+1);x<Math.min(im.width,r/2-1);x++){
+let i=(y*im.width+x)*4,L=lum([d[i],d[i+1],d[i+2]])
+min=Math.min(min,Math.max(f/L,L/f))}
+return [label,+min.toFixed(2),limit]})
+}
+async function contrast(m){
+let a=await ev('('+getAreas.toString()+')()')
+await ev("var style24=document.createElement('style');style24.textContent='main *{-webkit-text-fill-color:transparent!important;text-shadow:none!important;transition:none!important}';document.head.append(style24);true")
+let img=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:m.top,width:m.width,height:m.height,scale:.5}})
+await ev('style24.remove()')
+return ev('('+pixels.toString()+')("'+img.data+'",'+JSON.stringify(a)+')')
+}

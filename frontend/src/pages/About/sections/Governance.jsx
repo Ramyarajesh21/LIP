@@ -24,18 +24,18 @@ export function Governance() {
           <button type="button" lang={tamil ? 'en' : 'ta'} onClick={() => setLang(tamil ? 'en' : 'ta')}>
             <Languages size={18} aria-hidden="true" />{tamil ? 'English' : 'தமிழ்'}
           </button>
-          <h2 id="transparency-governance-title">{c.title}</h2>
-          <h3>{c.hero[1]}</h3>
+          <h1 id="transparency-governance-title">{c.title}</h1>
+          <h2>{c.hero[1]}</h2>
           {paragraphs(c.hero.slice(2))}
         </header>
         <article ref={commitmentRef} className={`${s.commitment} stagger-reveal`}>
           <ShieldCheck aria-hidden="true" />
-          <h3>{c.commitment[0]}</h3>
+          <h2>{c.commitment[0]}</h2>
           {paragraphs(c.commitment.slice(1, 3))}
           <ul>{c.commitment.slice(3, -1).map(line => <li key={line}>{line}</li>)}</ul>
           <p>{c.commitment.at(-1)}</p>
         </article>
-        <h3>{c.principles[0]}</h3>
+        <h2>{c.principles[0]}</h2>
         <p>{c.principles[1]}</p>
         <div ref={structureRef} className={`${s.grid} stagger-reveal`}>
           {c.principles.slice(2).map(line => {
@@ -43,21 +43,21 @@ export function Governance() {
             return <article key={line}><ShieldCheck aria-hidden="true" /><p><strong>{line.slice(0, split)}</strong>{line.slice(split)}</p></article>;
           })}
         </div>
-        <h3>{c.structure[0]}</h3>
+        <h2>{c.structure[0]}</h2>
         {paragraphs(c.structure.slice(1, 3))}
         <div className={s.grid}>
           {c.structure.slice(3, 13).map((title, i) => i % 2 === 0 && (
-            <article key={title}><Users aria-hidden="true" /><h4>{title}</h4><p>{c.structure[i + 4]}</p></article>
+            <article key={title}><Users aria-hidden="true" /><h3>{title}</h3><p>{c.structure[i + 4]}</p></article>
           ))}
         </div>
         <aside>{paragraphs(c.structure.slice(13))}</aside>
         <div ref={policiesRef} className="stagger-reveal">{c.policies.map(([title, ...lines]) => (
           <details key={title}>
-            <summary><h3>{title}</h3><ChevronDown aria-hidden="true" /></summary>
+            <summary><h2>{title}</h2><ChevronDown aria-hidden="true" /></summary>
             <div>{paragraphs(lines)}</div>
           </details>
         ))}</div>
-        <h3>{c.faq[0]}</h3>
+        <h2>{c.faq[0]}</h2>
         <div ref={faqRef} className="stagger-reveal">{c.faq.slice(1).map(item => {
           const [question, ...answer] = item.split('\n');
           return (
@@ -68,7 +68,7 @@ export function Governance() {
           );
         })}</div>
         <div ref={promiseRef} className={`${s.promise} stagger-reveal`}>
-          <h3>{c.promise[0]}</h3>
+          <h2>{c.promise[0]}</h2>
           {paragraphs(c.promise.slice(1))}
         </div>
       </div>

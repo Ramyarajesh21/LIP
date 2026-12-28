@@ -36,7 +36,7 @@ export function CommunitySections({ tamil }) {
     </section>
     <section ref={educatorsRef} id="educators" className="educator-section section-pad page-container stagger-reveal">
       <div className="educator-section__icon"><HandHeart size={48} strokeWidth={1.2} aria-hidden="true" /></div>
-      <div><SectionHeading eyebrow="BECOME A LIVE IN PEACE EDUCATOR" title={homeContent.educators.title} intro={homeContent.educators.description} animateTitle /></div>
+      <div><SectionHeading eyebrow="BECOME A LIVE IN PEACE EDUCATOR" titleLang="en" title={homeContent.educators.title} intro={homeContent.educators.description} animateTitle /></div>
       <a className="round-link" href="#join" aria-label="Become a LIVE IN PEACE Educator"><ArrowRight size={20} aria-hidden="true" /></a>
     </section>
     <section id="join" className="join-section">
@@ -61,7 +61,7 @@ export function CommunitySections({ tamil }) {
     </section>
     <section id="commitment" className="commitment-section section-pad">
       <div ref={commitmentsRef} className="page-container commitment-section__inner stagger-reveal">
-        <div><SectionHeading eyebrow={tamil ? 'எமது உறுதிப்பாடுகள்' : 'OUR COMMITMENT'} title="We are committed to:" animateTitle /></div>
+        <div><SectionHeading eyebrow={tamil ? 'எமது உறுதிப்பாடுகள்' : 'OUR COMMITMENT'} titleLang="en" title="We are committed to:" animateTitle /></div>
         <ul ref={commitmentListRef} className="stagger-reveal">{homeContent.commitments.map((item) => <li key={item}><Heart size={16} aria-hidden="true" />{item}</li>)}</ul>
       </div>
     </section>

@@ -85,7 +85,7 @@ export default function HumanityPeace() {
     <a className="skip-link" href="#humanity">{english ? 'Skip to content' : 'உள்ளடக்கத்திற்குச் செல்லவும்'}</a>
     <SiteHeader />
     <main id="humanity" className={s.page} lang={lang} key={lang}>
-      <section className={s.hero}>
+      <section data-hero="panorama" className={s.hero}>
         <img src={assets+'hero.png'} alt={c.slogan} width="2172" height="724" fetchPriority="high"/>
         <Leaf className={s.leaf}/>
         <Reveal className={s.copy}>
