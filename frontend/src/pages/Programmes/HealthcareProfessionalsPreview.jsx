@@ -1,4 +1,5 @@
 import { useLocale, LocaleAnchor } from '../../locale.jsx';
+import { PrimaryHeading } from '../../components/common/SectionHeading.jsx';
 import { useEffect, useLayoutEffect } from 'react';
 import { Activity, ArrowRight, Brain, Check, Heart, Leaf, ShieldCheck, Users } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
@@ -16,9 +17,10 @@ function Reveal({ children, className = '' }) {
   return <div ref={ref} className={`stagger-reveal ${className}`}>{children}</div>;
 }
 
-function PageHeading({ item, id }) {
+function PageHeading({ item, id, primary }) {
+  const Title = primary ? PrimaryHeading : 'h2';
   return <header className={s.heading}>
-    <h2 id={id}>{item.title.replace(/^\d+\.\s*/, '')}</h2><span className={s.goldRule} aria-hidden="true" />
+    <Title id={id}>{item.title.replace(/^\d+\.\s*/, '')}</Title><span className={s.goldRule} aria-hidden="true" />
   </header>;
 }
 
@@ -41,7 +43,7 @@ function Photo({ slot, className = '', priority = false, decorative = false }) {
 function Section({ item, number, children, variant = '' }) {
   return <section className={`${s.section} ${variant}`} aria-labelledby={`healthcare-${number}`}>
     <div className={s.container}>
-      <PageHeading item={item} id={`healthcare-${number}`} />
+      <PageHeading item={item} id={`healthcare-${number}`} primary={number === 2} />
       <Reveal>{children}</Reveal>
     </div>
   </section>;

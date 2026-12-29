@@ -1,7 +1,7 @@
 import { useLocale, localized } from '../../locale.jsx';
 import { navLabel } from '../../data/navigationTamil.js';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Globe2,
@@ -21,6 +21,49 @@ const sectionRoutes = {
   3: '/about#vision',
   4: '/human-development#framework',
 };
+const searchPages = navigation.flatMap(item => [item, ...(item.children || [])]).map(item => {
+  const href = sectionRoutes[item.page] || item.href;
+  const alias = href === '/learning-centre' ? 'Learning Resources'
+    : href === '/global-vision' ? 'Humanity & Global Peace' : '';
+  const terms = [item.label, alias].flatMap(label => [label, navLabel(label, 'ta')]);
+  return { href, label: item.label, terms: terms.join(' ').normalize().toLowerCase() };
+});
+
+function SiteSearch({ closeMenus }) {
+  const { language, hrefFor } = useLocale();
+  const dialog = useRef(null);
+  const [query, setQuery] = useState('');
+  const words = query.normalize().toLowerCase().trim().split(/\s+/);
+  const results = searchPages.filter(page => words.every(word => page.terms.includes(word)));
+  const title = navLabel('Search', language);
+  const tamil = language === 'ta';
+
+  return <>
+    <button className="utility-search" type="button" aria-label={title} aria-haspopup="dialog"
+      onClick={() => { closeMenus(); dialog.current.showModal(); }}>
+      <Search size={15} aria-hidden="true" />
+      <span>{title}</span>
+    </button>
+    <dialog className="site-search" ref={dialog} aria-label={title} onClose={() => setQuery('')}>
+      <form role="search" onSubmit={event => {
+        event.preventDefault();
+        if (query.trim()) dialog.current.querySelector('a')?.click();
+      }}>
+        <input type="search" autoFocus aria-label={title} placeholder={title}
+          value={query} onChange={event => setQuery(event.target.value)} />
+        <button type="button" aria-label={tamil ? 'மூடு' : 'Close'} onClick={() => dialog.current.close()}>
+          <X aria-hidden="true" />
+        </button>
+      </form>
+      <div className="site-search-results" key={query}>
+        {results.map(page => <Link key={page.href} to={hrefFor(page.href)}
+          onClick={() => dialog.current.close()}>{navLabel(page.label, language)}</Link>)}
+        {!results.length && <div role="status">{tamil ? 'முடிவுகள் இல்லை' : 'No results'}</div>}
+      </div>
+    </dialog>
+  </>;
+}
+
 function menuPath(path) {
   const english = localized(path, 'en').split(/[?#]/)[0].replace(/\/$/, '') || '/';
   return ({
@@ -44,10 +87,11 @@ function DropdownChild({ child, closeMenus, pathname }) {
   const target = sectionRoutes[child.page] || child.href;
   const section = target.split('#')[1];
   const active = pathname === menuPath(target) && (!section || hash === '#' + section);
+  const destination = hrefFor(target);
 
   return (
     <Link
-      to={hrefFor(target)}
+      to={destination}
       className={`nav-dropdown__link${active ? ' is-active' : ''}`}
       aria-current={active ? 'page' : undefined}
       onClick={closeMenus}
@@ -70,6 +114,19 @@ export function SiteHeader() {
 
   const headerRef = useRef(null);
   const menuButtonRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty('--sticky-header-height', header.offsetHeight + 'px');
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--sticky-header-height');
+    };
+  }, []);
 
   const closeMenus = () => {
     setMenuOpen(false);
@@ -107,6 +164,10 @@ export function SiteHeader() {
           document.getElementById(
             `nav-trigger-${openDropdown}`
           )?.focus();
+          if (['/learning-centre', '/global-vision'].includes(navigation[openDropdown].href)) {
+            setOpenDropdown(null);
+            return;
+          }
         } else if (menuOpen) {
           menuButtonRef.current?.focus();
         }
@@ -183,20 +244,12 @@ export function SiteHeader() {
               <span className="language-label" title="Tamil translation unavailable">English only</span>
             )}
 
-            <button
-              className="utility-search"
-              type="button"
-              aria-disabled="true"
-              title="Search is not available yet"
-            >
-              <Search size={15} aria-hidden="true" />
-              <span>{label('Search')}</span>
-            </button>
+            <SiteSearch closeMenus={closeMenus} />
 
-            <a className="utility-join" href={hrefFor('/join-membership')}>
+            <Link className="utility-join" to={hrefFor('/join-membership')}>
               {label('Join LIVE IN PEACE')}
               <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
+            </Link>
 
           </div>
         </div>
@@ -251,7 +304,6 @@ export function SiteHeader() {
             const hasChildren = Boolean(item.children?.length);
             const active = isActive(item);
             const expanded = openDropdown === index;
-
             return (
               <div
                 key={item.href}

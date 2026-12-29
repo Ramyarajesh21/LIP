@@ -43,13 +43,12 @@ export function Expandable({ section, icon: Icon, className = '' }) {
 
 export function DevelopmentContent({ content, children }) {
   const { language: lang, setLanguage: setLang } = useLocale();
-  const ref = useInView();
   const { title, brand, motto, sections } = content[lang];
   const next = lang === 'en' ? 'ta' : 'en';
   return (
     <article lang={lang} className={s.page}>
       <div className={s.inner}>
-        <header ref={ref} className="stagger-reveal">
+        <header className="hero-entrance editorial-hero">
           <button type="button" lang={next} onClick={() => setLang(next)}>
             <Languages size={18} aria-hidden="true" />{next === 'ta' ? 'தமிழ்' : 'English'}
           </button>

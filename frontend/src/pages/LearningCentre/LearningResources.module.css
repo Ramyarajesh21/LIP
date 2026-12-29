@@ -18,6 +18,9 @@
 .copy h1{font-size:clamp(2.1rem,4vw,4.6rem);line-height:1;white-space:pre-line;margin:.25em 0}
 .copy p{font-size:1.38em;max-width:22ch;line-height:1.15;margin-bottom:1em}
 .hero{background:linear-gradient(115deg,var(--navy-deep),var(--navy-soft) 60%,#102f4b)}
+@media (min-width:821px){
+  .hero[data-full-photo]>img{object-position:center 21%}
+}
 .wave{position:absolute;bottom:-2px;width:100%;height:clamp(50px,6vw,100px)}
 .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .actions a,.gold{display:flex;align-items:center;justify-content:center;text-align:center;gap:.35rem;border-radius:var(--radius-card);padding:.72rem 1rem;border:2px solid var(--yellow);font-weight:750;font-size:.91em;line-height:1.22;min-height:46px}
@@ -49,7 +52,6 @@
 .age img{width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;object-position:center 28%}
 .age span{padding:0 .45em}
 .age button svg{width:1.85em;height:1.85em}
-.wrap button[aria-pressed]:hover{transform:translateY(-3px)}
 .wrap button[aria-pressed=true]{border-color:var(--green-dark);background:#e6f3df}
 .search{border-radius:var(--radius-card);padding:1.25em;display:grid;grid-template-columns:2.4fr repeat(3,1fr) auto;gap:1em}
 .search :is(select,label,input){min-width:0;border:0;background:white;color:var(--navy-deep);border-radius:30px;font:inherit;font-size:.95em}

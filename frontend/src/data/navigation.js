@@ -158,10 +158,6 @@ export const navigation = [
     href: '/learning-centre',
     children: [
       {
-        label: 'Learning Resources',
-        href: '/learning-centre/learning-resources',
-      },
-      {
         label: 'Educational Programmes',
         href: '/learning-centre/educational-programmes',
       },
@@ -172,11 +168,6 @@ export const navigation = [
     label: 'Global Vision',
     href: '/global-vision',
     children: [
-      {
-        label: 'Humanity & Global Peace',
-        href: '/global-vision/humanity-global-peace',
-        page: 14,
-      },
       {
         label: 'Global Movement',
         href: '/global-vision/global-movement',

@@ -55,13 +55,13 @@ export function CommunitiesPage() {
     <main id="communities-main" className={s.page}>
       <section data-hero="split" className={s.hero} aria-labelledby="communities-title">
         <img className={s.heroImage} src={assets.hero.src} width={assets.hero.width} height={assets.hero.height} alt={assets.hero.alt} fetchPriority="high" decoding="async" />
-        <div className={s.heroContent}>
+        <div className={s.heroContent + ' hero-entrance'}>
           <p className={s.eyebrow}>{tamil ? 'சமூகங்கள் மற்றும் சமூக மேம்பாடு' : 'Communities Programme'}</p>
           <h1 id="communities-title">{tamil ? 'சமூகங்கள் மற்றும் சமூக மேம்பாடு' : 'Communities Programme'}</h1>
           <p data-hero-lead="" lang="en" className={s.heroLead}>{content.purpose}</p>
           <div className={s.actions}>
-            <LocaleAnchor className={s.goldButton} href="/#join">{tamil ? 'LIVE IN PEACE இல் இணையுங்கள்' : 'Join LIVE IN PEACE'} <ArrowRight size={17} aria-hidden="true" /></LocaleAnchor>
-            <a className={s.outlineButton} href="#community-programmes">Explore community programmes <ArrowRight size={17} aria-hidden="true" /></a>
+            <LocaleAnchor className={s.goldButton + ' motion-cta'} href="/join-membership">{tamil ? 'LIVE IN PEACE இல் இணையுங்கள்' : 'Join LIVE IN PEACE'} <ArrowRight size={17} aria-hidden="true" /></LocaleAnchor>
+            <a className={s.outlineButton + ' motion-cta'} href="#community-programmes">Explore community programmes <ArrowRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
         <svg className={s.wave} viewBox="0 0 1200 65" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q260 66 535 34T930 38Q1090 53 1200 5V65H0Z" /></svg>
@@ -104,7 +104,7 @@ export function CommunitiesPage() {
           <Reveal className={s.clubPanel}>
             <span className={s.clubMark}><UsersRound aria-hidden="true" /></span>
             <div><p className={s.eyebrow}>A place to learn and take part</p><h2 id="community-club-title">{tamil ? 'LIVE IN PEACE சமூகக் கழகம்' : 'LIVE IN PEACE Community Club'}</h2><p>{tamil ? 'LIVE IN PEACE சமூகக் கழகம் என்பது கற்றல், ஒத்துழைப்பு, நல்வாழ்வு மற்றும் சமூக சேவையை ஊக்குவிக்கும் தன்னார்வ உள்ளூர் குழுவாகும்.' : 'A LIVE IN PEACE Club is intended to be an inclusive learning and community participation platform.'}</p></div>
-            <LocaleAnchor href="/#join" aria-label={tamil ? undefined : 'Join LIVE IN PEACE through the home page'}>{tamil ? 'LIVE IN PEACE இல் இணையுங்கள்' : 'Join LIVE IN PEACE'} <ArrowRight aria-hidden="true" size={17} /></LocaleAnchor>
+            <LocaleAnchor className="motion-cta" href="/join-membership">{tamil ? 'LIVE IN PEACE இல் இணையுங்கள்' : 'Join LIVE IN PEACE'} <ArrowRight aria-hidden="true" size={17} /></LocaleAnchor>
           </Reveal>
         </div>
       </section>
@@ -118,7 +118,7 @@ export function CommunitiesPage() {
 
       <section className={s.closing} aria-labelledby="community-closing-title">
         <img src={assets.closing.src} width={assets.closing.width} height={assets.closing.height} alt={assets.closing.alt} loading="lazy" decoding="async" />
-        <div className={s.closingInner}><p className={s.eyebrow}>Learn together. Participate locally.</p><h2 id="community-closing-title">Join the LIVE IN PEACE Community Movement.</h2><p>Encourage community participation and collective responsibility.</p><LocaleAnchor className={s.goldButton} href="/#join">{tamil ? 'LIVE IN PEACE இல் இணையுங்கள்' : 'Join LIVE IN PEACE'} <ArrowRight size={17} aria-hidden="true" /></LocaleAnchor></div>
+        <div className={s.closingInner}><p className={s.eyebrow}>Learn together. Participate locally.</p><h2 id="community-closing-title">Join the LIVE IN PEACE Community Movement.</h2><p>Encourage community participation and collective responsibility.</p><LocaleAnchor className={s.goldButton + ' motion-cta'} href="/join-membership">{tamil ? 'LIVE IN PEACE இல் இணையுங்கள்' : 'Join LIVE IN PEACE'} <ArrowRight size={17} aria-hidden="true" /></LocaleAnchor></div>
       </section>
     </main>
     <SiteFooter />

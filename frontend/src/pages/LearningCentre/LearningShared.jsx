@@ -1,10 +1,5 @@
 import { useEffect } from 'react';
-import { useInView } from '../../hooks/useInView.js';
-
-export function Reveal({children, className=''}) {
-  const ref = useInView();
-  return <div ref={ref} className={'stagger-reveal '+className}>{children}</div>;
-}
+export { Reveal } from '../../components/common/Reveal.jsx';
 
 export function Details({title, items}) {
   return <details><summary>{title}</summary>{items.map(line => <p key={line}>{line}</p>)}</details>;

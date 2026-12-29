@@ -7,6 +7,7 @@ import {
   BookOpen,
   Building2,
 } from 'lucide-react';
+import { LocaleAnchor } from '../../locale.jsx';
 import { homeContent } from '../../data/homeContent.js';
 import { SectionHeading } from '../common/SectionHeading.jsx';
 import { useInView } from '../../hooks/useInView.js';
@@ -20,6 +21,15 @@ const participationIcons = [
   Handshake,
 ];
 
+const participationLinks = [
+  '/join-membership',
+  '/programmes/volunteers',
+  '/get-involved#involved-enquiry',
+  '/programmes/clubs#membership',
+  '/get-involved/partnerships',
+  '/get-involved#participation-pathways',
+];
+
 export function CommunitySections({ tamil }) {
   const clubsRef = useInView();
   const educatorsRef = useInView();
@@ -31,13 +41,13 @@ export function CommunitySections({ tamil }) {
     <section className="community-band">
       <div ref={clubsRef} className="page-container community-band__inner stagger-reveal">
         <div id="clubs"><p className="eyebrow eyebrow--gold">{tamil ? 'LIVE IN PEACE கழகங்கள்' : 'LIVE IN PEACE CLUBS'}</p><h2>{homeContent.clubs.title}</h2><p>{homeContent.clubs.description}</p></div>
-        <a className="button button--outline-light" href="#join">{tamil ? 'LIVE IN PEACE-இல் இணையுங்கள்' : 'Join LIVE IN PEACE'} <ArrowRight size={17} aria-hidden="true" /></a>
+        <LocaleAnchor className="button button--outline-light" href="/programmes/clubs#membership">{tamil ? 'LIVE IN PEACE-இல் இணையுங்கள்' : 'Join LIVE IN PEACE'} <ArrowRight size={17} aria-hidden="true" /></LocaleAnchor>
       </div>
     </section>
     <section ref={educatorsRef} id="educators" className="educator-section section-pad page-container stagger-reveal">
       <div className="educator-section__icon"><HandHeart size={48} strokeWidth={1.2} aria-hidden="true" /></div>
       <div><SectionHeading eyebrow="BECOME A LIVE IN PEACE EDUCATOR" titleLang="en" title={homeContent.educators.title} intro={homeContent.educators.description} animateTitle /></div>
-      <a className="round-link" href="#join" aria-label="Become a LIVE IN PEACE Educator"><ArrowRight size={20} aria-hidden="true" /></a>
+      <LocaleAnchor className="round-link" href="/programmes/educators#application" aria-label="Become a LIVE IN PEACE Educator"><ArrowRight size={20} aria-hidden="true" /></LocaleAnchor>
     </section>
     <section id="join" className="join-section">
       <div className="join-section__landscape" aria-hidden="true">
@@ -50,10 +60,10 @@ export function CommunitySections({ tamil }) {
             const Icon = participationIcons[index];
             const [title] = group.map((actionIndex) => homeContent.join.actions[actionIndex]);
             return (
-              <div className="join-action" key={title}>
+              <LocaleAnchor className="join-action" href={participationLinks[group[0]]} key={title}>
                 <Icon size={22} strokeWidth={1.6} aria-hidden="true" /><span>{title}</span>
                 <ArrowRight className="join-action__arrow" size={17} strokeWidth={1.8} aria-hidden="true" />
-              </div>
+              </LocaleAnchor>
             );
           })}
         </div>

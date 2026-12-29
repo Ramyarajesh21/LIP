@@ -1,0 +1,124 @@
+.hero-entrance > * { animation: hero-arrive var(--motion-hero) both; }
+.hero-entrance > :nth-child(2) { animation-delay: .08s; }
+.hero-entrance > :nth-child(3) { animation-delay: .14s; }
+.hero-entrance > :nth-child(4) { animation-delay: .2s; }
+.hero-entrance > :nth-child(5) { animation-delay: .26s; }
+.hero-entrance > :nth-child(6) { animation-delay: .32s; }
+/* Editorial headers start with a language switch and may end with a separate topic. */
+.hero-entrance.editorial-hero > :is(button,section) { animation: none; }
+.hero-entrance.editorial-hero > h1 { animation-delay: 0s; }
+.hero-entrance.editorial-hero > :nth-child(3) { animation-delay: 80ms; }
+.hero-entrance.editorial-hero > :nth-child(n+4) { animation-delay: 140ms; }
+.hero-entrance.editorial-hero > nav { animation-delay: 260ms; }
+.hero-entrance > :focus-within { opacity: 1 !important; transform: none !important; }
+@keyframes hero-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Scroll reveals and restrained stagger for repeated content */
+.stagger-reveal.reveal-ready:not(.journey-track) > *,
+.journey-track.stagger-reveal.reveal-ready > .journey-stage { opacity: 0; translate: 0 var(--motion-rise-distance); }
+.stagger-reveal.reveal-ready.is-visible:not(.journey-track) > *,
+.journey-track.stagger-reveal.reveal-ready.is-visible > .journey-stage { opacity: 1; translate: 0 0; transition: opacity .52s ease, translate var(--motion-reveal) var(--motion-ease-reveal); transition-delay: calc(var(--stagger-index, 0) * var(--motion-stagger)); }
+.stagger-reveal > :nth-child(1) { --stagger-index: 0; }
+.stagger-reveal > :nth-child(2) { --stagger-index: 1; }
+.stagger-reveal > :nth-child(3) { --stagger-index: 2; }
+.stagger-reveal > :nth-child(4) { --stagger-index: 3; }
+.stagger-reveal > :nth-child(5) { --stagger-index: 4; }
+.stagger-reveal > :nth-child(6) { --stagger-index: 5; }
+.stagger-reveal > :nth-child(7) { --stagger-index: 6; }
+.stagger-reveal > :nth-child(8) { --stagger-index: 7; }
+.stagger-reveal > :nth-child(9) { --stagger-index: 8; }
+.stagger-reveal > :nth-child(10) { --stagger-index: 9; }
+
+/* Limit only new groups. Existing Home sequences retain their original delays. */
+.stagger-reveal.motion-group > :nth-child(n+5) { --stagger-index: 4; }
+.reveal-content.reveal-ready {
+  opacity: 0;
+  translate: 0 10px;
+}
+.reveal-content:not(.motion-body).reveal-ready {
+  transition: opacity .7s ease, translate .7s ease;
+}
+/* Only transition into view, never from visible to hidden on observer setup. */
+.reveal-content.motion-body.reveal-ready.is-visible {
+  transition: opacity .52s ease, translate var(--motion-reveal) var(--motion-ease-reveal);
+}
+.reveal-image.reveal-ready {
+  opacity: 0;
+  translate: 0 12px;
+}
+.reveal-image.reveal-ready.is-visible {
+  transition: opacity .7s ease, translate var(--motion-image) var(--motion-ease-reveal);
+}
+:is(.reveal-content,.reveal-image).reveal-ready.is-visible { opacity: 1; translate: none; }
+
+/* Keyboard and fragment navigation must never wait for the observer or stagger. */
+.reveal-ready:is(:focus-within,:target,:has(:target)),
+.stagger-reveal.reveal-ready:is(:focus-within,:target,:has(:target)) > * {
+  opacity: 1 !important;
+  translate: none !important;
+  transition-delay: 0s !important;
+  transition-duration: 0s !important;
+}
+
+/* Keep the reveal's translate separate from the interactive transform. */
+main :is(.motion-cta,.motion-card,.motion-choice,.motion-link) {
+  transition: transform var(--motion-action) ease, color var(--motion-action) ease,
+    background-color var(--motion-action) ease, border-color var(--motion-action) ease,
+    box-shadow var(--motion-action) ease;
+}
+main :is(.motion-cta,.motion-card,.motion-choice,.motion-link):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(.motion-cta,.motion-card,.motion-choice):hover:not(:disabled,[aria-disabled="true"],[aria-busy="true"]) {
+    box-shadow: var(--shadow-card);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stagger-reveal.reveal-ready.is-visible:not(.journey-track) > :is(.motion-card,.motion-cta,.motion-link) {
+    --delay: calc(var(--stagger-index, 0) * var(--motion-stagger));
+    transition: opacity .52s ease var(--delay), translate var(--motion-reveal) var(--motion-ease-reveal) var(--delay),
+      transform var(--motion-action) ease, box-shadow var(--motion-action) ease, background-color var(--motion-action) ease;
+  }
+  .motion-card .motion-image-zoom { transition: transform var(--motion-image-zoom) var(--motion-ease-reveal); }
+  .motion-arrow,
+  :is(.motion-card,.motion-cta,.motion-link,.hero-entrance > .button) > :is(.lucide-arrow-right,.lucide-arrow-up-right,.lucide-arrow-down),
+  .motion-choice > svg {
+    transition: transform var(--motion-icon) ease;
+  }
+  /* A direct hero child retains its entrance transform after the last keyframe. */
+  .hero-entrance > :is(.motion-cta,.button) {
+    transition: translate var(--motion-action) ease, background-color var(--motion-action) ease,
+      color var(--motion-action) ease, border-color var(--motion-action) ease, box-shadow var(--motion-action) ease;
+  }
+  :is(a,button):focus-visible .motion-arrow { transform: translateX(3px); }
+  @media (hover: hover) and (pointer: fine) {
+    .motion-card:not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:has(:focus-visible)) {
+      transform: translateY(var(--motion-card-lift));
+    }
+    .motion-card:not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:has(:focus-visible)) .motion-image-zoom {
+      transform: scale(var(--motion-image-scale));
+    }
+    :is(.motion-cta,.motion-choice):not(:disabled,[aria-disabled="true"],[aria-busy="true"]):is(:hover,:focus-visible) {
+      transform: translateY(-2px);
+    }
+    .hero-entrance > :is(.motion-cta,.button):not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
+      translate: 0 -2px;
+    }
+    :is(.motion-cta,.motion-link,.motion-card,.hero-entrance > .button):not(:disabled,[aria-disabled="true"],[aria-busy="true"]):is(:hover,:focus-visible)
+      > :is(.lucide-arrow-right,.lucide-arrow-up-right) { transform: translateX(3px); }
+    .motion-link:is(:hover,:focus-visible) > .lucide-arrow-down { transform: translateY(3px); }
+    .motion-choice:enabled:is(:hover,:focus-visible) > svg { transform: scale(1.06); }
+    :is(a,button):hover .motion-arrow { transform: translateX(3px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.reveal-content,.reveal-image).reveal-ready,
+  .stagger-reveal.reveal-ready > * { opacity: 1 !important; translate: none !important; }
+  .welcome-art__leaf, .hero-entrance > * { animation: none !important; }
+  .welcome-art.reveal-ready, .welcome-copy.reveal-ready, .section-heading.reveal-ready {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

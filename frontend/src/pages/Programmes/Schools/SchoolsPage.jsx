@@ -64,7 +64,7 @@ function LearningTopics({ data }) {
           {data.items.map(({ title }, i) => {
             const Icon = topicIcons[i];
             return (
-              <button key={i} type="button" aria-pressed={selected === i}
+              <button className="motion-choice" key={i} type="button" aria-pressed={selected === i}
                 aria-controls="topic-detail" onClick={() => select(i)}>
                 <Icon aria-hidden="true" />{title}
               </button>
@@ -91,7 +91,7 @@ function Timeline({ data }) {
           {data.items.map(({ title, duration }, i) => {
             const Icon = stepIcons[i];
             return (
-              <button type="button" key={i} aria-pressed={active === i}
+              <button className="motion-choice" type="button" key={i} aria-pressed={active === i}
                 aria-controls="step-detail" onClick={() => setActive(i)}>
                 <Icon aria-hidden="true" /><strong>{title}</strong>{duration}
               </button>
@@ -244,7 +244,7 @@ export function SchoolsPage() {
           <Leaf aria-hidden="true" />
           <h2>{d.closing.title}</h2>
           <Paragraphs lines={d.closing.intro} />
-          <LocaleAnchor href="/#join" className="button button--gold">
+          <LocaleAnchor href="/get-involved/partnerships" className="button button--gold">
             {tamil ? d.closing.title.replace(/^\d+\. /, '') : 'Get in Touch for School Partnership'}
             <ArrowRight aria-hidden="true" size={18} />
           </LocaleAnchor>

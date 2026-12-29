@@ -60,7 +60,7 @@ function Cards({ items, photos, symbols }) {
 
 function Actions({ labels }) {
   return <div className={s.actions}>{labels.map((label,i) =>
-    <LocaleAnchor key={label} href={'#' + (i === 3 ? 'partner' : roles[i])}>{label}<ArrowRight size={16} aria-hidden="true" /></LocaleAnchor>
+    <LocaleAnchor className="motion-cta" key={label} href={'#' + (i === 3 ? 'partner' : roles[i])}>{label}<ArrowRight size={16} aria-hidden="true" /></LocaleAnchor>
   )}</div>;
 }
 
@@ -90,7 +90,7 @@ export function YouthPage() {
     <main className={s.page} lang={language} id="youth">
       <section data-hero="split" className={s.hero}>
         <Photo hero name="Hero-image" alt={ta ? 'இளம் மாணவர்கள்' : 'Young students looking ahead together'} />
-        <div>
+        <div className="hero-entrance">
           <strong>LIVE IN PEACE<br />{ta ? 'இளைஞர் திட்டம்' : 'Youth Programme'}</strong>
           <h1>{hero[0]}</h1>
           <p>{hero[1]}</p>

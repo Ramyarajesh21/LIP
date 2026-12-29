@@ -38,7 +38,7 @@ export function FounderMessage() {
     <div className={styles.section} lang={language}>
       <section data-hero="portrait" className={styles.hero} aria-labelledby="founders-heading">
         <div className={styles.heroInner}>
-          <div className={styles.heroCopy}>
+          <div className={styles.heroCopy + ' hero-entrance'}>
             <p className={styles.heroEyebrow}>{tamil ? 'நிறுவனரின் செய்தி' : 'A MESSAGE FROM THE FOUNDER'}</p>
             <h1 id="founders-heading">{tamil ? c.heroHeading : 'Peace Begins With Us.'}</h1>
             <p data-hero-lead="" className={styles.heroSupport}>{tamil ? 'சிறந்த உலகை உருவாக்குவது மனித மேம்பாட்டிலிருந்து தொடங்குகிறது.' : 'Building a better world begins with the development of the human being.'}</p>

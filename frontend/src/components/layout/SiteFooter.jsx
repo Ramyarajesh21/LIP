@@ -1,4 +1,4 @@
-import { useLocale } from '../../locale.jsx';
+import { useLocale, LocaleAnchor } from '../../locale.jsx';
 import { navLabel } from '../../data/navigationTamil.js';
 import { useLayoutEffect } from 'react';
 import { ArrowUp } from 'lucide-react';
@@ -13,7 +13,7 @@ const footerGroups = [
 
 export function SiteFooter() {
   const { pathname, hash } = useLocation();
-  const { hrefFor, language } = useLocale();
+  const { language } = useLocale();
   const labelFor = text => navLabel(text, language);
 
   // Home sections mount after the browser's initial fragment lookup.
@@ -27,21 +27,21 @@ export function SiteFooter() {
     <footer id="footer" className="site-footer">
       <div className="footer-main page-container">
         <div className="footer-brand">
-          <a href={hrefFor('/')} aria-label={'LIVE IN PEACE GLOBAL ' + labelFor('Home')}><img src="/assets/logos/live-in-peace-primary-white.png" width="410" height="137" alt="LIVE IN PEACE GLOBAL" /></a>
+          <LocaleAnchor href="/" aria-label={'LIVE IN PEACE GLOBAL ' + labelFor('Home')}><img src="/assets/logos/live-in-peace-primary-white.png" width="410" height="137" alt="LIVE IN PEACE GLOBAL" /></LocaleAnchor>
           <p lang="en">LIVE IN PEACE is an inclusive initiative dedicated to helping individuals, families and communities learn, grow and contribute to a better humanity.</p>
         </div>
         {footerGroups.map((group) => <div className="footer-group" key={group.title}>
           <h2>{labelFor(group.title)}</h2>
-          {group.links.map(([label, href]) => <a href={hrefFor(href)} key={label}>{labelFor(label)}</a>)}
+          {group.links.map(([label, href]) => <LocaleAnchor href={href} key={label}>{labelFor(label)}</LocaleAnchor>)}
         </div>)}
         <div className="footer-group footer-group--governance">
           <h2>{labelFor('Governance')}</h2>
-          <a href={hrefFor('/#commitment')}>{labelFor('Our Commitment')}</a>
+          <LocaleAnchor href="/#commitment">{labelFor('Our Commitment')}</LocaleAnchor>
         </div>
       </div>
       <div className="footer-bottom page-container">
         <p lang="en">© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
-        <a className="back-to-top" href="#root" lang="en" aria-label="Back to top"><ArrowUp size={19} aria-hidden="true" /></a>
+        <LocaleAnchor className="back-to-top" href="#root" lang="en" aria-label="Back to top"><ArrowUp size={19} aria-hidden="true" /></LocaleAnchor>
       </div>
     </footer>
   );

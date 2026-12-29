@@ -1,8 +1,7 @@
+import { PrimaryHeading } from '../../components/common/SectionHeading.jsx';
 import { useLocale, LocaleAnchor } from '../../locale.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Brain, Heart, HandHeart, Users, Leaf, GraduationCap, Handshake, Globe2, UserRound, Accessibility, HeartPulse, Home, Sprout, CheckCircle2, Lightbulb, Compass, BriefcaseBusiness, Pause, Play, Building2 } from 'lucide-react';
-import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
-import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
 import styles from './AboutPage.module.css';
 import tamilContent from '../../data/aboutContent.ta.json';
 import englishContent from '../../data/aboutContent.json';
@@ -29,8 +28,8 @@ function Reveal({ children, className = '' }) {
   const ref = useInView();
   return <div ref={ref} className={`${styles.reveal} ${className}`}>{children}</div>;
 }
-function SectionTitle({ label, title, light = false }) {
-  return <div className={`${styles.sectionTitle} ${light ? styles.light : ''}`}><p className={styles.eyebrow}>{label}</p><h2>{title}</h2></div>;
+function SectionTitle({ titleTag: Title = 'h2',  label, title, light = false }) {
+  return <div className={`${styles.sectionTitle} ${light ? styles.light : ''}`}><p className={styles.eyebrow}>{label}</p><Title>{title}</Title></div>;
 }
 
 function MissionSlider({ missionAims }) {
@@ -67,7 +66,7 @@ function MissionSlider({ missionAims }) {
     return <div key={`${index}-${phase}`} className={`${styles.missionContent} ${phase === 'incoming' ? styles.missionIncoming : phase === 'outgoing' ? styles.missionOutgoing : ''}`} aria-hidden={phase === 'outgoing'}><span className={styles.missionNumber}>{String(index + 1).padStart(2, '0')}</span><span className={styles.missionIcon}><Icon aria-hidden="true"/></span><p>{missionAims[index]}</p></div>;
   };
   return <section className={styles.missionAims} aria-label="Our Mission in Action"><div className={styles.container}>
-    <SectionTitle label="Our Mission in Action" title="Learning for every part of life" />
+    <SectionTitle titleTag={PrimaryHeading} label="Our Mission in Action" title="Learning for every part of life" />
     {reducedMotion ? <ol className={styles.missionReducedList}>{missionAims.map((point, index) => <li key={point}><span>{String(index + 1).padStart(2, '0')}</span>{point}</li>)}</ol> : <>
       <div className={styles.missionStage} tabIndex={0} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocusWithin(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocusWithin(false); }} aria-live="polite">
         <div className={styles.missionViewport}>{transition ? <>{renderPoint(transition.from, 'outgoing')}{renderPoint(transition.to, 'incoming')}</> : renderPoint(activeIndex, 'current')}</div>
@@ -132,15 +131,8 @@ export function AboutPage() {
 const { hash, key } = useLocation();
 
 useEffect(() => {
+  if (!hash) return;
   const frame = requestAnimationFrame(() => {
-    if (!hash) {
-      window.scrollTo({
-        top: 0,
-        behavior: 'instant',
-      });
-      return;
-    }
-
     const section = document.getElementById(
       decodeURIComponent(hash.slice(1))
     );
@@ -161,16 +153,13 @@ useEffect(() => {
     document.title = 'About Us | LIVE IN PEACE GLOBAL';
     return () => { document.title = oldTitle; };
   }, []);
-  return <div className={styles.page} id="about-top">
-    <a className="skip-link" href="#about-main">Skip to main content</a>
-    <SiteHeader />
-    <main id="about-main">
+  return <main id="about-main">
       <section data-hero="scenic" className={styles.hero} aria-labelledby="about-hero-title">
         <div className={`${styles.heroInner} hero-entrance`}>
           <p className={styles.heroEyebrow}>About LIVE IN PEACE</p>
           <h1 id="about-hero-title">{tamil ? <>மனிதகுலத்தின் சிறந்த எதிர்காலம் நம்மிடமிருந்தே <em>தொடங்குகிறது!</em></> : <>Building a Better Humanity <em>Begins With Us.</em></>}</h1>
           <p data-hero-lead="" className={styles.heroTagline}>Learn Peace <span>•</span> Live Peace <span>•</span> Share Peace</p>
-          <div className={styles.heroActions}><a className={styles.goldButton} href="#purpose">Explore Our Purpose <ArrowRight size={18}/></a><LocaleAnchor className={styles.outlineButton} href="/#join">Join LIVE IN PEACE <ArrowRight size={17}/></LocaleAnchor></div>
+          <div className={styles.heroActions}><a className={styles.goldButton + ' motion-cta'} href="#purpose">Explore Our Purpose <ArrowRight size={18}/></a><LocaleAnchor className={styles.outlineButton + ' motion-cta'} href="/join-membership">Join LIVE IN PEACE <ArrowRight size={17}/></LocaleAnchor></div>
         </div>
       </section>
 
@@ -227,8 +216,6 @@ useEffect(() => {
   </div>
 </Reveal><Reveal className={styles.invitationEditorial}><div>{aboutContent.visionMission[7].lines.slice(0,3).map(line => <p key={line}>{line}</p>)}</div></Reveal><Reveal className={styles.invitationQuote}><span aria-hidden="true">“</span><blockquote>A peaceful world is not built by words alone. It grows through the knowledge we share, the values we practise, the people we respect and the positive actions we take every day.</blockquote><span aria-hidden="true">”</span></Reveal></div></div></section>
 
-      <section className={styles.cta} id="join"><div className={styles.ctaInner}><div className={styles.ctaIntro}><p className={styles.eyebrow}>Be Part of the Movement</p><h2>A Better Future Is a Shared Responsibility</h2></div><div className={styles.ctaCards}>{[['Become a Member', UserRound], ['Volunteer', HandHeart], ['Become an Educator', GraduationCap], ['Partner With Us', Handshake]].map(([label, Icon]) => <LocaleAnchor key={label} href="/#join" className={styles.ctaCard}><Icon aria-hidden="true"/><span>{label}</span><ArrowRight className={styles.ctaArrow} aria-hidden="true"/></LocaleAnchor>)}</div></div></section>
-    </main>
-    <SiteFooter />
-  </div>;
+      <section className={styles.cta} id="join"><div className={styles.ctaInner}><div className={styles.ctaIntro}><p className={styles.eyebrow}>Be Part of the Movement</p><h2>A Better Future Is a Shared Responsibility</h2></div><div className={styles.ctaCards}>{[['Become a Member', UserRound, '/join-membership'], ['Volunteer', HandHeart, '/programmes/volunteers'], ['Become an Educator', GraduationCap, '/programmes/educators'], ['Partner With Us', Handshake, '/get-involved/partnerships']].map(([label, Icon, href]) => <LocaleAnchor key={label} href={href} className={styles.ctaCard + ' motion-card'}><Icon aria-hidden="true"/><span>{label}</span><ArrowRight className={styles.ctaArrow} aria-hidden="true"/></LocaleAnchor>)}</div></div></section>
+    </main>;
 }

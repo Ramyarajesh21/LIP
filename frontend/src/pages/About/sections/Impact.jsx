@@ -1,3 +1,5 @@
+import { Reveal } from '../../../components/common/Reveal.jsx';
+import { PrimaryHeading } from '../../../components/common/SectionHeading.jsx';
 import { useLocale, LocaleLink as Link } from '../../../locale.jsx';
 import { Languages, Users, HandHeart, BookOpen, Sprout, Handshake, Globe2, ChevronDown, CheckCircle2 } from 'lucide-react';
 import content from '../../../data/impactContent.json';
@@ -10,7 +12,6 @@ const icons = [Users, HandHeart, BookOpen, Sprout, Handshake, Globe2];
 
 export function Impact() {
   const { language: lang, setLanguage: setLang } = useLocale();
-  const ref = useInView();
   const stepsRef = useInView();
   const areasRef = useInView();
   const dashboardRef = useInView();
@@ -22,7 +23,7 @@ export function Impact() {
   return (
     <section className={s.section} id="impact" lang={lang} aria-labelledby="impact-title">
       <div className={s.inner}>
-        <header ref={ref} className="stagger-reveal">
+        <header className="hero-entrance editorial-hero">
           <button type="button" lang={tamil ? 'en' : 'ta'} onClick={() => setLang(tamil ? 'en' : 'ta')}>
             <Languages size={18} aria-hidden="true" />{tamil ? 'English' : 'தமிழ்'}
           </button>
@@ -30,13 +31,13 @@ export function Impact() {
           <h2>{c.hero[2]}</h2>
           {paragraphs(c.hero.slice(3, -3))}
           <nav aria-label={c.hero[1]}>
-            <a href="#impact-areas">{c.hero.at(-2)}</a>
-            <a href="#impact-measurement">{c.hero.at(-1)}</a>
+            <a className="motion-cta" href="#impact-areas">{c.hero.at(-2)}</a>
+            <a className="motion-cta" href="#impact-measurement">{c.hero.at(-1)}</a>
           </nav>
         </header>
-        <h2>{c.meaning[0]}</h2>
+        <PrimaryHeading>{c.meaning[0]}</PrimaryHeading>
         {paragraphs(c.meaning.slice(1, 4))}
-        <ul className={s.list}>{c.meaning.slice(4, 12).map(line => <li key={line}>{line}</li>)}</ul>
+        <Reveal as="ul" variant="body" className={s.list}>{c.meaning.slice(4, 12).map(line => <li key={line}>{line}</li>)}</Reveal>
         {paragraphs(c.meaning.slice(12))}
         <h2>{c.framework[0]}</h2>
         <p>{c.framework[1]}</p>
@@ -98,7 +99,7 @@ export function Impact() {
           {paragraphs(c.join.slice(2, -5))}
           <nav aria-label={c.join[1]}>
             {c.join.slice(-4).map((label, i) => (
-              <Link key={label} to={i === 2 ? '/human-development' : '/#join'}>{label}</Link>
+              <Link className="motion-cta" key={label} to={['/join-membership', '/programmes/volunteers', '/programmes', '/get-involved/partnerships'][i]}>{label}</Link>
             ))}
           </nav>
         </div>

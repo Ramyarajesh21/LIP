@@ -16,6 +16,23 @@
 .error { color:#91291e }
 .policies { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; padding-left:1.3rem }
 .policies li::marker { color:var(--green) }
+/* Keep the artwork's embedded English copy behind the localized hero text. */
+.contact main section.hero[data-hero] > img { object-position:right center }
+@media (min-width:821px) {
+  .contact main section.hero[data-hero] > .shade {
+    background:linear-gradient(90deg,#06233b 41%,rgb(6 35 59 / 82%) 49%,transparent 70%);
+  }
+}
+@media (max-width:820px) {
+  .contact main section.hero[data-hero] { display:block }
+  .contact main section.hero[data-hero] > img {
+    width:180%;
+    max-width:none;
+    margin-left:-80%;
+    height:76vw;
+    max-height:none;
+  }
+}
 .contact:lang(ta) main :is(h1,h2,h3,summary,label) { line-height:1.55; letter-spacing:normal }
 @media(max-width:760px) {
   .policies { grid-template-columns:1fr }

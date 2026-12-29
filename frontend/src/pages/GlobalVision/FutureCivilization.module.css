@@ -50,7 +50,6 @@
 .priorities h2:before,.priorities h2:after {content:'';width:10%;height:2px;background:var(--gold)}
 .page button {cursor:pointer}
 .cards button {display:flex;flex-direction:column;text-align:left;align-items:start;gap:.65em;padding:0 0 .75em;overflow:hidden;transition:transform .2s}
-.cards button:hover {transform:translateY(-3px)}
 .cards button[aria-expanded=true] {outline:3px solid var(--green-dark)}
 .cards img {height:auto;aspect-ratio:1.62;object-position:50% 35%;border-radius:13px 13px 0 0}
 .cards span {display:flex;gap:.45em;align-items:center;font-weight:750;line-height:1.16;padding:0 .6em}

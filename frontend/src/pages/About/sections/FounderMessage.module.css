@@ -410,26 +410,10 @@
   }
 }
 
-@media (hover: hover) {
-  .behavioursList li:hover {
-    border-color: var(--gold);
-    box-shadow: var(--shadow-card);
-    transform: translateY(-3px);
-  }
-
-  .behavioursList li:hover::before {
-    background-color: var(--navy);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .behavioursList li,
   .behavioursList li::before {
     transition: none;
-  }
-
-  .behavioursList li:hover {
-    transform: none;
   }
 }
 
@@ -437,7 +421,7 @@
 .section { padding: 0 0 clamp(3rem, 7vw, 6rem); background: var(--ivory); color: var(--navy); }
 .hero { position: relative; display: block; width: 100%; height: auto; min-height: 0; margin: 0; padding: 0 0 3.5rem; overflow: hidden; color: var(--ivory); background: linear-gradient(118deg, #102b42 0%, var(--navy) 54%, #24563e 100%); }
 .heroInner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); align-items: center; gap: clamp(2rem, 7vw, 7rem); width: min(88%, 1240px); min-height: min(650px, calc(100svh - 7rem)); margin-inline: auto; padding: clamp(3rem, 6vw, 5.5rem) 0; }
-.heroCopy { max-width: 680px; animation: founder-rise .7s .08s both; }
+.heroCopy { max-width: 680px;  }
 .heroEyebrow { display: flex; align-items: center; gap: .8rem; margin: 0 0 1.35rem; color: #e7c477; font: 750 .78rem/1.4 var(--font-sans); letter-spacing: .16em; }
 .heroEyebrow::before { width: 2.4rem; height: 1px; background: currentColor; content: ''; }
 .hero h1 { max-width: 12ch; margin: 0; color: #fff9ef; font:var(--weight-heading) var(--type-display)/1.04 var(--font-serif); letter-spacing:var(--tracking-section); text-align: left; text-wrap: balance; }

@@ -78,12 +78,9 @@
   border-radius: 11px;
   object-fit: cover;
   box-shadow: 0 14px 30px rgb(17 38 53 / 13%);
-  transition: transform 800ms cubic-bezier(.2, .7, .25, 1), filter 700ms ease;
 }
-.photo:hover { transform: scale(1.025); filter: saturate(1.04); }
 .photohero, .photoclosing { max-height: none; border-radius: 0; box-shadow: none; }
 .hero .heroPhoto { top: 50%; right: 0; width: min(68%, 820px); height: auto; object-fit: contain; transform: translateY(-50%); }
-.photohero:hover, .photoclosing:hover { transform: none; filter: none; }
 .compactPoints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1.2rem; margin: .9rem 0 0; padding: 0; list-style: none; }
 .points li { display: flex; min-width: 0; align-items: flex-start; gap: .55rem; color: #344553; line-height: 1.5; }
@@ -99,9 +96,7 @@
   border-radius: 9px;
   background: #fffdf7;
   box-shadow: 0 5px 16px rgb(17 38 53 / 5%);
-  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
 }
-.dimension:hover { transform: translateY(-3px); border-color: var(--gold-deep); box-shadow: var(--shadow-card); }
 .dimension > svg { width: 27px; height: 27px; margin-bottom: .55rem; color: var(--green-dark); stroke-width: 1.7; }
 .dimension h3 { margin-bottom: .35rem; color: var(--navy-deep); font-size: 1.1rem; }
 .dimension p { color: var(--muted); font-size: .93rem; line-height: 1.55; }
@@ -121,7 +116,6 @@
 .lifeTrack { position: absolute; z-index: 0; top: 92px; right: 7.14%; left: 7.14%; height: 2px; background: linear-gradient(90deg, var(--gold-deep), var(--gold-light), var(--gold-deep)); }
 .lifeStage { position: relative; z-index: 1; display: grid; grid-template-rows: 82px 20px auto; justify-items: center; min-width: 0; text-align: center; }
 .lifeStage > .photo { width: 82px; height: 82px; max-height: none; aspect-ratio: 1 !important; border: 3px solid #fffdf8; border-radius: 50%; box-shadow: 0 0 0 1px #d5b36c, 0 5px 14px rgb(17 38 53 / 10%); }
-.lifeStage > .photo:hover { transform: scale(1.045); }
 .lifeNode { position: absolute; top: 84px; left: calc(50% - 7px); width: 14px; height: 14px; border: 3px solid #fffdf8; border-radius: 50%; background: var(--green-dark); box-shadow: 0 0 0 1px var(--gold-deep); }
 .lifeStage > div { padding-top: .45rem; }
 .lifeStage h3 { color: var(--navy-deep); font-size: .98rem; line-height: 1.3; }
@@ -156,8 +150,7 @@
 .outcomesLayout { display: grid; grid-template-columns: minmax(280px, .84fr) minmax(0, 1.16fr); align-items: center; gap: clamp(1.5rem, 3vw, 3rem); margin-top: 1rem; }
 .outcomesLayout > .photo { aspect-ratio: 1.55 !important; max-height: 390px; }
 .outcomesGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.outcomesGrid li { min-height: 104px; align-items: center; justify-content: center; gap: .55rem; padding: 1rem .75rem; border: 1px solid #e8dfc9; border-top: 2px solid var(--gold); border-radius: 8px; background: #fff; box-shadow: 0 5px 15px rgb(17 38 53 / 5%); text-align: center; transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease; }
-.outcomesGrid li:hover { transform: translateY(-3px); border-color: var(--gold-deep); box-shadow: var(--shadow-card); }
+.outcomesGrid li { min-height: 104px; align-items: center; justify-content: center; gap: .55rem; padding: 1rem .75rem; border: 1px solid #e8dfc9; border-top: 2px solid var(--gold); border-radius: 8px; background: #fff; box-shadow: 0 5px 15px rgb(17 38 53 / 5%); text-align: center; }
 .outcomesGrid li svg { color: var(--green-dark); }
 
 .closingSection { position: relative; display: grid; min-height: 340px; align-items: center; isolation: isolate; overflow: hidden; padding: 4rem max(1.5rem, calc((100vw - var(--container)) / 2)); color: #fff; background: #07372f; }

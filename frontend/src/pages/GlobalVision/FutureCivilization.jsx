@@ -1,3 +1,5 @@
+import { Reveal, RevealImage } from '../../components/common/Reveal.jsx';
+import { PrimaryHeading } from '../../components/common/SectionHeading.jsx';
 import { useLocale, LocaleLink as Link } from '../../locale.jsx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -7,9 +9,6 @@ import {
   HandHeart, Handshake, Heart, HeartHandshake, HeartPulse, House, Landmark,
   Laptop, PersonStanding, Settings, ShieldCheck, Sprout, UserRound, UsersRound, X
 } from 'lucide-react';
-import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
-import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
-import { Reveal } from '../LearningCentre/LearningShared.jsx';
 import { DraftMetadata } from './DraftMetadata.jsx';
 import content from './future.json';
 import base from './HumanityPeace.module.css';
@@ -39,8 +38,8 @@ function More({label,items}) {
   return <details><summary>{label}</summary><List items={items}/></details>;
 }
 
-function Photo({name,alt}) {
-  return <img src={assets+'future-'+name+'.webp'} width="600" height="360" loading="lazy" alt={alt}/>;
+function Photo({ as: Image = 'img', name,alt,className}) {
+  return <Image className={className} src={assets+'future-'+name+'.webp'} width="600" height="360" loading="lazy" alt={alt}/>;
 }
 
 function moveSelection(event,i,count,select) {
@@ -113,7 +112,7 @@ function Wheel({c,tamil}) {
 function Framework({c}) {
   const [active,setActive] = useState(0);
   return <section id="civilization-framework" className={s.framework} tabIndex={-1}>
-    <h2>{c.framework}</h2><p>{c.proposal}</p>
+    <PrimaryHeading>{c.framework}</PrimaryHeading><p>{c.proposal}</p>
     <div className={s.pillars} role="group" aria-label={c.pillarsTitle}>
       {c.pillars.map(([title],i) => {
         const Icon = pillarIcons[i];
@@ -130,7 +129,7 @@ function Framework({c}) {
 }
 
 function Priorities({c,tamil}) {
-  const {hash,pathname} = useLocation();
+  const {hash,pathname,search} = useLocation();
   const navigate = useNavigate();
   const active = topics.findIndex(([id]) => hash==='#'+id);
   const previous = useRef(null);
@@ -141,17 +140,17 @@ function Priorities({c,tamil}) {
       target.scrollIntoView();
     } else if (previous.current) {
       previous.current.focus();
-    } else window.scrollTo({top:0,behavior:'instant'});
+    }
   },[hash,pathname]);
-  function close() { navigate(pathname,{replace:true}); }
+  function close() { navigate({pathname,search},{replace:true}); }
   return <section className={s.priorities}>
     <h2>{tamil ? 'எதிர்கால நாகரிகத்திற்கான முக்கியத் துறைகள்' : 'Key Areas for a Better Future Civilization'}</h2>
     <Reveal className={s.cards}>
       {c.areas.map((area,i)=>{
         const [id,Icon] = topics[i];
-        return <button key={id} aria-expanded={i===active} aria-controls={i===active?id:undefined}
-          onClick={e=>{previous.current=e.currentTarget; if(i===active) close(); else navigate('#'+id);}}>
-          <Photo name={id} alt={area.name}/>
+        return <button className="motion-card" key={id} aria-expanded={i===active} aria-controls={i===active?id:undefined}
+          onClick={e=>{previous.current=e.currentTarget; if(i===active) close(); else navigate({search,hash:'#'+id});}}>
+          <Photo className="motion-image-zoom" name={id} alt={area.name}/>
           <span><Icon/>{area.name}</span>
           <small>{area.intro[0]}</small><ArrowRight/>
         </button>;
@@ -182,25 +181,24 @@ export default function FutureCivilization() {
   return <>
     <DraftMetadata lang={lang} routes={routes} content={content}/>
     <a className="skip-link" href="#future">{tamil?'உள்ளடக்கத்திற்குச் செல்லவும்':'Skip to content'}</a>
-    <SiteHeader />
     <main id="future" lang={lang} key={lang} className={base.page+' '+s.page}>
       <section data-hero="panorama" className={base.hero}>
         <img src={assets+'hero.webp'} width="2100" height="700" fetchPriority="high" alt={c.heading}/>
-        <Reveal className={base.copy}>
+        <div className={base.copy + ' hero-entrance'}>
           <strong>{c.eyebrow}</strong>
           <h1>{c.heading}</h1><h2>{c.headline}</h2><p>{c.subtitle}</p>
           <div className={base.actions}>
-            <Link to="#civilization-framework">{tamil?c.framework:'Explore the Civilization Framework'}<ArrowUpRight/></Link>
-            <Link to={destinations[0]}>{tamil?'எங்கள் எதிர்காலக் கனவில் பங்கேற்கவும்':'Be Part of Our Future Vision'}<ArrowUpRight/></Link>
+            <Link className="motion-cta" to="#civilization-framework">{tamil?c.framework:'Explore the Civilization Framework'}<ArrowUpRight/></Link>
+            <Link className="motion-cta" to={destinations[0]}>{tamil?'எங்கள் எதிர்காலக் கனவில் பங்கேற்கவும்':'Be Part of Our Future Vision'}<ArrowUpRight/></Link>
           </div>
-        </Reveal>
+        </div>
         <svg className={base.curve} viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
           <path fill="#fffcf3" stroke="#ffda44" strokeWidth="7" d="M-5 20 Q120 95 380 63 T700 60 Q900 90 1005 6 V100 H-5Z"/>
         </svg>
       </section>
       <div className={s.wrap}>
         <section className={s.vision}>
-          <Photo name="civilization-vision" alt={c.vision}/>
+          <Photo as={RevealImage} name="civilization-vision" alt={c.vision}/>
           <div><h2>{c.vision}</h2><p>{c.intro[3]}</p>
             <details><summary>{c.intro[0]}</summary><Lines items={[c.intro[1],c.intro[2],c.intro[4]]}/></details>
           </div>
@@ -212,12 +210,12 @@ export default function FutureCivilization() {
           </div>
         </section>
         <div className={s.development}>
-          <section><h2>{c.foundation}</h2><Lines items={c.foundationIntro}/><p>{c.wheel}</p></section>
+          <Reveal as="section" variant="body"><h2>{c.foundation}</h2><Lines items={c.foundationIntro}/><p>{c.wheel}</p></Reveal>
           <Wheel c={c} tamil={tamil}/>
           <section><h2>{c.journey}</h2><Lines items={c.life}/>
             <ol>{c.stages.map((title,i)=>{
               const Icon=stageIcons[i];
-              return <li key={title}><Link to={'/human-development/lifelong-journey?stage='+(i+1)+'&lang='+lang+'#life-stage'}>
+              return <li key={title}><Link className="motion-link" to={'/human-development/lifelong-journey?stage='+(i+1)+'&lang='+lang+'#life-stage'}>
                 <b>{i+1}</b><Icon/>{title}<ChevronRight/></Link></li>;
             })}</ol>
             <p className={s.note}>{c.choice}</p><p>{c.lifeEnd}</p>
@@ -226,14 +224,14 @@ export default function FutureCivilization() {
         <Priorities c={c} tamil={tamil}/>
         <Framework c={c}/>
         <div className={s.band}>
-          <Photo name="educational-model" alt={c.areas[1].name}/>
+          <Photo as={RevealImage} name="educational-model" alt={c.areas[1].name}/>
           <section><h2>{tamil?'முன்மொழியப்பட்ட கல்வி மாதிரி':'Proposed Educational Model'}</h2>
             <Lines items={c.areas[1].end}/><p>{c.areas[0].end.at(-1)}</p>
           </section>
           <section><HandHeart/><h2>{c.role}</h2><More label={c.aim} items={c.programmes}/><Lines items={c.roleNotes}/></section>
         </div>
         <div className={s.band}>
-          <Photo name="progress" alt={c.progress}/>
+          <Photo as={RevealImage} name="progress" alt={c.progress}/>
           <section><h2>{c.progress}</h2><p>{c.measure[0]}</p><More label={c.measure[1]} items={c.indicators}/><p>{c.report}</p></section>
           <section><ShieldCheck/><h2>{tamil?'எதிர்காலத்திற்கான நமது உறுதிப்பாடுகள்':'Our Commitments for the Future'}</h2>
             <List items={[c.statements[0],c.statements[3],c.statements[8],c.areas[6].items[1],c.areas[6].items[2],c.indicators[9]]}/>
@@ -244,10 +242,9 @@ export default function FutureCivilization() {
         <Photo name="civilization-cta" alt={c.slogan}/>
         <div><h2>{c.call}</h2><Lines items={c.invite}/><More label={c.future} items={c.appeal}/></div>
         <div className={s.links}>{participation.map((Icon,i)=>
-          <Link key={i} to={destinations[i]}><Icon/>{labels[i]}</Link>)}</div>
+          <Link className="motion-link" key={i} to={destinations[i]}><Icon/>{labels[i]}</Link>)}</div>
         <p><strong>LIVE IN PEACE<span className={s.slogan}>{c.slogan}</span></strong> {c.motto}</p>
       </section>
     </main>
-    <SiteFooter/>
   </>;
 }

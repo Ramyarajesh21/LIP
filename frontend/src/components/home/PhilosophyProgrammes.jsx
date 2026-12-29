@@ -1,7 +1,17 @@
 import { ArrowRight, BookOpen, Compass, Globe2, Leaf } from 'lucide-react';
+import { LocaleAnchor } from '../../locale.jsx';
 import { homeContent } from '../../data/homeContent.js';
 import { SectionHeading } from '../common/SectionHeading.jsx';
 import { useInView } from '../../hooks/useInView.js';
+
+const destinations = [
+  '/human-development',
+  '/human-development/families',
+  '/programmes/educators',
+  '/programmes/communities',
+  '/programmes/corporates',
+  '/future-civilization/#nature-environment',
+];
 
 export function PhilosophyProgrammes({ tamil }) {
   const gridRef = useInView();
@@ -17,11 +27,11 @@ export function PhilosophyProgrammes({ tamil }) {
       <div id="programmes" className="programmes-panel">
         <SectionHeading eyebrow="OUR LEARNING PROGRAMMES" title={tamil ? 'எங்கள் திட்டங்கள்' : 'Our Programmes'} animateTitle />
         <div ref={programmesRef} className="programme-grid stagger-reveal">
-          {homeContent.programmes.map((programme) => {
-            return <article className="programme-card" key={programme.title}>
+          {homeContent.programmes.map((programme, index) => {
+            return <LocaleAnchor href={destinations[index]} className="programme-card" key={programme.title}>
               <div className="programme-image-wrapper"><img className="programme-card__image" src={`/assets/images/home/${programme.image}`} alt={programme.alt} width={programme.width} height={programme.height} loading="lazy" decoding="async" style={{ objectPosition: programme.position }} /></div>
               <div className="programme-card__body"><h3>{programme.title}</h3><span className="programme-card__arrow" aria-hidden="true"><ArrowRight size={17} /></span></div>
-            </article>;
+            </LocaleAnchor>;
           })}
         </div>
       </div>

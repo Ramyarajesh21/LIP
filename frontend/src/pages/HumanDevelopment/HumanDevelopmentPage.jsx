@@ -1,3 +1,4 @@
+import { PrimaryHeading } from '../../components/common/SectionHeading.jsx';
 import { useLocale, LocaleAnchor } from '../../locale.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Brain, CheckCircle2, ChevronDown, Heart, HeartHandshake, HeartPulse, Leaf, Lightbulb, Network, ShieldCheck, Sprout, Users, Globe2, Compass, Sparkles, HandHeart, BriefcaseBusiness, Baby, PersonStanding, House, Stethoscope } from 'lucide-react';
@@ -18,7 +19,7 @@ const applicationStageIcons = [Sprout, Brain, HeartPulse, BookOpen, HeartHandsha
 
 function Reveal({ children, className = '', id }) { const ref = useInView(); return <div id={id} ref={ref} className={`${styles.reveal} ${className}`}>{children}</div>; }
 function cleanHeading(text = '') { return text.replace(/^\d+\.\s*/, ''); }
-function SectionHeading({ eyebrow, title, intro, centered = false }) { return <div className={`${styles.sectionHeading} ${centered ? styles.centered : ''}`}><p className={styles.eyebrow}>{eyebrow}</p><h2>{title}</h2>{intro && <p className={styles.sectionIntro}>{intro}</p>}</div>; }
+function SectionHeading({ titleTag: Title = 'h2',  eyebrow, title, intro, centered = false }) { return <div className={`${styles.sectionHeading} ${centered ? styles.centered : ''}`}><p className={styles.eyebrow}>{eyebrow}</p><Title>{title}</Title>{intro && <p className={styles.sectionIntro}>{intro}</p>}</div>; }
 
 export function HumanDevelopmentPage() {
   const { language } = useLocale();
@@ -53,15 +54,15 @@ export function HumanDevelopmentPage() {
         <div data-hero-shade="" className={styles.heroShade}/><div className={`${styles.heroInner} hero-entrance`}>
           <p className={styles.heroEyebrow}>{language === 'ta' ? 'மனித மேம்பாட்டுக் கட்டமைப்பு' : 'Human Development Framework'}</p><h1 id="human-hero-title">{understanding[1]}</h1>
           <p data-hero-lead="" className={styles.heroTagline}>{language === 'ta' ? 'அமைதியைக் கற்போம் • அமைதியாக வாழ்வோம் • அமைதியைப் பகிர்வோம்' : 'Learn Peace • Live Peace • Share Peace'}</p>
-          <a className={styles.goldButton} href="#framework">{language === 'ta' ? 'கட்டமைப்பைப் பாருங்கள்' : 'Explore Our Framework'} <ArrowRight aria-hidden="true"/></a>
+          <a className={styles.goldButton + ' motion-cta'} href="#framework">{language === 'ta' ? 'கட்டமைப்பைப் பாருங்கள்' : 'Explore Our Framework'} <ArrowRight aria-hidden="true"/></a>
         </div>
         <div className={styles.heroCurve} aria-hidden="true"><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 20 C300 92 520 82 720 54 C960 18 1190 90 1440 26 L1440 100 L0 100Z"/><path className={styles.curveStroke} d="M0 19 C300 91 520 81 720 53 C960 17 1190 89 1440 25"/></svg></div>
       </section>
 
       <section className={styles.frameworkSection} id="framework"><div className={styles.container}>
-        <SectionHeading eyebrow={language === 'ta' ? 'எமது அடித்தளம்' : 'Our Foundation'} title={cleanHeading(wheel[0])} intro={wheel[1]} centered/><p className={styles.frameworkLead}>{wheel[2]} {wheel[3]}</p>
+        <SectionHeading titleTag={PrimaryHeading} eyebrow={language === 'ta' ? 'எமது அடித்தளம்' : 'Our Foundation'} title={cleanHeading(wheel[0])} intro={wheel[1]} centered/><p className={styles.frameworkLead}>{wheel[2]} {wheel[3]}</p>
         <div className={styles.wheelLayout}>
-          <Reveal className={styles.frameworkAside}><p className={styles.eyebrow}>{language === 'ta' ? 'எமது அடித்தளம்' : 'Our Foundation'}</p><h3>{cleanHeading(understanding[0])}</h3>{understanding.slice(2).map((paragraph,index)=><p key={index}>{paragraph}</p>)}<a className={styles.textLink} href="#dimensions">{language === 'ta' ? 'பத்து பரிமாணங்களை ஆராயுங்கள்' : 'Explore the ten dimensions'} <ArrowDown size={17}/></a></Reveal>
+          <Reveal className={styles.frameworkAside}><p className={styles.eyebrow}>{language === 'ta' ? 'எமது அடித்தளம்' : 'Our Foundation'}</p><h3>{cleanHeading(understanding[0])}</h3>{understanding.slice(2).map((paragraph,index)=><p key={index}>{paragraph}</p>)}<a className={styles.textLink + ' motion-link'} href="#dimensions">{language === 'ta' ? 'பத்து பரிமாணங்களை ஆராயுங்கள்' : 'Explore the ten dimensions'} <ArrowDown size={17}/></a></Reveal>
           <Reveal className={styles.wheelVisual}><div className={styles.orbit} aria-hidden="true"/><div className={styles.orbitSecond} aria-hidden="true"/><img src={image('wheel.png')} width="1672" height="941" alt={language === 'ta' ? 'மனித மேம்பாட்டின் பத்து பரிமாணங்களைக் காட்டும் சக்கரம்' : 'Illustrated Wheel of Human Development showing ten dimensions'} loading="lazy" decoding="async"/></Reveal>
           <Reveal className={styles.dimensionPanel} id="dimensions"><p className={styles.panelHeading}>{language === 'ta' ? 'பத்து பரிமாணங்கள்' : 'Ten Dimensions'}</p><div className={styles.dimensionList} role="list" aria-label={language === 'ta' ? 'மனித மேம்பாட்டின் பரிமாணங்கள்' : 'Human development dimensions'}>
             {dimensions.map((item, index) => { const Icon = wheelIcons[index]; return <button key={item.title} type="button" className={`${styles.dimensionButton} ${activeDimension === index ? styles.dimensionActive : ''}`} aria-pressed={activeDimension === index} onClick={() => setActiveDimension(index)}><Icon aria-hidden="true"/><span>{cleanHeading(item.title)}</span></button>; })}
@@ -71,7 +72,7 @@ export function HumanDevelopmentPage() {
         </div>
       </div></section>
 
-      <section className={styles.treeSection}><div className={styles.container}><div className={styles.treeGrid}>
+      <section className={styles.treeSection} id="peace-tree"><div className={styles.container}><div className={styles.treeGrid}>
         <Reveal className={styles.treeImage}><img src={image('tree.jpg')} alt={language === 'ta' ? 'வேர்கள் பரந்து, ஒளிரும் மரம்' : 'A mature tree with spreading roots glowing in warm light'} width="800" height="533" loading="lazy" decoding="async"/><span className={styles.treeHalo} aria-hidden="true"/></Reveal>
         <div className={styles.treeContent}><SectionHeading eyebrow={cleanHeading(copy.tree[0])} title={copy.tree[1]} intro={copy.tree[2]}/><div className={styles.treeGroups}>{treeGroups.map(group => <details className={styles.treeGroup} key={group.title}><summary><span>{group.title}</span><ChevronDown aria-hidden="true"/></summary><p>{group.intro}</p><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></details>)}</div><p className={styles.treeClosing}>{copy.tree.at(-1)}</p></div>
       </div></div></section>
@@ -90,7 +91,7 @@ export function HumanDevelopmentPage() {
 
       <section className={styles.ctaSection}><div className={styles.ctaOverlay}/><div className={styles.ctaInner}><p className={styles.eyebrow}>{cleanHeading(belief[0])}</p><h2>{belief[4]}</h2><p>{belief[1]}</p><p>{belief[2]} {belief[3]}</p><p>
   <strong>{belief[5]}</strong>
-</p><LocaleAnchor className={styles.goldButton} href="/#join">{language==='ta'?'LIVE IN PEACE-இல் இணையுங்கள்':'Join LIVE IN PEACE'} <ArrowUpRight aria-hidden="true"/></LocaleAnchor></div></section>
+</p><LocaleAnchor className={styles.goldButton + ' motion-cta'} href="/join-membership">{language==='ta'?'LIVE IN PEACE-இல் இணையுங்கள்':'Join LIVE IN PEACE'} <ArrowUpRight aria-hidden="true"/></LocaleAnchor></div></section>
     </main><SiteFooter/>
   </div>;
 }

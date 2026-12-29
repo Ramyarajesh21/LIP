@@ -30,7 +30,6 @@
 .actions {display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1em;align-items:start}
 .actions a,.actions button {display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid var(--golden);background:var(--forest);color:white;border-radius:var(--radius-pill);padding:.75em 1em;min-height:46px;font-weight:750;font-size:.92em;line-height:1.2;gap:.6em;cursor:pointer;transition:transform .2s}
 .actions a:first-child {background:linear-gradient(#ffe88c,#ffce29);color:var(--navy-deep)}
-.actions :is(a,button):hover {transform:translateY(-2px)}
 .actions svg {color:inherit;width:1.1em;height:1.1em}
 .share [role=status]:not(:empty) {background:var(--forest);text-align:center;padding:.5em;border-radius:var(--radius-sm)}
 .share input {width:100%;min-height:44px}

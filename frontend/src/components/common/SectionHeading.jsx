@@ -4,10 +4,18 @@ import { useInView } from '../../hooks/useInView.js';
 const graphemes = typeof Intl.Segmenter === 'function'
   ? new Intl.Segmenter('ta', { granularity: 'grapheme' }) : null;
 
-export function SectionHeading({ eyebrow, title, titleLang, intro, centered = false, light = false, animateTitle = false }) {
+// Keep the page's own h2, ID and typography when a heading already has a layout.
+export function PrimaryHeading({ children, ...props }) {
+  return <SectionHeading standalone title={children} animateTitle="bounded" headingProps={props} />;
+}
+
+export function SectionHeading({ eyebrow, title, titleLang, intro, centered = false, light = false, animateTitle = false, standalone = false, headingProps = {} }) {
   const ref = useInView();
   let letterIndex = 0;
-  const titleParts = animateTitle ? title.split(/(\s+)/).map((part, partIndex) => {
+  // New inner pages opt into "bounded". Home retains its full sequence.
+  const lettersEnabled = animateTitle && typeof title === 'string' && (animateTitle !== 'bounded' ||
+    (graphemes && Array.from(graphemes.segment(title)).filter(({ segment }) => segment.trim()).length <= 19));
+  const titleParts = lettersEnabled ? title.split(/(\s+)/).map((part, partIndex) => {
     if (!part.trim()) return part;
     const wordIndex = letterIndex;
     const letters = /[஀-௿]/.test(part)
@@ -18,10 +26,14 @@ export function SectionHeading({ eyebrow, title, titleLang, intro, centered = fa
       {letters.map((letter, index) => <span className="section-heading__letter" style={{ '--letter-index': wordIndex + index }} key={`${letter}-${index}`}>{letter}</span>)}
     </span>;
   }) : title;
+  if (standalone) {
+    return <h2 {...headingProps} ref={ref} className={`motion-heading ${headingProps.className || ''}`.trim()}
+      aria-label={headingProps['aria-label'] ?? (lettersEnabled ? title : undefined)}>{titleParts}</h2>;
+  }
   return (
     <div ref={ref} className={`section-heading${centered ? ' section-heading--center' : ''}${light ? ' section-heading--light' : ''}${animateTitle ? ' section-heading--animate-title' : ''}`}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 lang={titleLang} className={animateTitle ? 'section-heading__title--animated' : undefined} aria-label={animateTitle ? title : undefined}>{titleParts}</h2>
+      <h2 lang={titleLang} className={lettersEnabled ? 'section-heading__title--animated' : undefined} aria-label={lettersEnabled ? title : undefined}>{titleParts}</h2>
       {intro && <p className="section-heading__intro">{intro}</p>}
     </div>
   );

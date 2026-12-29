@@ -46,13 +46,13 @@ export function CorporatesPage() {
     <main id="corporates-main" className={s.page} lang={lang}>
       <section data-hero="split" className={s.hero} aria-labelledby="corporates-title">
         <img className={s.heroPhoto} src={corporateAssets.hero.src} width={corporateAssets.hero.width} height={corporateAssets.hero.height} alt={corporateAssets.hero.alt} fetchPriority="high" decoding="async" />
-        <div className={s.heroInner}>
+        <div className={s.heroInner + ' hero-entrance'}>
           <p className={s.eyebrow}>{content.heroEyebrow}</p>
           <h1 id="corporates-title">{content.heroTitle}</h1>
           <p data-hero-lead="" className={s.heroLead}>{content.heroLead}</p>
           <div className={s.heroActions}>
-            <a className={s.primaryAction} href="#corporate-partnerships">{content.heroActions[0]} <ArrowRight aria-hidden="true" size={17} /></a>
-            <a className={s.secondaryAction} href="#corporate-programmes">{content.heroActions[1]} <ArrowRight aria-hidden="true" size={17} /></a>
+            <a className={s.primaryAction + ' motion-cta'} href="#corporate-partnerships">{content.heroActions[0]} <ArrowRight aria-hidden="true" size={17} /></a>
+            <a className={s.secondaryAction + ' motion-cta'} href="#corporate-programmes">{content.heroActions[1]} <ArrowRight aria-hidden="true" size={17} /></a>
           </div>
         </div>
         <svg className={s.heroWave} viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q240 75 520 38T910 37Q1080 54 1200 8V70H0Z" /></svg>
@@ -112,7 +112,7 @@ export function CorporatesPage() {
 
       <section className={s.closing} aria-labelledby="corporate-closing-title">
         <img src={corporateAssets.partnership.src} width={corporateAssets.partnership.width} height={corporateAssets.partnership.height} alt={corporateAssets.partnership.alt} loading="lazy" decoding="async" />
-        <div className={s.closingInner}><p className={s.sectionEyebrow}>A SHARED COMMITMENT</p><h2 id="corporate-closing-title">{content.closingTitle}</h2><span className={s.goldRule} aria-hidden="true" /><p className={s.closingLead}>{content.closingLead}</p><p>{content.closingBody}</p><p>{content.closingLine}</p><div className={s.closingActions}>{content.closingActions.map((label, i) => <LocaleAnchor key={label} href={i === 1 ? '#corporate-programmes' : '#corporate-partnerships'}>{label}<ArrowRight aria-hidden="true" size={16} /></LocaleAnchor>)}</div></div>
+        <div className={s.closingInner}><p className={s.sectionEyebrow}>A SHARED COMMITMENT</p><h2 id="corporate-closing-title">{content.closingTitle}</h2><span className={s.goldRule} aria-hidden="true" /><p className={s.closingLead}>{content.closingLead}</p><p>{content.closingBody}</p><p>{content.closingLine}</p><div className={s.closingActions}>{content.closingActions.map((label, i) => <LocaleAnchor className="motion-cta" key={label} href={['/get-involved/partnerships', '#corporate-programmes', '/programmes/clubs#start'][i]}>{label}<ArrowRight aria-hidden="true" size={16} /></LocaleAnchor>)}</div></div>
       </section>
     </main>
     <SiteFooter />

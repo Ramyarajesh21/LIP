@@ -30,7 +30,6 @@
 .cards summary:after {content:'+';color:var(--green-dark);font-size:1.25em;position:absolute;right:.45em;top:.18em}
 .cards details[open] summary {height:auto;padding-bottom:.55em}
 .cards details[open] summary:after {content:'−'}
-.cards summary:hover {transform:translateY(-3px)}
 .cards details p {padding:0 .7em .75em;text-align:left;font-size:.93em}
 .cards:has(details[open]) {grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
 .journey {background:#f5f4df;grid-template-columns:21fr 79fr;text-align:center}

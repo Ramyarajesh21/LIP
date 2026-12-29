@@ -2,6 +2,7 @@ import { useLocale, LocaleAnchor } from '../../locale.jsx';
 ﻿import { useEffect, useState } from 'react';
 import { ArrowRight, Building2, HeartPulse, HelpCircle, LockKeyhole, MessageCircle, ShieldCheck, UsersRound, Video, HandHeart, Check, ChevronDown, BookOpen } from 'lucide-react';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
+import { Reveal } from '../../components/common/Reveal.jsx';
 import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
 import { contactContent } from './contactContent.js';
 import s from './ContactPage.module.css';
@@ -13,7 +14,9 @@ const slogans = lines => lines.map(line => <strong key={line}>{line}</strong>);
 function Section({title, children, tint, id, intro = []}) {
   return <section id={id} className={tint ? s.section+' '+s.tinted : s.section}>
     <div className={s.wrap}>
-      <header className={s.heading}><h2>{title}</h2>{paragraphs(intro)}</header>
+      {id === 'contact-topics' ? (
+        <Reveal as="header" variant="content" className={s.heading}><h2>{title}</h2>{paragraphs(intro)}</Reveal>
+      ) : <header className={s.heading}><h2>{title}</h2>{paragraphs(intro)}</header>}
       {children}
     </div>
   </section>;
@@ -118,7 +121,7 @@ function Questions({c, ta, join}) {
     </div>)}
     <h3>{c.more[0]}</h3>{paragraphs(c.more.slice(1))}
     <div className={s.actions}>{['#contact-form',join,'/programmes'].map((href,i)=>
-      <LocaleAnchor key={href} href={href} className={i ? s.outline : s.gold}>{c.links[i]}</LocaleAnchor>
+      <LocaleAnchor key={href} href={href} className={(i ? s.outline : s.gold) + ' motion-cta'}>{c.links[i]}</LocaleAnchor>
     )}</div>
     {paragraphs(c.tags)}
   </Section>;
@@ -153,26 +156,25 @@ export function ContactPage() {
     <SiteHeader />
     <main id="contact-main">
       <section data-hero="story" className={s.hero}>
-        <img src="/assets/images/Program/Volunteer-network/community-members.jpg"
-          alt={ta ? 'கருத்துகளைப் பகிரும் LIVE IN PEACE உறுப்பினர்கள்' : 'LIVE IN PEACE community members sharing ideas'} fetchPriority="high"/>
+        <img src="/assets/images/contact/hero%20page.png" alt="" width="1774" height="887" fetchPriority="high"/>
         <div data-hero-shade="" className={s.shade}/>
-        <div className={s.wrap}>
+        <div className={s.wrap + ' hero-entrance'}>
           <p className={s.eyebrow}>LIVE IN PEACE · {ta ? 'தொடர்பு' : 'CONTACT'}</p>
           <h1>{c.hero[0]}</h1><h2>{c.hero[1]}</h2>
           <div className={s.actions}>
-            <a className={s.gold} href="#contact-form">{c.send}<ArrowRight size={17}/></a>
-            <LocaleAnchor className={s.outline} href={involved}>{c.explore}</LocaleAnchor>
+            <a className={s.gold + ' motion-cta'} href="#contact-form">{c.send}<ArrowRight size={17}/></a>
+            <LocaleAnchor className={s.outline + ' motion-cta'} href={involved}>{c.explore}</LocaleAnchor>
           </div>
         </div>
       </section>
       <Section id="contact-topics" title={c.helpTitle} intro={[...c.hero.slice(2,4), c.helpIntro]}>
-        <div className={s.topics}>{c.subjects.map(([title,body],i)=>{
+        <Reveal variant="group" className={s.topics}>{c.subjects.map(([title,body],i)=>{
           const Icon = icons[i];
           return <article key={title}><Icon aria-hidden="true"/><h3>{title}</h3><p>{body}</p></article>;
-        })}</div>
+        })}</Reveal>
         <nav className={s.actions}>
-          <a className={s.gold} href="#faq">{c.faqTitle}</a>
-          <a className={s.outline} href="#policies">{ta ? 'சட்டம் மற்றும் கொள்கை உதவி' : 'Legal & Policy Support'}</a>
+          <a className={s.gold + ' motion-cta'} href="#faq">{c.faqTitle}</a>
+          <a className={s.outline + ' motion-cta'} href="#policies">{ta ? 'சட்டம் மற்றும் கொள்கை உதவி' : 'Legal & Policy Support'}</a>
         </nav>
       </Section>
       <EnquiryForm key={language} c={c} ta={ta}/>
@@ -184,8 +186,8 @@ export function ContactPage() {
       <Section tint title={c.connect} intro={c.welcome}>
         <Checklist items={c.values}/><p>{c.participate}</p>
         <div className={s.actions}>
-          <LocaleAnchor className={s.gold} href={join}>{c.join}</LocaleAnchor>
-          <LocaleAnchor className={s.outline} href={involved}>{c.involve}</LocaleAnchor>
+          <LocaleAnchor className={s.gold + ' motion-cta'} href={join}>{c.join}</LocaleAnchor>
+          <LocaleAnchor className={s.outline + ' motion-cta'} href={involved}>{c.involve}</LocaleAnchor>
         </div>
       </Section>
       <Section title={c.institutions} intro={c.partnersIntro}>

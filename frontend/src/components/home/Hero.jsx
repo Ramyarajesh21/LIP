@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { LocaleAnchor } from '../../locale.jsx';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { homeContent } from '../../data/homeContent.js';
 import { FeatureStrip } from './FeatureStrip.jsx';
@@ -30,7 +31,7 @@ export function Hero({ tamil }) {
           <p className="hero__lead">{tamil ? 'ஒரே மனிதகுலம். ஒரே பகிரப்பட்ட எதிர்காலம்.' : hero.subheading}</p>
           <p className="hero__description">{tamil ? 'LIVE IN PEACE என்பது தனிமனிதர்கள், குடும்பங்கள் மற்றும் சமூகங்கள் ஆரோக்கியம், அன்பு, மனிதநேயம் மற்றும் அமைதியுடன் வளர்ந்து, சிறந்த உலகை உருவாக்கப் பங்களிக்க உதவும் உலகளாவிய மனித மேம்பாடு மற்றும் அமைதிக் கல்வி முன்னெடுப்பாகும்.' : hero.description}</p>
           <div className="hero__actions">
-            <a className="button button--gold" href="#join">{tamil ? 'LIVE IN PEACE-இல் இணையுங்கள்' : hero.primaryCta}<ArrowRight size={17} aria-hidden="true" /></a>
+            <LocaleAnchor className="button button--gold" href="/join-membership">{tamil ? 'LIVE IN PEACE-இல் இணையுங்கள்' : hero.primaryCta}<ArrowRight size={17} aria-hidden="true" /></LocaleAnchor>
             <a className="button button--outline-light" href="#vision">{hero.secondaryCta}<ArrowDownRight size={16} aria-hidden="true" /></a>
           </div>
         </div>

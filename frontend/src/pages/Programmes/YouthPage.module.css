@@ -48,8 +48,6 @@
 .cards article,.roles article {border:1px solid #dce2cb;background:#fffefa;border-radius:var(--radius-card);overflow:hidden;box-shadow:0 3px 6px #1936000c;padding-bottom:20px;transition:transform .25s}
 .cards article > div {aspect-ratio:2;overflow:hidden}
 .cards img {transition:transform .28s}
-.cards article:hover {transform:translateY(-3px)}
-.cards article:hover img {transform:scale(1.045)}
 .cards svg,.timeline svg {background:var(--green);color:white;border:2px solid white;border-radius:50%;padding:9px;width:48px;height:48px;position:relative;margin:-24px auto 6px;display:block}
 .cards h3 {padding:0 12px}
 .cards p {padding:10px 16px 0;font-size:.92em}

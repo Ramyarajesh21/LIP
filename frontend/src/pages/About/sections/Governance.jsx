@@ -1,3 +1,5 @@
+import { Reveal } from '../../../components/common/Reveal.jsx';
+import { PrimaryHeading } from '../../../components/common/SectionHeading.jsx';
 import { useLocale } from '../../../locale.jsx';
 import { Languages, ShieldCheck, Users, ChevronDown } from 'lucide-react';
 import content from '../../../data/governanceContent.json';
@@ -8,7 +10,6 @@ const paragraphs = lines => lines.map(line => <p key={line}>{line}</p>);
 
 export function Governance() {
   const { language: lang, setLanguage: setLang } = useLocale();
-  const ref = useInView();
   const commitmentRef = useInView();
   const structureRef = useInView();
   const policiesRef = useInView();
@@ -20,7 +21,7 @@ export function Governance() {
   return (
     <section className={s.section} id="transparency-governance" lang={lang} aria-labelledby="transparency-governance-title">
       <div className={s.inner}>
-        <header ref={ref} className="stagger-reveal">
+        <header className="hero-entrance editorial-hero">
           <button type="button" lang={tamil ? 'en' : 'ta'} onClick={() => setLang(tamil ? 'en' : 'ta')}>
             <Languages size={18} aria-hidden="true" />{tamil ? 'English' : 'தமிழ்'}
           </button>
@@ -35,7 +36,7 @@ export function Governance() {
           <ul>{c.commitment.slice(3, -1).map(line => <li key={line}>{line}</li>)}</ul>
           <p>{c.commitment.at(-1)}</p>
         </article>
-        <h2>{c.principles[0]}</h2>
+        <PrimaryHeading>{c.principles[0]}</PrimaryHeading>
         <p>{c.principles[1]}</p>
         <div ref={structureRef} className={`${s.grid} stagger-reveal`}>
           {c.principles.slice(2).map(line => {
@@ -45,11 +46,11 @@ export function Governance() {
         </div>
         <h2>{c.structure[0]}</h2>
         {paragraphs(c.structure.slice(1, 3))}
-        <div className={s.grid}>
+        <Reveal variant="group" className={s.grid}>
           {c.structure.slice(3, 13).map((title, i) => i % 2 === 0 && (
             <article key={title}><Users aria-hidden="true" /><h3>{title}</h3><p>{c.structure[i + 4]}</p></article>
           ))}
-        </div>
+        </Reveal>
         <aside>{paragraphs(c.structure.slice(13))}</aside>
         <div ref={policiesRef} className="stagger-reveal">{c.policies.map(([title, ...lines]) => (
           <details key={title}>

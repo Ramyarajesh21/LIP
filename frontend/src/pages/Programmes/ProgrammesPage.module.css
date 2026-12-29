@@ -85,7 +85,7 @@
   text-align: left;
 }
 .photo { position: relative; flex: 1; overflow: hidden; }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .body {
   position: relative;
   width: 61%;
@@ -173,9 +173,6 @@
 .invitation .ruled { color: var(--forest); margin-bottom: .5rem; }
 .invitation svg:first-child { fill: var(--gold); }
 .invitation a { padding-inline: 2rem; box-shadow: var(--shadow-card); }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .card:hover img { transform: scale(1.045); }
-}
 @media (max-width: 1100px) {
   .split .body, .wide .body { padding: 1rem; }
   .wide .body { width: 52%; }

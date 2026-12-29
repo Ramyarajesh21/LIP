@@ -1,9 +1,9 @@
+import { RevealImage } from '../../components/common/Reveal.jsx';
+import { PrimaryHeading } from '../../components/common/SectionHeading.jsx';
 import { useLocale, LocaleLink as Link, LocaleAnchor } from '../../locale.jsx';
 import { useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BookOpen, Landmark, Laptop, UsersRound, HeartPulse, Scale, Brain, Cpu, Sprout, Globe, Newspaper, CirclePlay, Headphones, BookMarked, ChartColumn, Layers, ClipboardPen, Search, Library, Baby, Backpack, GraduationCap, UserRound, HeartHandshake, Lightbulb, Settings, Target, Languages, BadgeCheck, HandHeart } from 'lucide-react';
-import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
-import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
 import { Details, Reveal, useMetadata } from './LearningShared.jsx';
 import { filterResources, keys, resources } from './resources.js';
 import en from './en.json';
@@ -65,34 +65,33 @@ export default function LearningResources() {
   function cards(field) {
     return <Reveal className={s[field]}>{keys[field].map((id,i) => {
       const Icon = icons[field][i];
-      return <button type="button" key={id} aria-pressed={filters[field] === id}
+      return <button className="motion-card" type="button" key={id} aria-pressed={filters[field] === id}
         onClick={() => apply({[field]:id},true)}>
-        {field === 'age' && <img loading="lazy" width="320" height="200" src={asset+photos[i]+'.jpg'} alt="" />}
+        {field === 'age' && <img className="motion-image-zoom" loading="lazy" width="320" height="200" src={asset+photos[i]+'.jpg'} alt="" />}
         <Icon aria-hidden="true"/><span>{labels[field][id]}</span>
         {field === 'category' && <ArrowRight aria-hidden="true"/>}
       </button>;
     })}</Reveal>;
   }
-  const explore = <a className={s.gold} href="#discovery">{c.explore}<ArrowUpRight size={17}/></a>;
+  const explore = <a className={s.gold + ' motion-cta'} href="#discovery">{c.explore}<ArrowUpRight size={17}/></a>;
   const status = t('Planned library · In development','திட்டமிடப்பட்ட களஞ்சியம் · உருவாக்கத்தில் உள்ளது');
   return <>
     <a href="#learning" className="skip-link">{t('Skip to content','உள்ளடக்கத்திற்குச் செல்லவும்')}</a>
-    <SiteHeader />
     <main id="learning" className={s.page} lang={lang}>
-      <section data-hero="panorama" className={s.hero}>
+      <section data-hero="panorama" data-full-photo="" className={s.hero}>
         <img src={asset+'Hero.png'} width="1774" height="887" fetchPriority="high" alt={t('Generations reading together in a library','நூலகத்தில் இணைந்து படிக்கும் குடும்பம்')}/>
-        <Reveal className={s.copy}>
+        <div className={s.copy + ' hero-entrance'}>
           <strong>{t('Learning Resources','கற்றல் வளங்கள்')}</strong>
           <h1>{c.headline.replace(/(Explore\.) /,'$1\n')}</h1>
           <p data-hero-lead="">{c.sub}</p>
-          <div className={s.actions}>{explore}<a href="#library">{c.discover}<small>{status}</small></a></div>
-        </Reveal>
+          <div className={s.actions}>{explore}<a className="motion-cta" href="#library">{c.discover}<small>{status}</small></a></div>
+        </div>
         <svg className={s.wave} viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#fffbf1" stroke="#f6cf42" strokeWidth="7" d="M-5 20 Q120 95 380 63 T700 60 Q900 90 1005 6 V100 H-5Z"/></svg>
       </section>
       <div className={s.wrap}>
         <section className={s.intro}>
-          <img src={asset+'Knowledge Introduction.jpg'} width="400" height="250" loading="lazy" alt={t('Globe and books','புவிக்கோளமும் புத்தகங்களும்')}/>
-          <div><h2>{c.intro}</h2><p>{c.about[0]}</p><Details title={t('About the Learning Centre','கற்றல் மையம் பற்றி')} items={[...c.welcome,...c.about.slice(1)]}/><a href="#pathways">{c.start} ↓</a></div>
+          <RevealImage src={asset+'Knowledge Introduction.jpg'} width="400" height="250" loading="lazy" alt={t('Globe and books','புவிக்கோளமும் புத்தகங்களும்')}/>
+          <div><PrimaryHeading>{c.intro}</PrimaryHeading><p>{c.about[0]}</p><Details title={t('About the Learning Centre','கற்றல் மையம் பற்றி')} items={[...c.welcome,...c.about.slice(1)]}/><a className="motion-cta" href="#pathways">{c.start} ↓</a></div>
           <div><h2>{c.dimensions}</h2><Reveal className={s.roots}>{roots.map((Icon,i) => <div key={i}><Icon/>{c.roots[i].title}</div>)}</Reveal>
           <details><summary>{t('Explore the three dimensions','மூன்று பரிமாணங்கள்')}</summary>{c.roots.map(group => <Details key={group.title} {...group}/>)}<p>{c.respect}</p></details></div>
         </section>
@@ -117,7 +116,7 @@ export default function LearningResources() {
               {r.thumbnail && <img alt="" src={r.thumbnail} loading="lazy" width="160" height="100"/>}
               <h3>{r.title}</h3><p>{r.description}</p>
               <p>{[labels.category[r.category],labels.format[r.format],...r.ageGroups.map(id => labels.age[id]),r.language].join(' · ')}</p>
-              <LocaleAnchor href={r.resourceUrl}>{t('Open resource','வளத்தைத் திற')}</LocaleAnchor>
+              <LocaleAnchor className="motion-link" href={r.resourceUrl}>{t('Open resource','வளத்தைத் திற')}</LocaleAnchor>
             </article>)}
           </div>
           <Details title={t('Planned topics and library features','திட்டமிடப்பட்ட தலைப்புகள்')} items={c.more[1].items.concat(c.categories.map(v => v.title+' — '+v.items.join(' ')))}/>
@@ -136,9 +135,9 @@ export default function LearningResources() {
           <p>{t(['English, Tamil and Hindi are the initial language priorities.','Materials will be reviewed for accuracy and relevance.','Clear language and accessible formats help everyone learn.','Credit sources and respect copyright. Contributions are subject to review.'][i],c.more[i+2].items[0])}</p></div>)}</Reveal>
       </div>
       <section className={s.cta}><img loading="lazy" width="600" height="400" src={asset+'Bottom CTA Image.jpg'} alt={t('Young reader with a book','புத்தகத்துடன் ஒரு வாசகர்')}/>
-        <div><h2>{c.share}</h2><p>{c.invite[1]}</p><Link to="/get-involved/membership">{c.join} ↗</Link></div>
-        <div className={s.actions}>{explore}<Link to={t('/contact','/ta/contact')}>{t('Contribute a Resource',c.contribute)} ↗</Link></div>
+        <div><h2>{c.share}</h2><p>{c.invite[1]}</p><Link className="motion-cta" to="/get-involved/membership">{c.join} ↗</Link></div>
+        <div className={s.actions}>{explore}<Link className="motion-cta" to={t('/contact','/ta/contact')}>{t('Contribute a Resource',c.contribute)} ↗</Link></div>
       </section>
-    </main><SiteFooter/>
+    </main>
   </>;
 }

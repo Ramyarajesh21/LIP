@@ -1,5 +1,5 @@
-import { createContext, useContext, useLayoutEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { createContext, useContext, useLayoutEffect, useRef } from 'react';
+import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 
 // Canonical registered pairs followed by English aliases for the same page.
 const pairs = [
@@ -47,6 +47,17 @@ export const useLocale = () => useContext(Locale);
 export function LocaleProvider({ children }) {
   const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
+  const action = useNavigationType();
+  const previousPath = useRef(pathname);
+
+  // Router links change the URL without the browser's document fragment lookup.
+  useLayoutEffect(() => {
+    const changed = previousPath.current !== pathname;
+    previousPath.current = pathname;
+    if (!changed || action === 'POP') return;
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [action, pathname, hash]);
   const pair = pairFor(pathname);
   const available = Boolean(pair) || bilingual.has(clean(pathname));
   const tamil = pair ? clean(pathname) === clean(pair[1])
@@ -69,10 +80,15 @@ export function LocaleProvider({ children }) {
 
 export function LocaleAnchor({ href, ...props }) {
   const { hrefFor } = useLocale();
-  return <a {...props} href={hrefFor(href)} />;
+  if (typeof href === 'string' && href.startsWith('/') && !href.startsWith('//')) {
+    return <Link {...props} to={hrefFor(href)} />;
+  }
+  return <a {...props} href={href} />;
 }
 
 export function LocaleLink({ to, ...props }) {
   const { hrefFor } = useLocale();
-  return <Link {...props} to={hrefFor(to)} />;
+  const { search } = useLocation();
+  const target = typeof to === 'string' && to.startsWith('#') ? { search, hash: to } : hrefFor(to);
+  return <Link {...props} to={target} />;
 }

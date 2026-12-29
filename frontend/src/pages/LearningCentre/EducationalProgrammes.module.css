@@ -21,7 +21,7 @@
 .tiles>*,.numbered>* { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:.5em; font-weight:700; font-size:.91em; text-align:center; line-height:1.22; }
 .page .tiles a:last-child { flex-direction:column; }
 .tiles a svg:last-child { position:absolute; right:.5em; top:.5em; width:1.1em; height:1.1em; }
-.tiles a:hover { transform:translateY(-3px); background:#fff0aa; }
+.tiles a:hover { background:#fff0aa; }
 .dimensions { text-align:center; }
 .dimensions h2 { display:flex; justify-content:center; align-items:center; gap:1rem; font-size:clamp(1.7rem,2.6vw,2.6rem); }
 .dimensions h2::before,.dimensions h2::after { content:''; height:2px; width:15%; background:var(--gold); }

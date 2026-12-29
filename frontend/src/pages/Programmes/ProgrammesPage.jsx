@@ -1,3 +1,4 @@
+import { PrimaryHeading } from '../../components/common/SectionHeading.jsx';
 import { useLocale, LocaleLink as Link } from '../../locale.jsx';
 ﻿import { useEffect } from 'react';
 import {
@@ -52,9 +53,9 @@ function ProgrammeGroup({ group, tamil }) {
           const card = cards[slug];
           const target = slug === 'healthcare' ? '/programmes/healthcare-professionals' : `/programmes/${slug}`;
           return (
-            <article key={slug} className={s.card}>
+            <article key={slug} className={s.card + ' motion-card'}>
               <div className={s.photo}>
-                <img src={base + card.file} alt={card.alt} loading="lazy" decoding="async" />
+                <img className="motion-image-zoom" src={base + card.file} alt={card.alt} loading="lazy" decoding="async" />
               </div>
               <div className={s.body}>
                 <span className={s.badge}><Icon aria-hidden="true" /></span>
@@ -62,7 +63,7 @@ function ProgrammeGroup({ group, tamil }) {
                   <h3>{tamil ? card.taTitle : title}</h3>
                   <p>{tamil ? card.taDescription : card.description}</p>
                 </div>
-                <Link to={target} className={s.pending} style={{ cursor: 'pointer' }}>
+                <Link to={target} className={s.pending + ' motion-link'} style={{ cursor: 'pointer' }}>
                   {tamil ? 'திட்டங்களை ஆராயுங்கள்' : 'Explore Programme'} <ArrowRight size={17} aria-hidden="true" />
                 </Link>
               </div>
@@ -82,7 +83,7 @@ function Approach() {
         <path fill="var(--gold)" d="M0 0H1000V42Q930 62 800 33Q500 -15 200 33Q70 65 0 44Z" />
         <path fill="var(--paper)" d="M0 0H1000V25Q930 53 800 30Q500 -18 200 30Q70 59 0 20Z" />
       </svg>
-      <h2 className={s.ruled}>Our Programme Approach</h2>
+      <PrimaryHeading className={s.ruled}>Our Programme Approach</PrimaryHeading>
       <div ref={ref} className={`page-container stagger-reveal ${s.pillars}`}>
         {approach.map(([Icon, label, detail]) => (
           <div key={label}>

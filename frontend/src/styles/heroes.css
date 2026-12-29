@@ -172,6 +172,25 @@ main section[data-hero] :is(a,button) svg { flex-shrink: 0; }
     max-height: 58vw;
     mask-image: linear-gradient(#000 75%, transparent);
   }
+  main section[data-hero="panorama"][data-full-photo] > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    transform: none;
+    mask-image: none;
+    z-index: -2;
+  }
+  main section[data-hero="panorama"][data-full-photo]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(2,25,39,.96), rgba(2,34,43,.82) 33%, rgba(3,37,38,.05) 67%, rgba(2,31,38,.08)),
+      linear-gradient(0deg, rgba(2,27,40,.18), transparent 45%);
+  }
 }
 @media (max-width: 1024px) {
   main section[data-hero] { --hero-size: clamp(2.55rem, 5vw, 3.2rem); }
@@ -222,7 +241,9 @@ main section[data-hero] :is(a,button) svg { flex-shrink: 0; }
   main section[data-hero] { --hero-pad: var(--space-3); }
   main section[data-hero] :is(a,button) { max-width: 100%; padding-inline: .85rem; }
 }
-@media (max-width: 430px) {
+@media (max-width: 767px) {
+  main section[data-hero="scenic"] { padding-top: 0; }
+  main section[data-hero="portrait"] > div > figure { display: none; }
   main section[data-hero]:not([data-hero="portrait"]) {
     min-height: 0 !important;
     height: auto !important;

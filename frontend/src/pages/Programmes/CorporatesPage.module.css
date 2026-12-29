@@ -9,7 +9,7 @@
 .hero { position: relative; isolation: isolate; display: grid; min-height: clamp(500px, 43vw, 650px); align-items: center; overflow: hidden; padding: clamp(3.5rem, 5vw, 5rem) max(1.5rem, calc((100vw - 1280px) / 2)) clamp(5.5rem, 7vw, 6.5rem); color: #fff; background: var(--corporate-forest); }
 .heroPhoto { position: absolute; inset: 0 0 0 auto; z-index: -2; width: 72%; height: 100%; object-fit: cover; object-position: center; }
 .hero::before { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #08253b 0%, #08253b 34%, rgb(8 37 59 / 91%) 49%, rgb(8 37 59 / 30%) 75%, rgb(8 37 59 / 8%) 100%), linear-gradient(0deg, rgb(3 29 43 / 40%), transparent 60%); content: ''; }
-.heroInner { width: min(100%, 1280px); margin-inline: auto; animation: corporate-rise .65s cubic-bezier(.2,.7,.25,1) both; }
+.heroInner { width: min(100%, 1280px); margin-inline: auto;  }
 .eyebrow,.sectionEyebrow { color: var(--green-dark); font-size: .75rem; font-weight: 800; letter-spacing: .16em; line-height: 1.5; text-transform: uppercase; }
 .hero .eyebrow { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; color: var(--gold-light); }
 .hero .eyebrow::after { width: 3rem; height: 1px; background: currentColor; content: ''; }
@@ -21,7 +21,6 @@
 .primaryAction,.secondaryAction { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: .55rem; padding: .7rem 1rem; border: 1px solid var(--gold-light); border-radius: 999px; font-size: .88rem; font-weight: 750; text-decoration: none; transition: transform 200ms ease, background-color 200ms ease, color 200ms ease; }
 .primaryAction { color: #18354a; background: var(--gold-light); }
 .secondaryAction { color: #fff; background: rgb(7 59 50 / 35%); }
-.primaryAction:hover,.secondaryAction:hover { transform: translateY(-2px); }
 .secondaryAction:hover { color: var(--navy-deep); background: var(--gold-light); }
 .primaryAction:focus-visible,.secondaryAction:focus-visible,.closingActions a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .heroWave { position: absolute; inset: auto 0 -1px; width: 100%; height: clamp(36px, 5vw, 68px); }
@@ -49,10 +48,8 @@
 .centerHeading > p:last-child { color: #57646a; }
 .programmeGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
 .programmeCard { display: grid; grid-template-columns: minmax(120px,.82fr) minmax(0,1.18fr); min-width: 0; min-height: 250px; overflow: hidden; border: 1px solid #e4dccb; border-radius: 13px; background: #fffdf7; box-shadow: 0 7px 19px rgb(17 38 53 / 6%); transition: transform 220ms ease, box-shadow 220ms ease; }
-.programmeCard:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
 .programmeImage { min-height: 100%; overflow: hidden; background: #e8eee8; }
 .programmeImage img { display: block; width: 100%; height: 100%; min-height: 250px; object-fit: cover; transition: transform 450ms ease; }
-.programmeCard:hover .programmeImage img { transform: scale(1.035); }
 .programmeBody { position: relative; padding: 1rem .9rem 1rem; }
 .cardIcon { display: grid; width: 34px; height: 34px; place-items: center; margin-bottom: .45rem; border: 1px solid #d5bf8b; border-radius: 50%; color: var(--green-dark); background: #f4f5ec; }
 .cardIcon svg { width: 18px; height: 18px; }
@@ -112,7 +109,6 @@
 .closingActions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; }
 .closingActions a { display: inline-flex; min-height: 44px; align-items: center; gap: .45rem; padding: .65rem .9rem; border: 1px solid var(--gold-light); border-radius: 999px; color: var(--navy-deep); background: var(--gold-light); font-size: .83rem; font-weight: 750; text-decoration: none; }
 .closingActions a:hover { color: var(--navy-deep); background: #f4d27d; }
-@keyframes corporate-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 1100px) {
   .heroPhoto { width: 76%; object-position: 58% center; }

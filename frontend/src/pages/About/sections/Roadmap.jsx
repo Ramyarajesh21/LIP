@@ -1,3 +1,4 @@
+import { PrimaryHeading } from '../../../components/common/SectionHeading.jsx';
 import { useLocale } from '../../../locale.jsx';
 import { useState } from 'react';
 import { Languages, Building2, Sprout, Users, Globe2, Compass, CheckCircle2 } from 'lucide-react';
@@ -25,7 +26,6 @@ function Milestones({ lines, lang, columns = false }) {
 
 export function Roadmap() {
   const { language: lang, setLanguage: setLang } = useLocale();
-  const ref = useInView();
   const timelineRef = useInView();
   const phaseRef = useInView();
   const tableRef = useInView();
@@ -39,7 +39,7 @@ export function Roadmap() {
   return (
     <section className={s.section} id="roadmap" lang={lang} aria-labelledby="roadmap-title">
       <div className={s.inner}>
-        <header ref={ref} className="stagger-reveal">
+        <header className="hero-entrance editorial-hero">
           <button type="button" lang={tamil ? 'en' : 'ta'} onClick={() => setLang(tamil ? 'en' : 'ta')}>
             <Languages size={18} aria-hidden="true" />{tamil ? 'English' : 'தமிழ்'}
           </button>
@@ -48,7 +48,7 @@ export function Roadmap() {
           <h2>{c.intro[0]}</h2>
           {paragraphs(c.intro.slice(1))}
         </header>
-        <h2>{c.timeline}</h2>
+        <PrimaryHeading>{c.timeline}</PrimaryHeading>
         <div ref={timelineRef} className={`${s.timeline} stagger-reveal`}>
           {c.phases.map((item, i) => {
             const Icon = icons[i];
