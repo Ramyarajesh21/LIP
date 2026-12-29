@@ -56,9 +56,6 @@
 .steps article+article:before { content:'→'; position:absolute; left:-.65em; color:var(--yellow); font-size:1.8em; }
 .materials { grid-template-columns:60fr 40fr; }
 .materials .tiles { grid-template-columns:repeat(4,minmax(0,1fr)); }
-.page:lang(ta) .dimensions .tiles { grid-template-columns:repeat(5,minmax(0,1fr)); }
-.page:lang(ta) .steps { grid-template-columns:1fr; }
-.page:lang(ta) .steps article:before { display:none; }
 @media(max-width:1240px){
   .dimensions .tiles { grid-template-columns:repeat(5,minmax(0,1fr)); }
   .pair:not(.training,.materials) { grid-template-columns:1fr; }
@@ -74,7 +71,7 @@
   .wrap { width:94%; }
 }
 @media(max-width:740px){
-  .page .dimensions .tiles,.page:lang(ta) .dimensions .tiles,.materials .tiles,.numbered { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .page .dimensions .tiles,.materials .tiles,.numbered { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .intro,.levels,.steps,.checks { grid-template-columns:1fr; }
   .intro img { min-height:0; }
   .dimensions h2:before,.dimensions h2:after,.steps article:before { display:none; }
@@ -86,5 +83,4 @@
   .tiles a svg:last-child { top:.2em; right:.2em; }
   .wrap summary { min-height:44px; }
   .page h1 { font-size:clamp(1.85rem,7.8vw,2.7rem); }
-  .page:lang(ta) .intro .tiles { grid-template-columns:1fr; }
 }

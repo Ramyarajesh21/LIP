@@ -3,8 +3,6 @@
 .page h3 { overflow-wrap: anywhere; }
 .page :is(h1,h2,h3,p) { margin: 0; }
 .page :is(h1,h2,h3) { font-family: var(--font-serif); letter-spacing:var(--tracking-heading); text-wrap: balance; }
-.page :lang(ta) { line-height: 1.85; letter-spacing: 0; }
-.page :is(h1,h2,h3):lang(ta) { line-height: 1.5; }
 .container { width: min(calc(100% - 3rem), 1280px); margin-inline: auto; }
 .hero { position: relative; isolation: isolate; display: grid; min-height: clamp(500px, 43vw, 650px); align-items: center; overflow: hidden; padding: clamp(3.5rem, 5vw, 5rem) max(1.5rem, calc((100vw - 1280px) / 2)) clamp(5.5rem, 7vw, 6.5rem); color: #fff; background: var(--corporate-forest); }
 .heroPhoto { position: absolute; inset: 0 0 0 auto; z-index: -2; width: 72%; height: 100%; object-fit: cover; object-position: center; }

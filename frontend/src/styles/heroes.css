@@ -46,37 +46,21 @@ main section[data-hero] div > h1 {
   text-align: left;
   text-wrap: balance;
 }
-main section[data-hero] div > h1:lang(ta) {
-  font-size: var(--hero-size);
-  line-height: var(--leading-tamil-heading);
-  letter-spacing: normal;
-  text-wrap: wrap;
-}
-main section[data-hero] h1:lang(ta) em { font-style: normal; }
 main section[data-hero] div:has(> h1) > p {
   margin-block: .75rem 0;
   font: 400 var(--type-body)/var(--leading-body) var(--font-sans);
   letter-spacing: normal;
 }
-main section[data-hero] div:has(> h1) > p:lang(ta) { line-height: var(--leading-tamil); }
 main section[data-hero] div:has(> h1) > :is(p,span,strong):first-child {
   margin: 0 0 var(--space-2);
   color: var(--hero-accent);
   font: var(--weight-action) var(--type-eyebrow)/1.45 var(--font-sans);
   letter-spacing: var(--tracking-eyebrow);
 }
-main section[data-hero] div:has(> h1) > :is(p,span,strong):first-child:lang(ta) {
-  font-size: var(--type-small);
-  letter-spacing: normal;
-  line-height: var(--leading-tamil);
-}
 main section[data-hero] div:has(> h1) > :is(h2,[data-hero-lead]) {
   margin: 1.3rem 0 .3rem;
   font: var(--weight-strong) var(--type-lead)/1.35 var(--font-sans);
   letter-spacing: normal;
-}
-main section[data-hero] div:has(> h1) > :is(h2,[data-hero-lead]):lang(ta) {
-  line-height: var(--leading-tamil-heading);
 }
 
 /* Retain link targets, primary/secondary fills, hover and focus behaviour. */
@@ -100,7 +84,6 @@ main section[data-hero] :is(a,button) {
   overflow-wrap: anywhere;
   text-align: center;
 }
-main section[data-hero] :is(a,button):lang(ta) { line-height: var(--leading-tamil-heading); }
 main section[data-hero] :is(a,button):focus-visible {
   outline: var(--focus-ring);
   outline-offset: 3px;
@@ -143,9 +126,6 @@ main section[data-hero="story"] > [data-hero-shade] {
   background: linear-gradient(90deg,rgb(3 29 43 / 96%),rgb(3 29 43 / 82%) 36%,rgb(3 29 43 / 65%) 48%,transparent 74%);
 }
 main section[data-hero="scenic"] { --hero-measure: 44%; }
-main section[data-hero="panorama"]:lang(ta) {
-  --hero-size: clamp(2.1rem, 3.2vw, 3.5rem);
-}
 main section[data-hero="clinical"] { --hero-measure: 42%; }
 main section[data-hero="clinical"] > img {
   position: absolute;
@@ -155,23 +135,9 @@ main section[data-hero="clinical"] > img {
   object-fit: contain;
   mask-image: linear-gradient(90deg, transparent, #000 25%);
 }
-main section[data-hero] div > h1:lang(ta) > span { line-height: inherit; }
 main section[data-hero] :is(a,button) svg { flex-shrink: 0; }
 /* Keep the subject group visible when translated copy outgrows a wide photo. */
 @media (min-width: 821px) {
-  main section[data-hero="panorama"]:lang(ta) > img,
-  main section[data-hero="split"]:lang(ta) > img {
-    max-height: 43vw;
-    top: 50%;
-    transform: translateY(-50%);
-    mask-image: linear-gradient(90deg, transparent 12%, #000 30%),
-                linear-gradient(transparent, #000 16%, #000 84%, transparent);
-    mask-composite: intersect;
-  }
-  main section[data-hero="photo"]:lang(ta) > img {
-    max-height: 58vw;
-    mask-image: linear-gradient(#000 75%, transparent);
-  }
   main section[data-hero="panorama"][data-full-photo] > img {
     position: absolute;
     inset: 0;
@@ -235,7 +201,6 @@ main section[data-hero] :is(a,button) svg { flex-shrink: 0; }
 }
 @media (max-width: 767px) {
   main section[data-hero] { --hero-size: var(--type-display-mobile); }
-  main section[data-hero]:lang(ta) { --hero-size: clamp(2rem, 9vw, 3.35rem); }
 }
 @media (max-width: 600px) {
   main section[data-hero] { --hero-pad: var(--space-3); }

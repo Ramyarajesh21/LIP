@@ -1,4 +1,4 @@
-import { useLocale, LocaleAnchor } from '../../locale.jsx';
+import { LocaleAnchor } from '../../locale.jsx';
 import { PrimaryHeading } from '../../components/common/SectionHeading.jsx';
 import { useEffect, useLayoutEffect } from 'react';
 import { Activity, ArrowRight, Brain, Check, Heart, Leaf, ShieldCheck, Users } from 'lucide-react';
@@ -49,19 +49,19 @@ function Section({ item, number, children, variant = '' }) {
   </section>;
 }
 
-function Hero({ item, language }) {
+function Hero({ item }) {
   return <section data-hero="clinical" className={s.hero} aria-labelledby="healthcare-title">
     <Photo slot="hero" className={s.heroPhoto} priority decorative />
     <div className={`${s.heroInner} hero-entrance`}>
-      <h1 id="healthcare-title">{language === 'ta' ? '\u0b9a\u0bc1\u0b95\u0bbe\u0ba4\u0bbe\u0bb0 \u0ba8\u0bbf\u0baa\u0bc1\u0ba3\u0bb0\u0bcd\u0b95\u0bb3\u0bcd' : 'Healthcare Professionals Programmes'}</h1>
+      <h1 id="healthcare-title">{'Healthcare Professionals Programmes'}</h1>
       <p data-hero-lead="" className={s.heroLead}>{item.lines[0]}</p>
-      <span className={s.goldRule} aria-hidden="true" /><LocaleAnchor className="button button--gold" href="/get-involved/partnerships">{language === 'ta' ? '\u0b95\u0bc2\u0b9f\u0bcd\u0b9f\u0bbe\u0ba3\u0bcd\u0bae\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0b95 \u0b8e\u0b99\u0bcd\u0b95\u0bb3\u0bc8\u0ba4\u0bcd \u0ba4\u0bca\u0b9f\u0bb0\u0bcd\u0baa\u0bc1\u0b95\u0bca\u0bb3\u0bcd\u0bb3\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd' : 'Get in Touch for Partnership'} <ArrowRight size={18} aria-hidden="true" /></LocaleAnchor>
+      <span className={s.goldRule} aria-hidden="true" /><LocaleAnchor className="button button--gold" href="/get-involved/partnerships">{'Get in Touch for Partnership'} <ArrowRight size={18} aria-hidden="true" /></LocaleAnchor>
     </div>
     <svg viewBox="0 0 1200 84" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--gold-light)" d="M0 4Q158 95 420 49T862 46Q1090 84 1200 6V84H0Z" /><path fill="#fcf9f1" d="M0 12Q158 98 420 53T862 52Q1090 90 1200 21V84H0Z" /></svg>
   </section>;
 }
 
-function HealthcareSections({ data, language }) {
+function HealthcareSections({ data }) {
   const [vision, dimensions, prevention, nutrition, mental, life, roles, knowledge, communities, partners, ethics, research, outcomes, closing] = data.slice(1);
   return <>
     <Section item={vision} number={2} variant={s.visionSection}>
@@ -182,28 +182,27 @@ function HealthcareSections({ data, language }) {
 }
 
 export function HealthcareProfessionalsPreview() {
-  const { language } = useLocale();
   const { key, pathname } = useLocation();
   const isPreview = pathname === '/preview/healthcare-professionals';
-  const data = content[language];
+  const data = content.en;
   useLayoutEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, [key]);
   useEffect(() => {
     const previousTitle = document.title;
     const description = document.querySelector('meta[name="description"]');
     const previousDescription = description?.content;
-    document.title = `${language === 'ta' ? '\u0b9a\u0bc1\u0b95\u0bbe\u0ba4\u0bbe\u0bb0 \u0ba8\u0bbf\u0baa\u0bc1\u0ba3\u0bb0\u0bcd\u0b95\u0bb3\u0bcd' : 'Healthcare Professionals'} | LIVE IN PEACE GLOBAL${isPreview ? ' — Preview' : ''}`;
+    document.title = `${'Healthcare Professionals'} | LIVE IN PEACE GLOBAL${isPreview ? ' — Preview' : ''}`;
     if (description) description.content = data[0].lines[0];
     return () => { document.title = previousTitle; if (description && previousDescription) description.content = previousDescription; };
-  }, [data, language, isPreview]);
+  }, [data, "en", isPreview]);
   return <div className={s.page}>
-    <a className="skip-link" href="#healthcare-main">{language === 'ta' ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
+    <a className="skip-link" href="#healthcare-main">{'Skip to main content'}</a>
     <SiteHeader />
-    <main id="healthcare-main" lang={language}>
-      <Hero item={data[0]} language={language} />
+    <main id="healthcare-main" lang="en">
+      <Hero item={data[0]} />
       <Section item={data[0]} number={1} variant={s.openingSection}>
         <div className={`${s.split} ${s.openingLayout}`}><Photo slot="healthyFamilies" /><Paragraphs lines={data[0].lines.slice(1)} /></div>
       </Section>
-      <HealthcareSections data={data} language={language} />
+      <HealthcareSections data={data} />
     </main>
     <SiteFooter />
   </div>;

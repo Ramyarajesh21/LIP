@@ -86,9 +86,6 @@
 .closing h3 {font-size:clamp(1.5rem,2vw,2.2rem);margin:.35em 0}
 .closing .actions {display:grid;margin:0}
 .closing button {width:100%}
-.page:lang(ta) :is(h1,h2,h3,strong,.tiles article) {line-height:1.45;letter-spacing:normal}
-
-.page:lang(ta) .journey article>div {border-radius:var(--radius-card);aspect-ratio:auto}
 @media(max-width:1240px){
   .split {grid-template-columns:36fr 64fr}
   .split>div:last-child {grid-column:1/-1;padding:0;border:0}
@@ -132,7 +129,6 @@
   .split>img,.commitment>img {height:auto}
   .cards {grid-template-columns:1fr}
   .cards summary {display:grid;min-height:auto}
-  .page:lang(ta) .tiles {grid-template-columns:1fr}
 }
 /* Long lists can exceed the reveal observer threshold on small screens. */
 .page :is(.tiles,.cards):global(.reveal-ready)>* {opacity:1!important}

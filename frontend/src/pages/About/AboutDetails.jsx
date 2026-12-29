@@ -4,13 +4,13 @@ import styles from './AboutPage.module.css';
 
 const icons = [BookOpen, UserRound, Home, GraduationCap, HeartPulse, Heart, Users, Globe2, Compass, Leaf, HandHeart];
 
-export function AboutDetails({ content, tamil }) {
+export function AboutDetails({ content }) {
   const [openIndex, setOpenIndex] = useState(null);
   const id = useId();
 
   return <section className={styles.detailsSection} aria-labelledby="about-details-title">
     <div className={styles.container}>
-      <h2 id="about-details-title">{tamil ? 'ஏன் LIVE IN PEACE?' : 'Why LIVE IN PEACE?'}</h2>
+      <h2 id="about-details-title">{'Why LIVE IN PEACE?'}</h2>
       <div className={styles.detailsGrid}>
         {content.why.slice(1).map((section, index) => {
           const Icon = icons[index];
@@ -26,7 +26,7 @@ export function AboutDetails({ content, tamil }) {
                 aria-expanded={expanded}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(current => current === index ? null : index)}
-              >
+ >
                 <span className={styles.detailsIcon}><Icon aria-hidden="true" /></span>
                 <span className={styles.detailsTitle}>{section.title}</span>
                 <span className={styles.detailsIndicator} aria-hidden="true"><ChevronDown /></span>
@@ -39,7 +39,7 @@ export function AboutDetails({ content, tamil }) {
               aria-labelledby={buttonId}
               aria-hidden={!expanded}
               inert={!expanded}
-            >
+ >
               <div className={styles.detailsPanelInner}>
                 {section.lines.map((line, i) => <p key={i}>{line}</p>)}
               </div>

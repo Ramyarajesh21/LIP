@@ -8,8 +8,6 @@
 
 .page :where(main) :is(h1, h2, h3, p) { margin: 0; }
 .page :where(main) :is(h1, h2, h3) { font-family: var(--font-serif); letter-spacing:var(--tracking-heading); text-wrap: balance; }
-.page :where(main) :lang(ta) { line-height: 1.85; letter-spacing: normal; }
-.page :where(main) :is(h1, h2, h3):lang(ta) { line-height: 1.5; }
 .container { width: var(--content-width); margin-inline: auto; }
 
 .hero {

@@ -1,7 +1,6 @@
 import { Reveal } from '../../../components/common/Reveal.jsx';
 import { PrimaryHeading } from '../../../components/common/SectionHeading.jsx';
-import { useLocale } from '../../../locale.jsx';
-import { Languages, ShieldCheck, Users, ChevronDown } from 'lucide-react';
+import { ShieldCheck, Users, ChevronDown } from 'lucide-react';
 import content from '../../../data/governanceContent.json';
 import { useInView } from '../../../hooks/useInView.js';
 import s from './Governance.module.css';
@@ -9,22 +8,17 @@ import s from './Governance.module.css';
 const paragraphs = lines => lines.map(line => <p key={line}>{line}</p>);
 
 export function Governance() {
-  const { language: lang, setLanguage: setLang } = useLocale();
   const commitmentRef = useInView();
   const structureRef = useInView();
   const policiesRef = useInView();
   const faqRef = useInView();
   const promiseRef = useInView();
-  const c = content[lang];
-  const tamil = lang === 'ta';
+  const c = content.en;
 
   return (
-    <section className={s.section} id="transparency-governance" lang={lang} aria-labelledby="transparency-governance-title">
+    <section className={s.section} id="transparency-governance" lang="en" aria-labelledby="transparency-governance-title">
       <div className={s.inner}>
         <header className="hero-entrance editorial-hero">
-          <button type="button" lang={tamil ? 'en' : 'ta'} onClick={() => setLang(tamil ? 'en' : 'ta')}>
-            <Languages size={18} aria-hidden="true" />{tamil ? 'English' : 'தமிழ்'}
-          </button>
           <h1 id="transparency-governance-title">{c.title}</h1>
           <h2>{c.hero[1]}</h2>
           {paragraphs(c.hero.slice(2))}

@@ -1,4 +1,4 @@
-import { useLocale, LocaleAnchor } from '../../../locale.jsx';
+import { LocaleAnchor } from '../../../locale.jsx';
 ﻿import { useLayoutEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
@@ -18,10 +18,10 @@ const topicIcons = [CircleUserRound, Apple, Brain, ShieldCheck, Users, MessageSq
   Landmark, Leaf, Lightbulb, Laptop, HandHeart, Globe2];
 const topicPhotos = {
   1: 'physical welbeing.jpg', 6: 'culture &heritage.jpg',
-  9: 'Digital learning.jpg', 10: 'social responsibility.jpg',
+  9: 'Digital learning.webp', 10: 'social responsibility.webp',
 };
 const stepIcons = [Users, BookOpen, Brain, Cog, Target];
-const ages = ['age-3-6.jpg', 'age-7-12.jpg', 'age-13-17.jpg'];
+const ages = ['age-3-6.webp', 'age-7-12.webp', 'age-13-17.webp'];
 const outcomeIcons = [CircleUserRound, Activity, MessageSquare, Heart, Star, Users, Leaf, HandHeart, Globe2];
 
 function Photo({ file }) {
@@ -55,7 +55,7 @@ function LearningTopics({ data }) {
       </div>
       <div className={s.explorer}>
         <div className={s.preview}>
-          <Photo file={topicPhotos[selected] || 'beyond academic education.jpg'} />
+          <Photo file={topicPhotos[selected] || 'beyond academic education.webp'} />
           <p aria-live="polite" id="topic-detail">
             <strong>{data.items[selected].title}</strong> – {data.items[selected].detail}
           </p>
@@ -149,7 +149,7 @@ function Panel({ data, file, icon: Icon, variant = '' }) {
   );
 }
 
-function Hero({ data, tamil }) {
+function Hero({ data }) {
   const introRef = useInView();
   const words = data.title.replace(/^\d+\.\s*/, '').split(/\s+/);
   const titleLines = [];
@@ -162,13 +162,13 @@ function Hero({ data, tamil }) {
   return (
     <>
       <section data-hero="photo" className={s.hero}>
-        <img src={base + 'hero.png'} alt="" fetchPriority="high" />
+        <img src={base + 'hero.webp'} alt="" fetchPriority="high" />
         <div className={`${s.heroInner} hero-entrance`}>
-          <span className="eyebrow eyebrow--gold" lang={tamil ? 'ta' : 'en'}>{tamil ? 'பள்ளிகள் மற்றும் கல்வி நிறுவனங்கள்' : 'Schools & Educational Institutions'}</span>
+          <span className="eyebrow eyebrow--gold" lang="en">{'Schools & Educational Institutions'}</span>
           <h1 id="schools-hero-title">{titleLines.map((line, index) => <span key={index}>{line}</span>)}</h1>
           <p>{data.intro[0]}</p>
           <a className="button button--gold" href="#schools-content">
-            {tamil ? 'பள்ளித் திட்டத்தை ஆராயுங்கள்' : 'Explore the School Programme'}
+            {'Explore the School Programme'}
             <ArrowRight aria-hidden="true" size={18} />
           </a>
         </div>
@@ -183,10 +183,8 @@ function Hero({ data, tamil }) {
 }
 
 export function SchoolsPage() {
-  const { language } = useLocale();
   const { key, hash } = useLocation();
-  const d = content[language];
-  const tamil = language === 'ta';
+  const d = content.en;
   const visionRef = useInView();
   const outcomesRef = useInView();
   const closingRef = useInView();
@@ -197,37 +195,37 @@ export function SchoolsPage() {
 
   useLayoutEffect(() => {
     const previous = document.title;
-    document.title = (tamil ? 'பள்ளிகள்' : 'Schools & Educational Institutions') + ' | LIVE IN PEACE GLOBAL';
+    document.title = ('Schools & Educational Institutions') + ' | LIVE IN PEACE GLOBAL';
     return () => { document.title = previous; };
-  }, [tamil]);
+  }, [false]);
 
   return (
     <div id="home">
-      <a className="skip-link" href="#schools-main">{tamil ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
+      <a className="skip-link" href="#schools-main">{'Skip to main content'}</a>
       <SiteHeader />
-      <main id="schools-main" className={s.page} lang={language}>
-        <Hero data={d.hero} tamil={tamil} />
+      <main id="schools-main" className={s.page} lang="en">
+        <Hero data={d.hero} />
         <div id="schools-content" className={`page-container ${s.sections}`}>
           <section ref={visionRef} className={`${s.vision} stagger-reveal`}>
             <div><h2>{d.vision.title}</h2><Paragraphs lines={d.vision.intro} /></div>
             <Tiles items={d.vision.items} icons={visionIcons} />
           </section>
           <LearningTopics data={d.topics} />
-          <Panel data={d.programme} file="learning &knowledge.jpg" icon={BookOpen} variant={s.programme} />
+          <Panel data={d.programme} file="learning &knowledge.webp" icon={BookOpen} variant={s.programme} />
           <Timeline data={d.model} />
           <Pathways data={d.pathways} />
           <div className={s.three}>
-            <Panel data={d.teachers} file="the role of teachers.jpg" icon={GraduationCap} />
-            <Panel data={d.clubs} file="live in peace club in schools.jpg" icon={Users} />
-            <Panel data={d.practice} file="learning through practice.jpg" icon={Sprout} />
+            <Panel data={d.teachers} file="the role of teachers.webp" icon={GraduationCap} />
+            <Panel data={d.clubs} file="live in peace club in schools.webp" icon={Users} />
+            <Panel data={d.practice} file="learning through practice.webp" icon={Sprout} />
           </div>
           <div className={s.pair}>
-            <Panel data={d.families} file="family partnership and welbeing.jpg" icon={Heart} />
-            <Panel data={d.partnerships} file="school partnership.jpg" icon={School} variant={s.partner} />
+            <Panel data={d.families} file="family partnership and welbeing.webp" icon={Heart} />
+            <Panel data={d.partnerships} file="school partnership.webp" icon={School} variant={s.partner} />
           </div>
           <div className={s.pair}>
             <Panel data={d.assessment} file="learning assessment.jpg" icon={Award} />
-            <Panel data={d.safety} file="child safeguard.jpg" icon={ShieldCheck} variant={s.safety} />
+            <Panel data={d.safety} file="child safeguard.webp" icon={ShieldCheck} variant={s.safety} />
           </div>
           <section ref={outcomesRef} className={`${s.vision} stagger-reveal`}>
             <div>
@@ -245,7 +243,7 @@ export function SchoolsPage() {
           <h2>{d.closing.title}</h2>
           <Paragraphs lines={d.closing.intro} />
           <LocaleAnchor href="/get-involved/partnerships" className="button button--gold">
-            {tamil ? d.closing.title.replace(/^\d+\. /, '') : 'Get in Touch for School Partnership'}
+            {'Get in Touch for School Partnership'}
             <ArrowRight aria-hidden="true" size={18} />
           </LocaleAnchor>
         </section>

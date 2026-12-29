@@ -1,4 +1,4 @@
-import { useLocale, LocaleAnchor } from '../../locale.jsx';
+import { LocaleAnchor } from '../../locale.jsx';
 ﻿import { useEffect } from 'react';
 import { ArrowRight, Sprout, HeartPulse, Heart, HandHeart, Users, BookOpen, Coins, Briefcase, Cpu, Globe, Compass, MessageCircle, ShieldCheck, GraduationCap, Lightbulb, CheckCircle, PenLine, Target, Leaf, Flag } from 'lucide-react';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
@@ -9,8 +9,8 @@ import s from './YouthPage.module.css';
 
 const base = '/assets/images/Program/';
 const dimensions = ['self-awareness','health-wellbeing','wellbeing-resilience','social-responsibility','relationships','learning-knowledge','financial-awareness','career-readiness','technology-ai','leadership'];
-const programmes = ['life-skills','leadership-teamwork','career-future','communities/youth-community-leadership.jpg','self-awareness','innovation-purpose','community-action'];
-const heritage = ['heritage-culture','heritage-values','communities/education-knowledge-sharing.jpg'];
+const programmes = ['life-skills','leadership-teamwork','career-future','communities/youth-community-leadership.webp','self-awareness','innovation-purpose','community-action'];
+const heritage = ['heritage-culture','heritage-values','communities/education-knowledge-sharing.webp'];
 const icons = [Sprout, HeartPulse, Heart, HandHeart, Users, BookOpen, Coins, Briefcase, Cpu, Globe];
 const roles = ['member','volunteer','coordinator','educator','partner'];
 
@@ -65,9 +65,7 @@ function Actions({ labels }) {
 }
 
 export function YouthPage() {
-  const { language } = useLocale();
-  const ta = language === 'ta';
-  const { seo, hero, actions, why, framework, programmes: courses, knowledge, club, model, participants, partners, measurement, commitment, closing } = content[language];
+  const { seo, hero, actions, why, framework, programmes: courses, knowledge, club, model, participants, partners, measurement, commitment, closing } = content.en;
 
   useEffect(() => {
     if (!location.hash) window.scrollTo(0,0);
@@ -85,13 +83,13 @@ export function YouthPage() {
   }, [seo]);
 
   return <>
-    <a className="skip-link" href="#youth">{ta ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
+    <a className="skip-link" href="#youth">{'Skip to main content'}</a>
     <SiteHeader />
-    <main className={s.page} lang={language} id="youth">
+    <main className={s.page} lang="en" id="youth">
       <section data-hero="split" className={s.hero}>
-        <Photo hero name="Hero-image" alt={ta ? 'இளம் மாணவர்கள்' : 'Young students looking ahead together'} />
+        <Photo hero name="Hero-image" alt={'Young students looking ahead together'} />
         <div className="hero-entrance">
-          <strong>LIVE IN PEACE<br />{ta ? 'இளைஞர் திட்டம்' : 'Youth Programme'}</strong>
+          <strong>LIVE IN PEACE<br />{'Youth Programme'}</strong>
           <h1>{hero[0]}</h1>
           <p>{hero[1]}</p>
           <Actions labels={actions} />
@@ -99,7 +97,7 @@ export function YouthPage() {
       </section>
       <div className={s.message}><p>{hero[2]} {hero[3]}</p><strong>{hero[4]}</strong></div>
       <Section className={s.split} title={why.title} intro={why.intro.join(' ')} note={why.note}>
-        <Photo name="why-youth-development" alt={ta ? 'குழு விவாதம்' : 'Young people in a group discussion'} />
+        <Photo name="why-youth-development" alt={'Young people in a group discussion'} />
         <List numbered items={why.items} symbols={[Compass,Heart,Users,Briefcase,Target,GraduationCap,Cpu,Flag,HandHeart,Globe]} />
       </Section>
       <Section {...framework} className={s.tint}>
@@ -114,7 +112,7 @@ export function YouthPage() {
         )}</div>
       </Section>
       <Section className={s.split} title={club.title} intro={club.intro[0]} note={club.note}>
-        <Photo name="Live-in-peace-club/liveinpeace club.png" />
+        <Photo name="Live-in-peace-club/liveinpeace club.webp" />
         <p>{club.intro[1]}</p><h3>{club.intro[2]}</h3>
         <List items={club.items} symbols={[BookOpen,MessageCircle,Briefcase,Users,HeartPulse,Leaf,HandHeart,Lightbulb,Globe]} />
       </Section>

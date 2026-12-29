@@ -22,17 +22,6 @@ img, svg { display: block; }
 @media (max-width: 767px) { .split-content { grid-template-columns: 1fr; } }
 
 /* Keep the Latin face for English fragments, including partial translations. */
-:root:lang(ta) {
-  --font-sans: Inter, "Segoe UI", Arial, var(--font-tamil);
-  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, var(--font-tamil);
-  --font-editorial: Georgia, "Times New Roman", var(--font-tamil);
-  --tracking-display: normal;
-  --tracking-section: normal;
-  --tracking-heading: normal;
-}
-main:lang(ta) { overflow-wrap: anywhere; }
-main :is(h1, h2, h3):lang(ta) { letter-spacing: normal; }
-main h1:lang(ta) { line-height: var(--leading-tamil-heading); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .skip-link { position: fixed; z-index: 999; top: .5rem; left: .5rem; padding: .75rem 1rem; color: var(--white); background: var(--navy); transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }

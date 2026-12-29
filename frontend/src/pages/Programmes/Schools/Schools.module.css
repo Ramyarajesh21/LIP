@@ -18,8 +18,6 @@
 }
 .page h2 { font-size: clamp(1.6rem, 2.7vw, 2.55rem); }
 .page h3 { font-size: clamp(1.15rem, 1.6vw, 1.5rem); }
-.page :lang(ta) { line-height: 1.8; letter-spacing: normal; }
-.page :is(h1, h2, h3):lang(ta) { line-height: 1.55; }
 
 .photo { display: block; width: 100%; height: 100%; object-fit: cover; }
 

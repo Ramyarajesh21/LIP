@@ -13,19 +13,19 @@ const destinations = [
   '/future-civilization/#nature-environment',
 ];
 
-export function PhilosophyProgrammes({ tamil }) {
+export function PhilosophyProgrammes() {
   const gridRef = useInView();
   const programmesRef = useInView();
   return <section className="philosophy-programmes section-pad">
     <div ref={gridRef} className="page-container philosophy-programmes__grid stagger-reveal">
       <aside id="philosophy" className="philosophy-panel">
         <Leaf className="philosophy-panel__botanical" aria-hidden="true" />
-        <p className="eyebrow eyebrow--gold">{tamil ? 'எமது வழிகாட்டும் தத்துவம்' : 'OUR GUIDING PHILOSOPHY'}</p>
+        <p className="eyebrow eyebrow--gold">{'OUR GUIDING PHILOSOPHY'}</p>
         <ul>{homeContent.philosophy.principles.map((principle, index) => <li key={principle}><span aria-hidden="true">{[<Leaf />, <Globe2 />, <BookOpen />, <Compass />][index]}</span>{principle}</li>)}</ul>
         <p className="philosophy-panel__description">{homeContent.philosophy.description}</p>
       </aside>
       <div id="programmes" className="programmes-panel">
-        <SectionHeading eyebrow="OUR LEARNING PROGRAMMES" title={tamil ? 'எங்கள் திட்டங்கள்' : 'Our Programmes'} animateTitle />
+        <SectionHeading eyebrow="OUR LEARNING PROGRAMMES" title={'Our Programmes'} animateTitle />
         <div ref={programmesRef} className="programme-grid stagger-reveal">
           {homeContent.programmes.map((programme, index) => {
             return <LocaleAnchor href={destinations[index]} className="programme-card" key={programme.title}>

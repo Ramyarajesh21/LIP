@@ -1,4 +1,3 @@
-import { useLocale } from '../../locale.jsx';
 import { useSearchParams } from 'react-router-dom';
 import { useLayoutEffect, useState } from 'react';
 import content from '../../data/lifelongJourney.json';
@@ -33,10 +32,9 @@ function Timeline({ stages, requested }) {
 
 export function LifelongJourney() {
   const [params] = useSearchParams();
-  const { language: lang } = useLocale();
   const stage = Number(params.get('stage'));
   return (
-    <DevelopmentContent key={lang} content={content}>
+    <DevelopmentContent content={content}>
       {parts => <>
         <Topic section={parts[1]}><Timeline key={stage} requested={stage} stages={parts[1].panels} /></Topic>
         <div className={s.context}>

@@ -5,7 +5,7 @@ export function Details({title, items}) {
   return <details><summary>{title}</summary>{items.map(line => <p key={line}>{line}</p>)}</details>;
 }
 
-export function useMetadata(c, lang, canonical = (lang === 'ta' ? '/ta' : '') + '/learning-centre-knowledge-library/') {
+export function useMetadata(c, canonical = '/learning-centre-knowledge-library/') {
   useEffect(() => {
     const head = document.head;
     const oldTitle = document.title;
@@ -23,6 +23,6 @@ export function useMetadata(c, lang, canonical = (lang === 'ta' ? '/ta' : '') + 
       tags.forEach((tag,i) => tag.content = original[i]);
       link.remove();
     };
-  }, [c,lang,canonical]);
+  }, [c,canonical]);
 }
 

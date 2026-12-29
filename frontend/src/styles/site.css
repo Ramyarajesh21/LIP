@@ -13,7 +13,6 @@
 .utility-bar p { gap: .5rem; margin: 0; }
 .utility-bar p svg { color: var(--gold-light); }
 .utility-bar__actions { gap: 1.25rem; }
-.language-label { color: #eff3f5; }
 .utility-search { gap: .35rem; padding: 0; color: #eff3f5; border: 0; background: none; cursor: pointer; }
 .site-search { margin: auto; width: min(32rem, 92vw); padding: 1rem; border: 0; border-radius: 1rem; color: var(--navy-deep); background: white; font-size: 1rem; text-align: left; white-space: normal; }
 .site-search::backdrop { background: rgb(8 37 59 / 55%); }
@@ -44,7 +43,6 @@
 .hero__copy { position: relative; z-index: 2; padding-block: .6rem; }
 .hero__copy .eyebrow { margin-bottom: 1rem; }
 .hero h1 { max-width: 11.5ch; margin: 0; font-family: var(--font-serif); font-size: var(--type-display); font-weight: var(--weight-heading); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
-.hero h1:lang(ta) { line-height: var(--leading-tamil-display); }
 .hero h1 > span { display: block; white-space: nowrap; }
 .hero h1 em { color: var(--gold-light); font-weight: 600; }
 .hero__lead { margin: 1.3rem 0 .3rem; font-size: var(--type-lead); font-weight: var(--weight-strong); }
@@ -326,7 +324,6 @@
   .utility-bar__actions { gap: .7rem; }
   .utility-search span { display: none; }
   .utility-search { min-height: 32px; min-width: 24px; justify-content: center; }
-  .language-label { font-size: .66rem; }
   .utility-join { padding: .34rem .55rem; font-size: .61rem; }
   .nav-shell { width: calc(100% - 2rem); min-height: 4.25rem; }
   .brand-link { flex-basis: 174px; }
@@ -934,20 +931,3 @@
     scroll-margin-top: 110px;
   }
 }
-
-/* Tamil labels need to wrap within the existing header and dropdown widths. */
-.site-header:lang(ta) .nav-item { flex-shrink: 1; min-width: 0; }
-.site-header:lang(ta) .primary-navigation a { white-space: normal; overflow-wrap: anywhere; }
-.site-header:lang(ta) .nav-arrow-toggle { flex-shrink: 0; }
-.site-header:lang(ta) .utility-bar__actions { flex-shrink: 0; }
-.site-footer:lang(ta) .footer-group { min-width: 0; overflow-wrap: anywhere; }
-.site-header:lang(ta) .utility-bar p { min-width: 0; }
-@media (max-width: 600px) {
-  .site-header:lang(ta) .utility-bar__actions { max-width: 100%; flex-wrap: wrap; justify-content: center; }
-  .site-header:lang(ta) .utility-bar__inner { flex-wrap: wrap; justify-content: center; }
-  .site-header:lang(ta) .utility-bar p { max-width: 100%; white-space: normal; }
-}
-
-#main-content:lang(ta), #about-main:lang(ta), #communities-main:lang(ta) { overflow-wrap: anywhere; }
-#main-content:lang(ta) .section-heading__word { max-width: 100%; white-space: normal; }
-#main-content:lang(ta) .journey-heading .section-heading h2 { white-space: normal; }

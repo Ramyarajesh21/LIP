@@ -1,8 +1,8 @@
 import { useInView } from '../../hooks/useInView.js';
 
-// Keep Tamil vowel signs and consonants together during the existing letter animation.
+// Count graphemes when limiting the length of animated headings.
 const graphemes = typeof Intl.Segmenter === 'function'
-  ? new Intl.Segmenter('ta', { granularity: 'grapheme' }) : null;
+  ? new Intl.Segmenter('en', { granularity: 'grapheme' }) : null;
 
 // Keep the page's own h2, ID and typography when a heading already has a layout.
 export function PrimaryHeading({ children, ...props }) {
@@ -18,9 +18,7 @@ export function SectionHeading({ eyebrow, title, titleLang, intro, centered = fa
   const titleParts = lettersEnabled ? title.split(/(\s+)/).map((part, partIndex) => {
     if (!part.trim()) return part;
     const wordIndex = letterIndex;
-    const letters = /[஀-௿]/.test(part)
-      ? (graphemes ? Array.from(graphemes.segment(part), item => item.segment) : [part])
-      : Array.from(part);
+    const letters = Array.from(part);
     letterIndex += letters.length;
     return <span className="section-heading__word" aria-hidden="true" key={`${part}-${partIndex}`}>
       {letters.map((letter, index) => <span className="section-heading__letter" style={{ '--letter-index': wordIndex + index }} key={`${letter}-${index}`}>{letter}</span>)}

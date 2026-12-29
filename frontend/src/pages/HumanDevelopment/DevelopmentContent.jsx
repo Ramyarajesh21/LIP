@@ -1,5 +1,4 @@
-import { useLocale } from '../../locale.jsx';
-import { ChevronDown, Languages } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useInView } from '../../hooks/useInView.js';
 import s from './DevelopmentContent.module.css';
 
@@ -42,16 +41,11 @@ export function Expandable({ section, icon: Icon, className = '' }) {
 }
 
 export function DevelopmentContent({ content, children }) {
-  const { language: lang, setLanguage: setLang } = useLocale();
-  const { title, brand, motto, sections } = content[lang];
-  const next = lang === 'en' ? 'ta' : 'en';
+  const { title, brand, motto, sections } = content.en;
   return (
-    <article lang={lang} className={s.page}>
+    <article lang="en" className={s.page}>
       <div className={s.inner}>
         <header className="hero-entrance editorial-hero">
-          <button type="button" lang={next} onClick={() => setLang(next)}>
-            <Languages size={18} aria-hidden="true" />{next === 'ta' ? 'தமிழ்' : 'English'}
-          </button>
           <h1>{title}</h1>
           <p>{brand}</p>
           {motto && <p>{motto}</p>}

@@ -11,13 +11,13 @@ const destinations = [
   '/future-civilization/#civilization-framework',
 ];
 
-export function FrameworkSection({ tamil }) {
+export function FrameworkSection() {
   const { framework } = homeContent;
   const cardsRef = useInView();
   const dimensionsRef = useInView();
   return <section id="framework" className="framework-section section-pad">
     <div className="page-container">
-      <SectionHeading eyebrow="OUR FRAMEWORK" title={tamil ? 'மனித மேம்பாட்டுக் கட்டமைப்பு' : framework.title} intro={`${framework.introduction} ${framework.description}`} centered animateTitle />
+      <SectionHeading eyebrow="OUR FRAMEWORK" title={framework.title} intro={`${framework.introduction} ${framework.description}`} centered animateTitle />
       <div ref={cardsRef} className="framework-grid stagger-reveal">
         {framework.cards.map((card, index) => <LocaleAnchor href={destinations[index]} className="framework-card" key={card.title}>
           <div className="framework-card__art">

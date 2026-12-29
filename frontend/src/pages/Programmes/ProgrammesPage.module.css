@@ -11,8 +11,6 @@
 .page :is(h1,h2,h3) { font-family: var(--font-serif); line-height: 1.08; letter-spacing:var(--tracking-section); text-wrap: balance; }
 .page h2 { font-size: clamp(1.65rem, 2.8vw, 2.65rem); }
 .page h3 { font-size: clamp(1.35rem, 2vw, 1.9rem); }
-.page :lang(ta) { line-height: 1.75; font-size: .93rem; letter-spacing: normal; }
-.page h3:lang(ta) { font-size: 1.12rem; }
 .hero {
   position: relative;
   isolation: isolate;
@@ -204,10 +202,6 @@
   .vertical { grid-template-columns: 1fr; }
   .wide .body, .split .body { width: 63%; padding: 1rem .75rem 1rem 1rem; }
   .pending { font-size: .78rem; gap: .25rem; }
-  .body:has(:lang(ta)) { width: 100%; }
-  .card:has(:lang(ta)) { flex-direction: column; }
-  .card:has(:lang(ta)) .photo { flex: none; aspect-ratio: 1.85; }
-  .card:has(:lang(ta)) .body { margin: -1.8rem 0 0; border-top-right-radius: 2rem; }
 }
 @media (prefers-reduced-motion:reduce) {
   .page .grid > *, .page .pillars > * { opacity: 1; translate: none; transition: none; }

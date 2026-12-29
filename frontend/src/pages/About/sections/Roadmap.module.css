@@ -20,7 +20,6 @@
 .inner h1 { font-size: var(--type-page); margin-top: 1rem; }
 .inner header h2 { margin-top: 1rem; color: var(--green-dark); }
 .inner h3 { margin: .6rem 0; font-size: 1.3rem; }
-.section:lang(ta) :is(h1, h2, h3) { line-height: 1.6; }
 .inner button, .inner nav a {
   display: inline-flex;
   align-items: center;

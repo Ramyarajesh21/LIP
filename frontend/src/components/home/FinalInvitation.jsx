@@ -1,7 +1,7 @@
 
 import { useInView } from '../../hooks/useInView.js';
 
-export function FinalInvitation({ tamil }) {
+export function FinalInvitation() {
   const sectionRef = useInView();
 
   return (
@@ -9,18 +9,18 @@ export function FinalInvitation({ tamil }) {
       id="final-invitation"
       className="final-invitation"
       aria-labelledby="final-invitation-title"
-    >
+ >
       <div
         ref={sectionRef}
         className="page-container final-invitation__inner stagger-reveal"
-      >
+ >
         <div
           className="final-invitation__line"
           aria-hidden="true"
-        />
+ />
 
         <h2 id="final-invitation-title">
-          {tamil ? 'மனிதகுலத்தின் சிறந்த எதிர்காலம் நம்மிடமிருந்தே தொடங்குகிறது!' : 'A Better Humanity Begins With Us.'}
+          {'A Better Humanity Begins With Us.'}
         </h2>
 
         <h3>

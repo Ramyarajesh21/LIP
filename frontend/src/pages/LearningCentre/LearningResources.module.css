@@ -1,7 +1,6 @@
 .page{--forest:#003724;--yellow:#ffdb48;background:#fffbf1;color:var(--navy-deep);font-size:clamp(.92rem,1.1vw,1.08rem);line-height:1.4;overflow-wrap:anywhere}
 .page :is(h1,h2,h3,p){margin:0}
 .page :is(h1,h2){font:700 clamp(1.65rem,2.35vw,2.45rem)/1.07 var(--font-serif);letter-spacing:var(--tracking-heading)}
-.page:lang(ta) :is(h1,h2){line-height:1.45;font-size:clamp(1.3rem,2vw,2rem)}
 .page p{margin-block:.45em}
 .page :is(button,summary,select){cursor:pointer}
 .page :focus-visible{outline:3px solid #2977bd;outline-offset:3px}
@@ -120,7 +119,6 @@
 .intro>img{height:auto}
 .actions a,.actions{width:100%}
 .roots,.format{gap:6px;font-size:.82rem}
-.page:lang(ta) :is(.roots,.format,.category,.age){grid-template-columns:1fr 1fr}
 .library h2:before,.library h2:after{display:none}
 }
 @media(prefers-reduced-motion:reduce){

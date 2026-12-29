@@ -1,7 +1,6 @@
 import { PrimaryHeading } from '../../../components/common/SectionHeading.jsx';
-import { useLocale } from '../../../locale.jsx';
 import { useState } from 'react';
-import { Languages, Building2, Sprout, Users, Globe2, Compass, CheckCircle2 } from 'lucide-react';
+import { Building2, Sprout, Users, Globe2, Compass, CheckCircle2 } from 'lucide-react';
 import content from '../../../data/roadmapContent.json';
 import { useInView } from '../../../hooks/useInView.js';
 import s from './Roadmap.module.css';
@@ -25,24 +24,19 @@ function Milestones({ lines, lang, columns = false }) {
 }
 
 export function Roadmap() {
-  const { language: lang, setLanguage: setLang } = useLocale();
   const timelineRef = useInView();
   const phaseRef = useInView();
   const tableRef = useInView();
   const cardsRef = useInView();
   const progressRef = useInView();
   const closingRef = useInView();
-  const c = content[lang];
-  const tamil = lang === 'ta';
+  const c = content.en;
   const [active, setActive] = useState(0);
   const phase = c.phases[active];
   return (
-    <section className={s.section} id="roadmap" lang={lang} aria-labelledby="roadmap-title">
+    <section className={s.section} id="roadmap" lang="en" aria-labelledby="roadmap-title">
       <div className={s.inner}>
         <header className="hero-entrance editorial-hero">
-          <button type="button" lang={tamil ? 'en' : 'ta'} onClick={() => setLang(tamil ? 'en' : 'ta')}>
-            <Languages size={18} aria-hidden="true" />{tamil ? 'English' : 'தமிழ்'}
-          </button>
           <h1 id="roadmap-title">{c.title}</h1>
           {paragraphs(c.brand)}
           <h2>{c.intro[0]}</h2>

@@ -2,8 +2,6 @@
 .page :where(main) :is(h1,h2,p) { margin: 0; }
 .page :where(main) h1,.page :where(main) h2 { font-family: var(--font-serif); letter-spacing:var(--tracking-heading); text-wrap: balance; }
 .page :where(main) h2 { font-size: clamp(1.7rem, 3vw, 2.65rem); line-height: 1.13; }
-.page :where(main) :lang(ta) { line-height: 1.85; letter-spacing: normal; }
-.page :where(main) :is(h1,h2):lang(ta) { line-height: 1.5; }
 .container { width: var(--content-width); margin-inline: auto; }
 .hero { position: relative; display: grid; min-height: clamp(410px, 39vw, 570px); align-items: center; isolation: isolate; padding: 4rem 1.5rem 6rem; color: white; background: #07372f; }
 .hero > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 47%; }
@@ -35,7 +33,6 @@
 .model li:first-child,.model li:last-child { color: white; border-color: var(--green-dark); background: var(--green-dark); }
 .model span { display: block; color: var(--navy-deep); font-weight: 750; line-height: 1.35; overflow-wrap: normal; }
 .model li:first-child span,.model li:last-child span { color: white; }
-.model :is(span, p):lang(ta) { overflow-wrap: anywhere; }
 .model p { margin: 0; font-size: .88rem; line-height: 1.5; overflow-wrap: normal; }
 .vision .copy ul { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem; }
 .vision .copy li,.facilitator .copy li,.classroom .copy li,.commitment .copy li { min-height: 68px; align-items: center; padding: .8rem .9rem; border: 1px solid #e7d8b7; border-radius: 8px; background: rgb(255 253 247 / 90%); box-shadow: 0 4px 14px rgb(17 38 53 / 5%); font-size: .94rem; font-weight: 620; line-height: 1.45; }

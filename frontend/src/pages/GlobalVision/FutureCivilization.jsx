@@ -1,6 +1,6 @@
 import { Reveal, RevealImage } from '../../components/common/Reveal.jsx';
 import { PrimaryHeading } from '../../components/common/SectionHeading.jsx';
-import { useLocale, LocaleLink as Link } from '../../locale.jsx';
+import { LocaleLink as Link } from '../../locale.jsx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -14,7 +14,7 @@ import content from './future.json';
 import base from './HumanityPeace.module.css';
 import s from './FutureCivilization.module.css';
 
-const routes = {en:'/future-civilization/',ta:'/ta/future-civilization/'};
+const routes = {en:'/future-civilization/'};
 const assets = '/assets/images/global vision/Future civilization/';
 const wheelIcons = [HeartPulse, Brain, Heart, HeartHandshake, House, ShieldCheck, Compass, HandHeart, Sprout, UsersRound];
 const stageIcons = [UsersRound, Heart, Baby, PersonStanding, BookOpen, UserRound, GraduationCap, House, BriefcaseBusiness, HandHeart];
@@ -69,7 +69,7 @@ function point(angle,r) {
   return [r*Math.sin(a),-r*Math.cos(a)];
 }
 
-function Wheel({c,tamil}) {
+function Wheel({c}) {
   const [active,setActive] = useState(0);
   return <div className={s.wheel}>
     <svg viewBox="-252 -252 504 504" role="group" aria-label={c.dimensionsTitle}>
@@ -97,7 +97,7 @@ function Wheel({c,tamil}) {
       })}
       <circle r="109" fill="#003925" stroke="#edc341" strokeWidth="4"/>
       <Sprout x="-23" y="-79" width="46" height="46" className={s.seed}/>
-      <text className={s.hub}>{(tamil ? ['மனித','மேம்பாட்டு','சக்கரம்'] : ['Wheel of','Human','Development™']).map((word,i)=>
+      <text className={s.hub}>{(['Wheel of','Human','Development™']).map((word,i)=>
         <tspan key={word} x="0" y={-6+i*27}>{word}</tspan>)}</text>
     </svg>
     <div className={s.legend} role="group" aria-label={c.dimensionsTitle}>
@@ -128,7 +128,7 @@ function Framework({c}) {
   </section>;
 }
 
-function Priorities({c,tamil}) {
+function Priorities({c}) {
   const {hash,pathname,search} = useLocation();
   const navigate = useNavigate();
   const active = topics.findIndex(([id]) => hash==='#'+id);
@@ -144,7 +144,7 @@ function Priorities({c,tamil}) {
   },[hash,pathname]);
   function close() { navigate({pathname,search},{replace:true}); }
   return <section className={s.priorities}>
-    <h2>{tamil ? 'எதிர்கால நாகரிகத்திற்கான முக்கியத் துறைகள்' : 'Key Areas for a Better Future Civilization'}</h2>
+    <h2>{'Key Areas for a Better Future Civilization'}</h2>
     <Reveal className={s.cards}>
       {c.areas.map((area,i)=>{
         const [id,Icon] = topics[i];
@@ -159,7 +159,7 @@ function Priorities({c,tamil}) {
     {c.areas.map((area,i)=><article key={area.title} id={topics[i][0]} hidden={active!==i}
       tabIndex={-1} aria-label={area.title}
       onKeyDown={e=>{if(e.key==='Escape')close();}}>
-      <button className={s.close} onClick={close} aria-label={tamil?'மூடு':'Close'}><X/></button>
+      <button className={s.close} onClick={close} aria-label={'Close'}><X/></button>
       <h3>{area.title}</h3><Lines items={area.intro}/><List items={area.items}/>
       <Lines items={i===2 ? area.end.slice(1) : area.end}/>
     </article>)}
@@ -169,27 +169,22 @@ function Priorities({c,tamil}) {
 
 export default function FutureCivilization() {
 
-  const tamil = useLocale().language === 'ta';
-  const lang = tamil?'ta':'en';
-  const c = content[lang];
-  const labels = tamil ?
-    ['உறுப்பினராகுங்கள்','தன்னார்வலராகுங்கள்','LIVE IN PEACE கழகத்தைத் தொடங்குங்கள்','நிறுவனக் கூட்டாளியாகுங்கள்','உங்கள் அறிவைப் பகிருங்கள்'] :
-    ['Become a Member','Become a Volunteer','Start a LIVE IN PEACE Club','Become an Institutional Partner','Contribute Knowledge'];
-  const destinations = [tamil?'/ta/join-membership':'/join-membership','/programmes/volunteers','/programmes/clubs','/get-involved/partnerships',tamil?'/ta/contact':'/contact'];
-  const vision = tamil ? ['மனித நல்வாழ்வு','நிலையான வாழ்வு','வாழ்நாள் கற்றல்','பொறுப்பான தொழில்நுட்பம்','அமைதியான வாழ்வு'] :
-    ['Human Wellbeing','Sustainable Living','Lifelong Learning','Responsible Technology','Peaceful Coexistence'];
+  const c = content.en;
+  const labels = ['Become a Member','Become a Volunteer','Start a LIVE IN PEACE Club','Become an Institutional Partner','Contribute Knowledge'];
+  const destinations = ['/join-membership','/programmes/volunteers','/programmes/clubs','/get-involved/partnerships','/contact'];
+  const vision = ['Human Wellbeing','Sustainable Living','Lifelong Learning','Responsible Technology','Peaceful Coexistence'];
   return <>
-    <DraftMetadata lang={lang} routes={routes} content={content}/>
-    <a className="skip-link" href="#future">{tamil?'உள்ளடக்கத்திற்குச் செல்லவும்':'Skip to content'}</a>
-    <main id="future" lang={lang} key={lang} className={base.page+' '+s.page}>
+    <DraftMetadata canonical={routes.en} content={c}/>
+    <a className="skip-link" href="#future">{'Skip to content'}</a>
+    <main id="future" lang="en" className={base.page+' '+s.page}>
       <section data-hero="panorama" className={base.hero}>
         <img src={assets+'hero.webp'} width="2100" height="700" fetchPriority="high" alt={c.heading}/>
         <div className={base.copy + ' hero-entrance'}>
           <strong>{c.eyebrow}</strong>
           <h1>{c.heading}</h1><h2>{c.headline}</h2><p>{c.subtitle}</p>
           <div className={base.actions}>
-            <Link className="motion-cta" to="#civilization-framework">{tamil?c.framework:'Explore the Civilization Framework'}<ArrowUpRight/></Link>
-            <Link className="motion-cta" to={destinations[0]}>{tamil?'எங்கள் எதிர்காலக் கனவில் பங்கேற்கவும்':'Be Part of Our Future Vision'}<ArrowUpRight/></Link>
+            <Link className="motion-cta" to="#civilization-framework">{'Explore the Civilization Framework'}<ArrowUpRight/></Link>
+            <Link className="motion-cta" to={destinations[0]}>{'Be Part of Our Future Vision'}<ArrowUpRight/></Link>
           </div>
         </div>
         <svg className={base.curve} viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
@@ -202,7 +197,7 @@ export default function FutureCivilization() {
           <div><h2>{c.vision}</h2><p>{c.intro[3]}</p>
             <details><summary>{c.intro[0]}</summary><Lines items={[c.intro[1],c.intro[2],c.intro[4]]}/></details>
           </div>
-          <div><h2>{tamil?'மனிதகுலத்தின் எதிர்காலம்':'The Future of Humanity'}</h2>
+          <div><h2>{'The Future of Humanity'}</h2>
             <Reveal className={s.values}>{[UsersRound,Sprout,BookOpen,Settings,Handshake].map((Icon,i)=>
               <div key={i}><Icon/>{vision[i]}</div>)}</Reveal>
             <details><summary>{c.lead}</summary><List items={c.statements}/></details>
@@ -211,21 +206,21 @@ export default function FutureCivilization() {
         </section>
         <div className={s.development}>
           <Reveal as="section" variant="body"><h2>{c.foundation}</h2><Lines items={c.foundationIntro}/><p>{c.wheel}</p></Reveal>
-          <Wheel c={c} tamil={tamil}/>
+          <Wheel c={c} />
           <section><h2>{c.journey}</h2><Lines items={c.life}/>
             <ol>{c.stages.map((title,i)=>{
               const Icon=stageIcons[i];
-              return <li key={title}><Link className="motion-link" to={'/human-development/lifelong-journey?stage='+(i+1)+'&lang='+lang+'#life-stage'}>
+              return <li key={title}><Link className="motion-link" to={'/human-development/lifelong-journey?stage='+(i+1)+'#life-stage'}>
                 <b>{i+1}</b><Icon/>{title}<ChevronRight/></Link></li>;
             })}</ol>
             <p className={s.note}>{c.choice}</p><p>{c.lifeEnd}</p>
           </section>
         </div>
-        <Priorities c={c} tamil={tamil}/>
+        <Priorities c={c} />
         <Framework c={c}/>
         <div className={s.band}>
           <Photo as={RevealImage} name="educational-model" alt={c.areas[1].name}/>
-          <section><h2>{tamil?'முன்மொழியப்பட்ட கல்வி மாதிரி':'Proposed Educational Model'}</h2>
+          <section><h2>{'Proposed Educational Model'}</h2>
             <Lines items={c.areas[1].end}/><p>{c.areas[0].end.at(-1)}</p>
           </section>
           <section><HandHeart/><h2>{c.role}</h2><More label={c.aim} items={c.programmes}/><Lines items={c.roleNotes}/></section>
@@ -233,7 +228,7 @@ export default function FutureCivilization() {
         <div className={s.band}>
           <Photo as={RevealImage} name="progress" alt={c.progress}/>
           <section><h2>{c.progress}</h2><p>{c.measure[0]}</p><More label={c.measure[1]} items={c.indicators}/><p>{c.report}</p></section>
-          <section><ShieldCheck/><h2>{tamil?'எதிர்காலத்திற்கான நமது உறுதிப்பாடுகள்':'Our Commitments for the Future'}</h2>
+          <section><ShieldCheck/><h2>{'Our Commitments for the Future'}</h2>
             <List items={[c.statements[0],c.statements[3],c.statements[8],c.areas[6].items[1],c.areas[6].items[2],c.indicators[9]]}/>
           </section>
         </div>

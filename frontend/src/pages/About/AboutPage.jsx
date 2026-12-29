@@ -1,9 +1,8 @@
 import { PrimaryHeading } from '../../components/common/SectionHeading.jsx';
-import { useLocale, LocaleAnchor } from '../../locale.jsx';
+import { LocaleAnchor } from '../../locale.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Brain, Heart, HandHeart, Users, Leaf, GraduationCap, Handshake, Globe2, UserRound, Accessibility, HeartPulse, Home, Sprout, CheckCircle2, Lightbulb, Compass, BriefcaseBusiness, Pause, Play, Building2 } from 'lucide-react';
 import styles from './AboutPage.module.css';
-import tamilContent from '../../data/aboutContent.ta.json';
 import englishContent from '../../data/aboutContent.json';
 import { AboutDetails } from './AboutDetails.jsx';
 import { useLocation } from 'react-router-dom';
@@ -16,10 +15,10 @@ const values = [
 const missionIcons = [Brain, HeartPulse, Heart, Home, Compass, Heart, BookOpen, Leaf, Lightbulb, Sprout, HandHeart, Globe2];
 const approaches = [['Inclusive Education', GraduationCap], ['Practical Learning', BookOpen], ['Lifelong Development', Sprout], ['Family & Community Participation', Users], ['Responsible Action', Globe2]];
 const journey = [
-  ['Healthy Individuals', 'Healthy Individuals.jpg', 'Wellbeing and growth for every person.'],
-  ['Harmonious Families', 'Harmonious Families.jpg', 'Care, respect and responsibility at home.'],
-  ['Responsible Communities', 'Responsible Communities.jpg', 'People learning, serving and growing together.'],
-  ['Peaceful Humanity', 'Peaceful Humanity.jpg', 'A shared future shaped by peace and dignity.'],
+  ['Healthy Individuals', 'Healthy Individuals.webp', 'Wellbeing and growth for every person.'],
+  ['Harmonious Families', 'Harmonious Families.webp', 'Care, respect and responsibility at home.'],
+  ['Responsible Communities', 'Responsible Communities.webp', 'People learning, serving and growing together.'],
+  ['Peaceful Humanity', 'Peaceful Humanity.webp', 'A shared future shaped by peace and dignity.'],
 ];
 const standIcons = [HeartPulse, Users, GraduationCap, BriefcaseBusiness, HandHeart, Sprout, Handshake];
 const invitationAudiences = [['Individuals', UserRound], ['Families', Users], ['Students', GraduationCap], ['Teachers & Educators', BookOpen], ['Healthcare Professionals', HeartPulse], ['Institutions & Organisations', Building2], ['Volunteers & Well-wishers', HandHeart]];
@@ -121,9 +120,7 @@ function StandSlider({ section }) {
   </div>;
 }
 export function AboutPage() {
-  const { language } = useLocale();
-  const tamil = language === 'ta';
-  const aboutContent = tamil ? tamilContent : englishContent;
+  const aboutContent = englishContent;
   const valueDetails = aboutContent.visionMission[4].lines.slice(1).filter((_, i) => i % 2 === 1);
   const missionAims = aboutContent.visionMission[1].lines.slice(3);
   const commitments = aboutContent.visionMission[5].lines.slice(1);
@@ -157,7 +154,7 @@ useEffect(() => {
       <section data-hero="scenic" className={styles.hero} aria-labelledby="about-hero-title">
         <div className={`${styles.heroInner} hero-entrance`}>
           <p className={styles.heroEyebrow}>About LIVE IN PEACE</p>
-          <h1 id="about-hero-title">{tamil ? <>மனிதகுலத்தின் சிறந்த எதிர்காலம் நம்மிடமிருந்தே <em>தொடங்குகிறது!</em></> : <>Building a Better Humanity <em>Begins With Us.</em></>}</h1>
+          <h1 id="about-hero-title">{<>Building a Better Humanity <em>Begins With Us.</em></>}</h1>
           <p data-hero-lead="" className={styles.heroTagline}>Learn Peace <span>•</span> Live Peace <span>•</span> Share Peace</p>
           <div className={styles.heroActions}><a className={styles.goldButton + ' motion-cta'} href="#purpose">Explore Our Purpose <ArrowRight size={18}/></a><LocaleAnchor className={styles.outlineButton + ' motion-cta'} href="/join-membership">Join LIVE IN PEACE <ArrowRight size={17}/></LocaleAnchor></div>
         </div>
@@ -165,7 +162,7 @@ useEffect(() => {
 
       <section className={styles.identity} id="purpose">
         <div className={styles.identityGrid}>
-          <Reveal className={styles.identityPhoto}><img src={asset('whoweare.jpg')} width="4380" height="2920" alt="People sharing ideas and learning together outdoors" loading="lazy" /></Reveal>
+          <Reveal className={styles.identityPhoto}><img src={asset('whoweare.webp')} width="4380" height="2920" alt="People sharing ideas and learning together outdoors" loading="lazy" /></Reveal>
           <Reveal className={styles.identityCopy}><p className={styles.eyebrow}>Our Identity</p><h2>Who We Are</h2><p>LIVE IN PEACE is an inclusive lifelong human-development education and community initiative that brings individuals, families, educators, institutions and communities together to encourage healthy, responsible and peaceful living.</p><p>Through lifelong education, practical learning and community participation, we encourage healthy living, emotional wellbeing, human values, responsible relationships and social harmony.</p></Reveal>
         </div>
       </section>
@@ -174,14 +171,14 @@ useEffect(() => {
   className={styles.why}
   id="why-live-in-peace"
 >
-        <div className={styles.container}><SectionTitle label={tamil ? 'ஏன் LIVE IN PEACE?' : 'Why LIVE IN PEACE?'} title="Peaceful living grows through every part of life"/><div className={styles.restoredCopy}>{aboutContent.why[0].lines.map(line => <p key={line}>{line}</p>)}</div>
+        <div className={styles.container}><SectionTitle label={'Why LIVE IN PEACE?'} title="Peaceful living grows through every part of life"/><div className={styles.restoredCopy}>{aboutContent.why[0].lines.map(line => <p key={line}>{line}</p>)}</div>
           <div className={styles.journey}>{journey.map(([title, image, text], i) => <Reveal className={styles.journeyItem} key={title}><article className={styles.journeyCard}><div className={styles.journeyImage}><img src={asset(image)} alt="" loading="lazy" width="2121" height="1414" /></div><div className={styles.journeyText}><h3>{title}</h3><p>{text}</p></div></article>{i < journey.length - 1 && <ArrowRight className={styles.journeyArrow} aria-hidden="true"/>}</Reveal>)}</div>
         </div>
       </section>
 
-      <AboutDetails tamil={tamil} content={aboutContent} />
+      <AboutDetails  content={aboutContent} />
 
-      <section className={styles.vision} id="vision"><div className={styles.visionStatement}><p className={styles.eyebrow}>{aboutContent.visionMission[0].title}</p><h2>{tamil ? aboutContent.visionMission[0].lines[0] : <>One Humanity.<br/>One Shared Future.</>}</h2>{aboutContent.visionMission[0].lines.slice(1).map(line => <p key={line}>{line}</p>)}</div><div className={styles.mission}><p className={styles.eyebrow}>{aboutContent.visionMission[1].title}</p><h2>{tamil ? aboutContent.visionMission[1].lines[0] : 'Making Human Development a Lifelong Learning Journey'}</h2><p>{aboutContent.visionMission[1].lines[1]}</p></div></section>
+      <section className={styles.vision} id="vision"><div className={styles.visionStatement}><p className={styles.eyebrow}>{aboutContent.visionMission[0].title}</p><h2>{<>One Humanity.<br/>One Shared Future.</>}</h2>{aboutContent.visionMission[0].lines.slice(1).map(line => <p key={line}>{line}</p>)}</div><div className={styles.mission}><p className={styles.eyebrow}>{aboutContent.visionMission[1].title}</p><h2>{'Making Human Development a Lifelong Learning Journey'}</h2><p>{aboutContent.visionMission[1].lines[1]}</p></div></section>
 
       <MissionSlider missionAims={missionAims} />
 
@@ -190,14 +187,14 @@ useEffect(() => {
       <section className={styles.valuesSection}><div className={styles.container}><SectionTitle label={aboutContent.visionMission[4].title} title="Values that guide how we live and learn"/><p className={styles.valuesIntro}>These values guide our thinking, learning, decisions, relationships and actions.</p><div className={styles.valueGrid}>{values.map(([name, Icon], index) => <Reveal key={name}><article className={styles.valueCard}><Icon aria-hidden="true"/><h3>{aboutContent.visionMission[4].lines[1 + index * 2].replace(/^\d+\. /, "")}</h3><p>{valueDetails[index]}</p></article></Reveal>)}</div></div></section>
 
       <section className={styles.philosophy}>
-        <div className={`${styles.philosophyImage} ${styles.philosophyTemple}`}><img src={asset('Tamil Heritage.jpg')} alt="Tamil heritage temple" loading="lazy" width="1280" height="850" /></div>
+        <div className={`${styles.philosophyImage} ${styles.philosophyTemple}`}><img src={asset('Tamil Heritage.webp')} alt="Tamil heritage temple" loading="lazy" width="1280" height="850" /></div>
         <div className={styles.philosophyShade}><p className={styles.eyebrow}>{aboutContent.visionMission[3].title}</p><h2>Rooted in Tamil Heritage. Enriched by Indian Wisdom.<br className={styles.desktopBreak}/> Guided by Modern Knowledge. Dedicated to Humanity.</h2></div>
-        <div className={`${styles.philosophyImage} ${styles.philosophyBooks}`}><img src={asset('Knowledge & Wisdom.jpg')} alt="Books representing knowledge and wisdom" loading="lazy" width="1200" height="747" /></div>
+        <div className={`${styles.philosophyImage} ${styles.philosophyBooks}`}><img src={asset('Knowledge & Wisdom.webp')} alt="Books representing knowledge and wisdom" loading="lazy" width="1200" height="747" /></div>
       </section>
 
       <div className={`${styles.container} ${styles.restoredCopy}`}>{aboutContent.visionMission[3].lines.slice(1).map(line => <p key={line}>{line}</p>)}</div>
 
-      <section className={styles.approach} style={{ backgroundImage: `linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)),url("${asset('Knowledge & Wisdom.jpg')}")` }}><div className={styles.container}><SectionTitle label="Our Approach" title="Learning that leads to meaningful action"/><div className={styles.approachGrid}>{approaches.map(([name, Icon]) => <Reveal key={name}><article className={styles.approachCard}><Icon aria-hidden="true"/><h3>{name}</h3></article></Reveal>)}</div></div></section>
+      <section className={styles.approach} style={{ backgroundImage: `linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)),url("${asset('Knowledge & Wisdom.webp')}")` }}><div className={styles.container}><SectionTitle label="Our Approach" title="Learning that leads to meaningful action"/><div className={styles.approachGrid}>{approaches.map(([name, Icon]) => <Reveal key={name}><article className={styles.approachCard}><Icon aria-hidden="true"/><h3>{name}</h3></article></Reveal>)}</div></div></section>
 
       <section className={styles.commitments} id="commitment"><div className={styles.container}><SectionTitle label={aboutContent.visionMission[5].title} title="A responsible foundation for participation"/><div className={styles.commitmentGrid}>{commitments.map((item) => <p key={item}><CheckCircle2 aria-hidden="true"/>{item}</p>)}</div></div></section>
 

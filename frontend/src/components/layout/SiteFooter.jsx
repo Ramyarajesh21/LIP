@@ -1,9 +1,6 @@
-import { useLocale, LocaleAnchor } from '../../locale.jsx';
-import { navLabel } from '../../data/navigationTamil.js';
-import { useLayoutEffect } from 'react';
+import { LocaleAnchor } from '../../locale.jsx';
 import { ArrowUp } from 'lucide-react';
 import { brand } from '../../data/homeContent.js';
-import { useLocation } from 'react-router-dom';
 
 const footerGroups = [
   { title: 'Organisation', links: [['About Us', '/about'], ['Vision & Mission', '/#vision'], ['Human Development', '/human-development']] },
@@ -12,31 +9,20 @@ const footerGroups = [
 ];
 
 export function SiteFooter() {
-  const { pathname, hash } = useLocation();
-  const { language } = useLocale();
-  const labelFor = text => navLabel(text, language);
-
-  // Home sections mount after the browser's initial fragment lookup.
-  useLayoutEffect(() => {
-    if (pathname === '/' && hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView();
-    }
-  }, [pathname, hash, language]);
-
   return (
     <footer id="footer" className="site-footer">
       <div className="footer-main page-container">
         <div className="footer-brand">
-          <LocaleAnchor href="/" aria-label={'LIVE IN PEACE GLOBAL ' + labelFor('Home')}><img src="/assets/logos/live-in-peace-primary-white.png" width="410" height="137" alt="LIVE IN PEACE GLOBAL" /></LocaleAnchor>
+          <LocaleAnchor href="/" aria-label={'LIVE IN PEACE GLOBAL ' + 'Home'}><img src="/assets/logos/live-in-peace-primary-white.webp" width="410" height="137" alt="LIVE IN PEACE GLOBAL" /></LocaleAnchor>
           <p lang="en">LIVE IN PEACE is an inclusive initiative dedicated to helping individuals, families and communities learn, grow and contribute to a better humanity.</p>
         </div>
         {footerGroups.map((group) => <div className="footer-group" key={group.title}>
-          <h2>{labelFor(group.title)}</h2>
-          {group.links.map(([label, href]) => <LocaleAnchor href={href} key={label}>{labelFor(label)}</LocaleAnchor>)}
+          <h2>{group.title}</h2>
+          {group.links.map(([label, href]) => <LocaleAnchor href={href} key={label}>{label}</LocaleAnchor>)}
         </div>)}
         <div className="footer-group footer-group--governance">
-          <h2>{labelFor('Governance')}</h2>
-          <LocaleAnchor href="/#commitment">{labelFor('Our Commitment')}</LocaleAnchor>
+          <h2>{'Governance'}</h2>
+          <LocaleAnchor href="/#commitment">{'Our Commitment'}</LocaleAnchor>
         </div>
       </div>
       <div className="footer-bottom page-container">

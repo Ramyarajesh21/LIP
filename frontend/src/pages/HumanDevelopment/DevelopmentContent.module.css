@@ -71,7 +71,6 @@
 .closing h2 { color: var(--gold-light); }
 .closing p { max-width: 82ch; margin-inline: auto; }
 .closing p:last-child { font: 650 1.3rem/1.6 var(--font-serif); }
-.page:lang(ta) :is(h1,h2,h3) { line-height: 1.6; }
 @media (prefers-reduced-motion: no-preference) {
   .inner :is(button,details,summary) { transition: color var(--transition), background-color var(--transition), border-color var(--transition); }
 }

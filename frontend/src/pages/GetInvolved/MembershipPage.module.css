@@ -8,8 +8,6 @@
 @media (max-width: 350px) {
   .membership[lang="en"] .opportunities article { padding-inline: .35rem; }
 }
-
-.membership[lang="ta"] main { overflow-wrap: anywhere; }
 .heroDetails { max-width: 850px; margin: 0 auto 1.25rem; }
 .heroDetails p { max-width: 72ch; margin: .55rem 0; color: #546168; line-height: 1.65; }
 

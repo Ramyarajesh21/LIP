@@ -10,10 +10,6 @@
 @media(max-width:400px){.wrap{width:calc(100% - 1.4rem)}.hero{min-height:490px}.hero .wrap{padding-top:9rem}.objectives{grid-template-columns:repeat(2,minmax(0,1fr))}.objectives article{min-height:78px}.frameworkGrid{grid-template-columns:1fr}.awardGrid{grid-template-columns:1fr 1fr}.certificateNav{grid-template-columns:1fr}.processGrid{grid-template-columns:1fr}.processGrid article{min-height:auto}.eventGrid{grid-template-columns:1fr}.cta .actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.page *,.page *::before,.page *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
-@media (max-width: 768px) {
-  .page[lang="ta"] main { overflow-wrap: anywhere; }
-}
-
 /* Anchor right arrows to the receiving card so the sender needs no extra width. */
 @media (min-width: 701px) {
   .processGrid article:nth-child(n+2):nth-child(-n+4)::before {

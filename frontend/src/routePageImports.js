@@ -6,10 +6,8 @@ export const loadLearningResources = () => import('./pages/LearningCentre/Learni
 
 const routeLoaders = {
   '/future-civilization': loadFutureCivilization,
-  '/ta/future-civilization': loadFutureCivilization,
   '/global-vision/future-civilization': loadFutureCivilization,
   '/global-movement': loadGlobalMovement,
-  '/ta/global-movement': loadGlobalMovement,
   '/global-vision/global-movement': loadGlobalMovement,
   '/humanity-global-peace': loadHumanityPeace,
   '/global-vision/humanity-global-peace': loadHumanityPeace,
@@ -18,7 +16,6 @@ const routeLoaders = {
   '/learning-centre': loadLearningResources,
   '/learning-centre/learning-resources': loadLearningResources,
   '/learning-centre-knowledge-library': loadLearningResources,
-  '/ta/learning-centre-knowledge-library': loadLearningResources,
 };
 
 export function preloadRoute(path) {

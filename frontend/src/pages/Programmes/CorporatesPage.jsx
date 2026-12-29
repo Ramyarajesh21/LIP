@@ -1,4 +1,4 @@
-import { useLocale, LocaleAnchor } from '../../locale.jsx';
+import { LocaleAnchor } from '../../locale.jsx';
 import { useEffect, useLayoutEffect } from 'react';
 import { Activity, ArrowRight, Brain, Building2, Check, Compass, Factory, Handshake, Heart, HeartHandshake, Leaf, Lightbulb, Sprout, Users, UsersRound } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
@@ -24,8 +24,7 @@ function BulletList({ items, className = '' }) {
 
 export function CorporatesPage() {
   const { key, hash } = useLocation();
-  const { language: lang } = useLocale();
-  const content = corporatesContent[lang];
+  const content = corporatesContent.en;
 
   useLayoutEffect(() => { if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, [key, hash]);
   useEffect(() => {
@@ -38,12 +37,12 @@ export function CorporatesPage() {
       document.title = previousTitle;
       if (previousDescription) description?.setAttribute('content', previousDescription);
     };
-  }, [content, lang]);
+  }, [content, "en"]);
 
   return <div className={s.shell}>
     <a className="skip-link" href="#corporates-main">{content.skip}</a>
     <SiteHeader />
-    <main id="corporates-main" className={s.page} lang={lang}>
+    <main id="corporates-main" className={s.page} lang="en">
       <section data-hero="split" className={s.hero} aria-labelledby="corporates-title">
         <img className={s.heroPhoto} src={corporateAssets.hero.src} width={corporateAssets.hero.width} height={corporateAssets.hero.height} alt={corporateAssets.hero.alt} fetchPriority="high" decoding="async" />
         <div className={s.heroInner + ' hero-entrance'}>

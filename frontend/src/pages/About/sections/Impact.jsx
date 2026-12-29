@@ -1,7 +1,7 @@
 import { Reveal } from '../../../components/common/Reveal.jsx';
 import { PrimaryHeading } from '../../../components/common/SectionHeading.jsx';
-import { useLocale, LocaleLink as Link } from '../../../locale.jsx';
-import { Languages, Users, HandHeart, BookOpen, Sprout, Handshake, Globe2, ChevronDown, CheckCircle2 } from 'lucide-react';
+import { LocaleLink as Link } from '../../../locale.jsx';
+import { Users, HandHeart, BookOpen, Sprout, Handshake, Globe2, ChevronDown, CheckCircle2 } from 'lucide-react';
 import content from '../../../data/impactContent.json';
 import { useInView } from '../../../hooks/useInView.js';
 import s from './Impact.module.css';
@@ -11,22 +11,17 @@ const paragraphs = lines => lines.map(line => <p key={line}>{line}</p>);
 const icons = [Users, HandHeart, BookOpen, Sprout, Handshake, Globe2];
 
 export function Impact() {
-  const { language: lang, setLanguage: setLang } = useLocale();
   const stepsRef = useInView();
   const areasRef = useInView();
   const dashboardRef = useInView();
   const reportsRef = useInView();
   const joinRef = useInView();
-  const c = content[lang];
-  const tamil = lang === 'ta';
+  const c = content.en;
 
   return (
-    <section className={s.section} id="impact" lang={lang} aria-labelledby="impact-title">
+    <section className={s.section} id="impact" lang="en" aria-labelledby="impact-title">
       <div className={s.inner}>
         <header className="hero-entrance editorial-hero">
-          <button type="button" lang={tamil ? 'en' : 'ta'} onClick={() => setLang(tamil ? 'en' : 'ta')}>
-            <Languages size={18} aria-hidden="true" />{tamil ? 'English' : 'தமிழ்'}
-          </button>
           <h1 id="impact-title">{c.hero[1]}</h1>
           <h2>{c.hero[2]}</h2>
           {paragraphs(c.hero.slice(3, -3))}

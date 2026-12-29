@@ -1,5 +1,5 @@
 import { PrimaryHeading } from '../../components/common/SectionHeading.jsx';
-import { useLocale, LocaleLink as Link } from '../../locale.jsx';
+import { LocaleLink as Link } from '../../locale.jsx';
 ﻿import { useEffect } from 'react';
 import {
   ArrowRight, BookOpen, Building2, Globe2, GraduationCap, Handshake,
@@ -42,7 +42,7 @@ const approach = [
   [Globe2, 'Social Responsibility', 'For a Peaceful World'],
 ];
 
-function ProgrammeGroup({ group, tamil }) {
+function ProgrammeGroup({ group }) {
   const ref = useInView();
   return (
     <section className={`page-container ${s.group}`}>
@@ -59,12 +59,12 @@ function ProgrammeGroup({ group, tamil }) {
               </div>
               <div className={s.body}>
                 <span className={s.badge}><Icon aria-hidden="true" /></span>
-                <div lang={tamil ? 'ta' : 'en'}>
-                  <h3>{tamil ? card.taTitle : title}</h3>
-                  <p>{tamil ? card.taDescription : card.description}</p>
+                <div lang="en">
+                  <h3>{title}</h3>
+                  <p>{card.description}</p>
                 </div>
                 <Link to={target} className={s.pending + ' motion-link'} style={{ cursor: 'pointer' }}>
-                  {tamil ? 'திட்டங்களை ஆராயுங்கள்' : 'Explore Programme'} <ArrowRight size={17} aria-hidden="true" />
+                  {'Explore Programme'} <ArrowRight size={17} aria-hidden="true" />
                 </Link>
               </div>
             </article>
@@ -97,8 +97,6 @@ function Approach() {
 }
 
 export function ProgrammesPage() {
-  const { language } = useLocale();
-  const tamil = language === 'ta';
   useEffect(() => {
     const previous = document.title;
     document.title = 'Programmes | LIVE IN PEACE GLOBAL';
@@ -108,17 +106,17 @@ export function ProgrammesPage() {
 
   return (
     <>
-      <a className="skip-link" href="#programme-main">{tamil ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
+      <a className="skip-link" href="#programme-main">{'Skip to main content'}</a>
       <SiteHeader />
       <main id="programme-main" className={s.page}>
         <section data-hero="photo" className={s.hero}>
-          <img src={base + 'hero image.png'} fetchPriority="high" alt="An intergenerational learning circle outdoors" />
+          <img src={base + 'hero image.webp'} fetchPriority="high" alt="An intergenerational learning circle outdoors" />
           <div className="hero-entrance">
-            <p className="eyebrow eyebrow--gold">{tamil ? 'எங்கள் திட்டங்கள்' : 'Our Programmes'}</p>
-            <h1>{tamil ? 'திட்டங்கள்' : 'Programmes'}</h1>
-            <p lang={language}>{tamil ? 'அமைதியைக் கற்போம் • அமைதியாக வாழ்வோம் • அமைதியைப் பகிர்வோம்' : 'Learn Peace • Live Peace • Share Peace'}</p>
+            <p className="eyebrow eyebrow--gold">{'Our Programmes'}</p>
+            <h1>{'Programmes'}</h1>
+            <p lang="en">{'Learn Peace • Live Peace • Share Peace'}</p>
             <a className="button button--gold" href="#programme-list">
-              {tamil ? 'திட்டங்களை ஆராயுங்கள்' : 'Explore Programmes'}
+              {'Explore Programmes'}
               <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>
@@ -130,11 +128,11 @@ export function ProgrammesPage() {
         </section>
         <section className={s.purpose}>
           <Flower2 aria-hidden="true" />
-          <h2>{tamil ? 'எமது நோக்கம்' : 'Our Purpose'}</h2>
+          <h2>{'Our Purpose'}</h2>
           <p>LIVE IN PEACE brings practical human development education to schools, workplaces and communities. Our programmes help people care for their wellbeing, build respectful relationships and put human values into practice.</p>
         </section>
         <div id="programme-list" tabIndex={-1}>
-          {groups.map(group => <ProgrammeGroup key={group.layout} group={group} tamil={tamil} />)}
+          {groups.map(group => <ProgrammeGroup key={group.layout} group={group} />)}
         </div>
         <Approach />
         <section className={s.invitation}>
@@ -145,8 +143,8 @@ export function ProgrammesPage() {
           </svg>
           <div className={s.ruled}><Leaf aria-hidden="true" size={34} /></div>
           <h2>Be a Part of Our Programmes</h2>
-          <p>{tamil ? <span lang="ta">ஒரே மனிதகுலம். ஒரே பகிரப்பட்ட எதிர்காலம்.</span> : 'Learn, participate and help create a more peaceful, caring society.'}</p>
-          <a className="button button--gold" href="#programme-list">{tamil ? 'திட்டங்களை ஆராயுங்கள்' : 'Explore Programmes'} <ArrowRight size={18} aria-hidden="true" /></a>
+          <p>{'Learn, participate and help create a more peaceful, caring society.'}</p>
+          <a className="button button--gold" href="#programme-list">{'Explore Programmes'} <ArrowRight size={18} aria-hidden="true" /></a>
         </section>
       </main>
       <SiteFooter />

@@ -434,11 +434,6 @@
 .heroDivider { height: clamp(30px, 5vw, 64px); }
 .heroDivider path { fill: var(--ivory); }
 .content { width: min(90%, 850px); margin: 0 auto; }
-.languageBar { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; padding: 1.3rem 0; color: #536879; font-size: .85rem; }
-.languageToggle { display: inline-flex; gap: .2rem; padding: .2rem; border: 1px solid #d8dfd7; border-radius: 999px; background: #fff; }
-.languageToggle button { padding: .48rem .9rem; border: 0; border-radius: 999px; color: #375066; background: transparent; font: 650 .85rem/1.2 var(--font-sans); cursor: pointer; }
-.languageToggle button[aria-pressed="true"] { color: white; background: var(--green-dark); }
-.languageToggle button:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
 .letter { max-width: 760px; margin: 1rem auto 0; font-size: clamp(1.03rem, 1.2vw, 1.12rem); line-height: 1.9; }
 .letter > p { margin: 0 0 1.15rem; color: #344b5c; }
 .letter .salutation { margin-bottom: 1.5rem; color: var(--green-dark); font: 600 clamp(1.35rem, 2vw, 1.65rem)/1.5 var(--font-serif); }
@@ -463,7 +458,6 @@
   .founderPortrait { justify-self: center; width: min(100%, 350px); }
   .founderPortrait img { max-height: none; }
   .content { width: min(88%, 760px); }
-  .languageBar { align-items: flex-start; flex-direction: column; gap: .55rem; }
   .behavioursList { grid-template-columns: 1fr; gap: .45rem; }
 }
 @media (prefers-reduced-motion: reduce) { .heroCopy, .founderPortrait { animation: none; } }

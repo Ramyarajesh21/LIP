@@ -2,7 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
+      // Match the home slideshow's desktop breakpoint and image-set densities.
+      if (location.pathname === '/' && matchMedia('(min-width: 768px)').matches) {
+        const hero = document.createElement('link');
+        hero.rel = 'preload';
+        hero.as = 'image';
+        hero.imageSrcset = '/assets/images/home/hero-slides/hero-family-1920.webp 1x, /assets/images/home/hero-slides/hero-family-4k.webp 2x';
+        hero.fetchPriority = 'high';
+        document.head.append(hero);
+      } else if (location.pathname === '/') {
+        const welcome = document.createElement('link');
+        welcome.rel = 'preload';
+        welcome.as = 'image';
+        welcome.href = '/assets/images/home/welcome-720.webp';
+        document.head.append(welcome);
+      }
       // Prevent the browser from restoring the previous offset before React renders.
       if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
         const previousMode = history.scrollRestoration;
@@ -16,7 +32,6 @@
         }, { once: true });
       }
     </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Promoting lifelong human development through education, wellbeing, values, family relationships and community participation." />
     <meta name="theme-color" content="#17324D" />
     <meta property="og:type" content="website" />

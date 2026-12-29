@@ -1,41 +1,41 @@
-import { LocaleProvider, useLocale } from './locale.jsx';
+import { LocaleProvider } from './locale.jsx';
 import { lazy, Suspense, useLayoutEffect, useRef } from 'react';
-import { YouthPage } from './pages/Programmes/YouthPage.jsx';
 import { HomePage } from './pages/Home/HomePage.jsx';
-import { SchoolsPage } from './pages/Programmes/Schools/SchoolsPage.jsx';
-import { TeachersPage } from './pages/Programmes/TeachersPage.jsx';
-import { HealthcareProfessionalsPreview } from './pages/Programmes/HealthcareProfessionalsPreview.jsx';
-import { ProgrammesPage } from './pages/Programmes/ProgrammesPage.jsx';
-import { AboutPage } from './pages/About/AboutPage.jsx';
-import { HumanDevelopmentPage } from './pages/HumanDevelopment/HumanDevelopmentPage.jsx';
-import { LifelongJourney } from './pages/HumanDevelopment/LifelongJourney.jsx';
-import { Individuals } from './pages/HumanDevelopment/Individuals.jsx';
-import { Families } from './pages/HumanDevelopment/Families.jsx';
 import { BrowserRouter, Navigate, Outlet, useLocation, useNavigationType, Route, Routes } from 'react-router-dom';
-import { AboutSectionLayout } from './pages/About/AboutSectionLayout.jsx';
-import { FounderMessage } from './pages/About/sections/FounderMessage.jsx';
-import { Roadmap } from './pages/About/sections/Roadmap.jsx';
-import { Governance } from './pages/About/sections/Governance.jsx';
-import { Impact } from './pages/About/sections/Impact.jsx';
-import { CorporatesPage } from './pages/Programmes/CorporatesPage.jsx';
-import { CommunitiesPage } from './pages/Programmes/CommunitiesPage.jsx';
-import { ClubPage } from './pages/Programmes/ClubPage.jsx';
-import { EducatorPage } from './pages/Programmes/EducatorPage.jsx';
-import { VolunteerNetworkPage } from './pages/Programmes/VolunteerNetworkPage.jsx';
-import { PartnershipsPage } from './pages/GetInvolved/PartnershipsPage.jsx';
-import { MembershipPage } from './pages/GetInvolved/MembershipPage.jsx';
-import { ContactPage } from './pages/Contact/ContactPage.jsx';
-import { GetInvolvedPage } from './pages/GetInvolved/GetInvolvedPage.jsx';
 import { SiteHeader } from './components/layout/SiteHeader.jsx';
 import { SiteFooter } from './components/layout/SiteFooter.jsx';
 import homeStyles from './pages/Home/HomePage.module.css';
 import aboutStyles from './pages/About/AboutPage.module.css';
-import FutureCivilization from './pages/GlobalVision/FutureCivilization.jsx';
-import GlobalMovement from './pages/GlobalVision/GlobalMovement.jsx';
-import HumanityPeace from './pages/GlobalVision/HumanityPeace.jsx';
-import EducationalProgrammes from './pages/LearningCentre/EducationalProgrammes.jsx';
-import LearningResources from './pages/LearningCentre/LearningResources.jsx';
 
+const YouthPage = lazy(() => import('./pages/Programmes/YouthPage.jsx').then(m => ({ default: m.YouthPage })));
+const SchoolsPage = lazy(() => import('./pages/Programmes/Schools/SchoolsPage.jsx').then(m => ({ default: m.SchoolsPage })));
+const TeachersPage = lazy(() => import('./pages/Programmes/TeachersPage.jsx').then(m => ({ default: m.TeachersPage })));
+const HealthcareProfessionalsPreview = lazy(() => import('./pages/Programmes/HealthcareProfessionalsPreview.jsx').then(m => ({ default: m.HealthcareProfessionalsPreview })));
+const ProgrammesPage = lazy(() => import('./pages/Programmes/ProgrammesPage.jsx').then(m => ({ default: m.ProgrammesPage })));
+const AboutPage = lazy(() => import('./pages/About/AboutPage.jsx').then(m => ({ default: m.AboutPage })));
+const HumanDevelopmentPage = lazy(() => import('./pages/HumanDevelopment/HumanDevelopmentPage.jsx').then(m => ({ default: m.HumanDevelopmentPage })));
+const LifelongJourney = lazy(() => import('./pages/HumanDevelopment/LifelongJourney.jsx').then(m => ({ default: m.LifelongJourney })));
+const Individuals = lazy(() => import('./pages/HumanDevelopment/Individuals.jsx').then(m => ({ default: m.Individuals })));
+const Families = lazy(() => import('./pages/HumanDevelopment/Families.jsx').then(m => ({ default: m.Families })));
+const AboutSectionLayout = lazy(() => import('./pages/About/AboutSectionLayout.jsx').then(m => ({ default: m.AboutSectionLayout })));
+const FounderMessage = lazy(() => import('./pages/About/sections/FounderMessage.jsx').then(m => ({ default: m.FounderMessage })));
+const Roadmap = lazy(() => import('./pages/About/sections/Roadmap.jsx').then(m => ({ default: m.Roadmap })));
+const Governance = lazy(() => import('./pages/About/sections/Governance.jsx').then(m => ({ default: m.Governance })));
+const Impact = lazy(() => import('./pages/About/sections/Impact.jsx').then(m => ({ default: m.Impact })));
+const CorporatesPage = lazy(() => import('./pages/Programmes/CorporatesPage.jsx').then(m => ({ default: m.CorporatesPage })));
+const CommunitiesPage = lazy(() => import('./pages/Programmes/CommunitiesPage.jsx').then(m => ({ default: m.CommunitiesPage })));
+const ClubPage = lazy(() => import('./pages/Programmes/ClubPage.jsx').then(m => ({ default: m.ClubPage })));
+const EducatorPage = lazy(() => import('./pages/Programmes/EducatorPage.jsx').then(m => ({ default: m.EducatorPage })));
+const VolunteerNetworkPage = lazy(() => import('./pages/Programmes/VolunteerNetworkPage.jsx').then(m => ({ default: m.VolunteerNetworkPage })));
+const PartnershipsPage = lazy(() => import('./pages/GetInvolved/PartnershipsPage.jsx').then(m => ({ default: m.PartnershipsPage })));
+const MembershipPage = lazy(() => import('./pages/GetInvolved/MembershipPage.jsx').then(m => ({ default: m.MembershipPage })));
+const ContactPage = lazy(() => import('./pages/Contact/ContactPage.jsx').then(m => ({ default: m.ContactPage })));
+const GetInvolvedPage = lazy(() => import('./pages/GetInvolved/GetInvolvedPage.jsx').then(m => ({ default: m.GetInvolvedPage })));
+const FutureCivilization = lazy(() => import('./pages/GlobalVision/FutureCivilization.jsx'));
+const GlobalMovement = lazy(() => import('./pages/GlobalVision/GlobalMovement.jsx'));
+const HumanityPeace = lazy(() => import('./pages/GlobalVision/HumanityPeace.jsx'));
+const EducationalProgrammes = lazy(() => import('./pages/LearningCentre/EducationalProgrammes.jsx'));
+const LearningResources = lazy(() => import('./pages/LearningCentre/LearningResources.jsx'));
 const RecognitionPage = lazy(() => import('./pages/GetInvolved/RecognitionPage.jsx').then((module) => ({ default: module.RecognitionPage })));
 
 function RecognitionPageRoute() {
@@ -79,10 +79,35 @@ function useNavigationScroll() {
   }, [action, key, pathname, hash]);
 }
 
-function NavigationLayout() {
+function NavigationFragment() {
   useNavigationScroll();
+  const { key, pathname, hash } = useLocation();
+  const action = useNavigationType();
+  const previousLocation = useRef(null);
+
+  useLayoutEffect(() => {
+    const previous = previousLocation.current;
+    previousLocation.current = { pathname, hash };
+
+    // About and Future Civilization manage their own section navigation.
+    const pageHandlesHash = /^\/about\/?$/i.test(pathname) || pathname.replace(/\/$/, '').endsWith('/future-civilization') ||
+      (pathname === '/human-development' && hash === '#framework');
+    if (!hash || pageHandlesHash || (previous && action === 'POP' && pathname !== '/')) return;
+    if (previous?.pathname === pathname && previous.hash === hash) return;
+    let id = hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // Keep malformed fragments safe to open.
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+  }, [key, pathname, hash, action]);
+
+  return null;
+}
+
+function NavigationLayout() {
   const { pathname, search, hash } = useLocation();
-  const { language } = useLocale();
   const path = pathname.replace(/\/$/, '').toLowerCase();
   const home = path === '';
   const about = path === '/about';
@@ -91,7 +116,7 @@ function NavigationLayout() {
   return <div className={home ? homeStyles.page : about ? aboutStyles.page : undefined}
               id={about ? 'about-top' : undefined}>
     {(home || about) && <a className="skip-link" href={home ? '#main-content' : '#about-main'}>
-      {home && language === 'ta' ? '??????? ?????????????????? ?????????' : 'Skip to main content'}
+      {home && false ? '??????? ?????????????????? ?????????' : 'Skip to main content'}
     </a>}
     <SiteHeader />
     <Outlet />
@@ -104,21 +129,22 @@ export default function App() {
   return (
     <BrowserRouter>
       <LocaleProvider>
+      <Suspense fallback={null}>
       <Routes>
         <Route element={<NavigationLayout />}>
           <Route path="/about" element={<AboutPage />} />
           <Route path="/" element={<HomePage />} />
-          {['/global-vision/future-civilization', '/future-civilization/', '/ta/future-civilization/'].map(path => (
+          {['/global-vision/future-civilization', '/future-civilization/'].map(path => (
             <Route key={path} path={path} element={<FutureCivilization />} />
           ))}
-          {['/global-vision/global-movement', '/global-movement/', '/ta/global-movement/'].map(path => (
+          {['/global-vision/global-movement', '/global-movement/'].map(path => (
             <Route key={path} path={path} element={<GlobalMovement />} />
           ))}
           {['/global-vision', '/global-vision/humanity-global-peace', '/humanity-global-peace/'].map(path => (
             <Route key={path} path={path} element={<HumanityPeace />} />
           ))}
           <Route path="/learning-centre/educational-programmes" element={<EducationalProgrammes />} />
-          {['/learning-centre', '/learning-centre/learning-resources', '/learning-centre-knowledge-library/', '/ta/learning-centre-knowledge-library/'].map(path => (
+          {['/learning-centre', '/learning-centre/learning-resources', '/learning-centre-knowledge-library/'].map(path => (
             <Route key={path} path={path} element={<LearningResources />} />
           ))}
         </Route>
@@ -137,22 +163,14 @@ export default function App() {
         <Route path="/recognition-awards-certification/" element={<RecognitionPageRoute />} />
         <Route path="/get-involved/recognition" element={<RecognitionPageRoute />} />
         <Route path="/get-involved/recognition/" element={<RecognitionPageRoute />} />
-        <Route path="/ta/recognition-awards-certification" element={<RecognitionPageRoute />} />
-        <Route path="/ta/recognition-awards-certification/" element={<RecognitionPageRoute />} />
         <Route path="/partnerships" element={<PartnershipsPage />} />
         <Route path="/get-involved" element={<GetInvolvedPage />} />
         <Route path="/get-involved/" element={<GetInvolvedPage />} />
-        <Route path="/ta/get-involved" element={<GetInvolvedPage />} />
-        <Route path="/ta/get-involved/" element={<GetInvolvedPage />} />
         <Route path="/get-involved/membership" element={<MembershipPage />} />
         <Route path="/join-membership" element={<MembershipPage />} />
         <Route path="/join-membership/" element={<MembershipPage />} />
-        <Route path="/ta/join-membership" element={<MembershipPage />} />
-        <Route path="/ta/join-membership/" element={<MembershipPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/contact/" element={<ContactPage />} />
-        <Route path="/ta/contact" element={<ContactPage />} />
-        <Route path="/ta/contact/" element={<ContactPage />} />
         <Route path="/programmes/volunteers" element={<VolunteerNetworkPage />} />
         <Route path="/volunteer-network" element={<VolunteerNetworkPage />} />
         <Route path="/preview/healthcare-professionals" element={<HealthcareProfessionalsPreview />} />
@@ -168,6 +186,8 @@ export default function App() {
         </Route>
         <Route path="/human-development" element={<HumanDevelopmentPage />} />
       </Routes>
+      <NavigationFragment />
+      </Suspense>
       </LocaleProvider>
     </BrowserRouter>
   );

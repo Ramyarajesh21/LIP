@@ -1,6 +1,6 @@
 import { Reveal, RevealImage } from '../../components/common/Reveal.jsx';
 import { PrimaryHeading } from '../../components/common/SectionHeading.jsx';
-import { useLocale, LocaleAnchor } from '../../locale.jsx';
+import { LocaleAnchor } from '../../locale.jsx';
 import { useEffect, useLayoutEffect } from 'react';
 import { ArrowRight, BookOpen, CalendarDays, Check, Compass, Globe2, HandHeart, Heart, HeartPulse, Leaf, Lightbulb, LockKeyhole, MessageCircle, Monitor, Network, ShieldCheck, Sprout, Star, Target, UsersRound, UserRoundCheck, Megaphone, ClipboardList, GraduationCap, Building2 } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
@@ -33,8 +33,7 @@ function Steps({ items }) {
 }
 
 export function VolunteerNetworkPage() {
-  const { language } = useLocale();
-  const c=volunteerContent[language];
+  const c=volunteerContent.en;
   const {key,hash}=useLocation();
   useLayoutEffect(()=>{if(!hash)window.scrollTo({top:0,left:0,behavior:'instant'});},[key,hash]);
   useEffect(()=>{
@@ -47,12 +46,12 @@ export function VolunteerNetworkPage() {
   },[c]);
 
   return <div className={s.shell} lang={c.lang}>
-    <a className="skip-link" href="#volunteer-main">{language==='ta'?'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்':'Skip to main content'}</a>
+    <a className="skip-link" href="#volunteer-main">{'Skip to main content'}</a>
     <SiteHeader />
     <main id="volunteer-main" className={s.page}>
-      <section data-hero="story" className={s.hero} aria-labelledby="volunteer-title"><Photo file="Hero-image.png" alt="Community volunteers sharing knowledge and supporting one another" className={s.heroImage} eager/><div data-hero-shade="" className={s.heroShade}/><div className={s.heroContent + ' hero-entrance'}><p className={s.heroEyebrow}>LIVE IN PEACE · {language==='ta'?'தன்னார்வலர் வலையமைப்பு':'Volunteer Network'}</p><h1 id="volunteer-title">{c.heroTitle}</h1><span className={s.goldRule}/><p>{c.heroBody}</p><div className={s.actions}><LocaleAnchor className={s.goldButton + ' motion-cta'} href="#volunteer-steps">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor><a className={s.outlineButton + ' motion-cta'} href="#opportunities">{c.actions[1]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton + ' motion-cta'} href="#team">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></a></div></div><div className={s.heroEdge}/></section>
+      <section data-hero="story" className={s.hero} aria-labelledby="volunteer-title"><Photo file="Hero-image.webp" alt="Community volunteers sharing knowledge and supporting one another" className={s.heroImage} eager/><div data-hero-shade="" className={s.heroShade}/><div className={s.heroContent + ' hero-entrance'}><p className={s.heroEyebrow}>LIVE IN PEACE · {'Volunteer Network'}</p><h1 id="volunteer-title">{c.heroTitle}</h1><span className={s.goldRule}/><p>{c.heroBody}</p><div className={s.actions}><LocaleAnchor className={s.goldButton + ' motion-cta'} href="#volunteer-steps">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor><a className={s.outlineButton + ' motion-cta'} href="#opportunities">{c.actions[1]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton + ' motion-cta'} href="#team">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></a></div></div><div className={s.heroEdge}/></section>
 
-      <section className={s.section}><div className={s.container}><div className={s.aboutGrid}><div><Heading titleTag={PrimaryHeading} title={c.aboutTitle}/><p className={s.prose}>{c.heroMore}</p><p className={s.prose}>{c.heroInvite}</p><p className={s.prose}>{c.heroMessage}</p>{c.about.map(p=><p className={s.prose} key={p}>{p}</p>)}<h3 className={s.minor}>{language==='ta'?'தன்னார்வலர்கள் ஆதரவளிக்கக்கூடியவை:':'Volunteers may support activities such as:'}</h3><Checks items={c.contributionAreas} icons={contributionIcons}/></div><Photo as={RevealImage} file="about-volunteer.jpg" alt="Volunteers learning and planning a community activity" className={s.aboutPhoto}/></div><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.volunteerLimit}</p></div></section>
+      <section className={s.section}><div className={s.container}><div className={s.aboutGrid}><div><Heading titleTag={PrimaryHeading} title={c.aboutTitle}/><p className={s.prose}>{c.heroMore}</p><p className={s.prose}>{c.heroInvite}</p><p className={s.prose}>{c.heroMessage}</p>{c.about.map(p=><p className={s.prose} key={p}>{p}</p>)}<h3 className={s.minor}>{'Volunteers may support activities such as:'}</h3><Checks items={c.contributionAreas} icons={contributionIcons}/></div><Photo as={RevealImage} file="about-volunteer.jpg" alt="Volunteers learning and planning a community activity" className={s.aboutPhoto}/></div><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.volunteerLimit}</p></div></section>
 
       <section className={`${s.section} ${s.ivory}`}><div className={s.container}><Heading title={c.whyTitle} intro={c.whyIntro}/><Reveal variant="body" className={s.twoCols}><Checks items={c.whyItems.slice(0,5)}/><Checks items={c.whyItems.slice(5)}/></Reveal><p className={s.note}>{c.whyEnd}</p></div></section>
 
@@ -66,7 +65,7 @@ export function VolunteerNetworkPage() {
 
       <section className={s.section} id="volunteer-steps"><div className={s.container}><Heading title={c.joinTitle} intro={c.joinIntro}/><h3 className={s.minor}>{c.joinLabel}</h3><ol className={s.joinTimeline}>{c.joinSteps.map(([title,body],i)=><li key={title}><span>{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.joinNote}</p><LocaleAnchor className={s.goldButton + ' motion-cta'} href="/get-involved#involved-enquiry">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor></div></section>
 
-      <section className={`${s.section} ${s.ivory}`}><div className={s.container}><Heading title={c.orientationTitle} intro={c.orientationIntro}/><div className={s.orientation}><div className={s.orientationMark}><BookOpen aria-hidden="true"/><strong>{language==='ta'?'அறிமுகப் பயிற்சி':'Orientation'}</strong></div><Checks items={c.orientation}/></div><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.orientationEnd}</p></div></section>
+      <section className={`${s.section} ${s.ivory}`}><div className={s.container}><Heading title={c.orientationTitle} intro={c.orientationIntro}/><div className={s.orientation}><div className={s.orientationMark}><BookOpen aria-hidden="true"/><strong>{'Orientation'}</strong></div><Checks items={c.orientation}/></div><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.orientationEnd}</p></div></section>
 
       <section className={s.section}><div className={s.container}><Heading title={c.structureTitle} intro={c.structureIntro}/><ol className={s.hierarchy}>{c.structure.map(([title,body],i)=><li key={title} style={{'--level':i}}><span><UsersRound aria-hidden="true"/></span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.structureNote}</p></div></section>
 
@@ -82,7 +81,7 @@ export function VolunteerNetworkPage() {
 
       <section className={`${s.section} ${s.ivory}`} id="team"><div className={s.container}><Heading title={c.teamTitle} intro={c.teamIntro}/><Steps items={c.teamSteps}/><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.teamNote}</p><LocaleAnchor className={s.goldButton + ' motion-cta'} href="/get-involved#involved-enquiry">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor></div></section>
 
-      <section className={s.closing}><Photo file="closing-cta.jpg" alt="A multigenerational group standing together and looking toward the horizon"/><div className={s.closingShade}/><div className={s.closingContent}><p className={s.heroEyebrow}>LIVE IN PEACE · {language==='ta'?'தன்னார்வலர் வலையமைப்பு':'Volunteer Network'}</p><h2>{c.closingTitle}</h2>{c.closingLines.map(line=><p key={line}>{line}</p>)}<strong>{c.closingTagline}</strong><p className={s.closingMotto}>{c.motto}</p><div className={s.actions}><LocaleAnchor className={s.goldButton + ' motion-cta'} href="#volunteer-steps">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor><a className={s.outlineButton + ' motion-cta'} href="#team">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton + ' motion-cta'} href="#opportunities">{c.actions[1]}<ArrowRight size={16} aria-hidden="true"/></a></div></div></section>
+      <section className={s.closing}><Photo file="closing-cta.webp" alt="A multigenerational group standing together and looking toward the horizon"/><div className={s.closingShade}/><div className={s.closingContent}><p className={s.heroEyebrow}>LIVE IN PEACE · {'Volunteer Network'}</p><h2>{c.closingTitle}</h2>{c.closingLines.map(line=><p key={line}>{line}</p>)}<strong>{c.closingTagline}</strong><p className={s.closingMotto}>{c.motto}</p><div className={s.actions}><LocaleAnchor className={s.goldButton + ' motion-cta'} href="#volunteer-steps">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor><a className={s.outlineButton + ' motion-cta'} href="#team">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton + ' motion-cta'} href="#opportunities">{c.actions[1]}<ArrowRight size={16} aria-hidden="true"/></a></div></div></section>
     </main><SiteFooter/>
   </div>;
 }

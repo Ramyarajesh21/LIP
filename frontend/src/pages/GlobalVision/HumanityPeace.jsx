@@ -19,9 +19,9 @@ const benefits = [GraduationCap, HeartPulse, UsersRound, ChartNoAxesCombined, Ne
 const stages = [Smile, House, UsersRound, BriefcaseBusiness, Landmark, Earth];
 const pillars = [UserRound, Heart, Scale, Handshake, Earth];
 const initiatives = [
-  ['humanity-education', BookOpen], ['cultural-understanding', Languages],
-  ['youth-global-peace', UsersRound], ['global-community-cooperation', Sprout],
-  ['peace-through-knowledge', GraduationCap]
+  ['humanity-education.webp', BookOpen], ['cultural-understanding.webp', Languages],
+  ['youth-global-peace.webp', UsersRound], ['global-community-cooperation.webp', Sprout],
+  ['peace-through-knowledge.webp', GraduationCap]
 ];
 
 function Share({label, c}) {
@@ -48,7 +48,7 @@ function Share({label, c}) {
   return <div className={s.share}>
     <button className="motion-cta" type="button" onClick={share}>{label}<ArrowUpRight/></button>
     <div role="status">
-      {status === 'copied' && (c === content.en ? 'Link copied' : 'இணைப்பு நகலெடுக்கப்பட்டது')}
+      {status === 'copied' && 'Link copied'}
       {status === 'manual' && <input aria-label={label} readOnly value={url} onFocus={e=>e.target.select()}/>}
     </div>
   </div>;
@@ -71,23 +71,21 @@ function Tiles({items, icons, className=''}) {
 }
 
 function Photo({ as: Image = 'img', name, alt}) {
-  return <Image src={assets+name+'.jpg'} loading="lazy" alt={alt} width="600" height="360"/>;
+  return <Image src={assets+name} loading="lazy" alt={alt} width="600" height="360"/>;
 }
 
 export default function HumanityPeace() {
-  const { language: lang } = useLocale();
-  const c = content[lang];
-  const english = lang === 'en';
-  const member = english ? '/get-involved/membership' : '/ta/join-membership';
-  const participate = english ? '/get-involved' : '/ta/get-involved';
-  useMetadata(c,lang,path);
+  const c = content.en;
+  const member = '/get-involved/membership';
+  const participate = '/get-involved';
+  useMetadata(c,path);
   return <>
-    <a className="skip-link" href="#humanity">{english ? 'Skip to content' : 'உள்ளடக்கத்திற்குச் செல்லவும்'}</a>
-    <main id="humanity" className={s.page} lang={lang} key={lang}>
+    <a className="skip-link" href="#humanity">{'Skip to content'}</a>
+    <main id="humanity" className={s.page} lang="en">
       <section data-hero="panorama" data-full-photo="" className={s.hero}>
-        <img src={assets+'hero.png'} alt={c.slogan} width="2172" height="724" fetchPriority="high"/>
+        <img src={assets+'hero.webp'} alt={c.slogan} width="2172" height="724" fetchPriority="high"/>
         <div className={s.copy + ' hero-entrance'}>
-          <strong>{english ? 'Global Vision' : c.heading}</strong>
+          <strong>{'Global Vision'}</strong>
           <h1>{c.heading}</h1>
           <h2>{c.slogan}</h2>
           <p>{c.intro}</p>
@@ -104,7 +102,7 @@ export default function HumanityPeace() {
 
       <div className={s.wrap}>
         <section className={s.split}>
-          <Photo as={RevealImage} name="meaning-of-humanity" alt={c.meaning}/>
+          <Photo as={RevealImage} name="meaning-of-humanity.webp" alt={c.meaning}/>
           <div>
             <PrimaryHeading>{c.meaning}</PrimaryHeading><p>{c.definition}</p><p>{c.meaningEnd}</p>
             <details><summary>{c.slogan}</summary>{c.vision.map(v=><p key={v}>{v}</p>)}</details>
@@ -120,7 +118,7 @@ export default function HumanityPeace() {
           <Tiles items={c.stages} icons={stages}/>
         </section>
         <section className={s.split}>
-          <Photo as={RevealImage} name="humanity-beyond-differences" alt={c.beyond}/>
+          <Photo as={RevealImage} name="humanity-beyond-differences.jpg" alt={c.beyond}/>
           <div>
             <h2>{c.beyond}</h2><p>{c.diversity}</p>
             <details><summary>{c.respect}</summary><List items={c.groups}/></details>
@@ -131,7 +129,7 @@ export default function HumanityPeace() {
 
         <section className={s.initiatives}>
           <h2>{c.initiativesTitle}</h2>
-          <p>{english ? 'Proposed activities for education and community cooperation' : 'கல்வி மற்றும் சமூக ஒத்துழைப்புக்கான முன்மொழியப்பட்ட செயல்பாடுகள்'}</p>
+          <p>{'Proposed activities for education and community cooperation'}</p>
           <Reveal className={s.cards}>
             {c.initiatives.map(({title,intro,items},i) => {
               const [name,Icon] = initiatives[i];
@@ -159,14 +157,14 @@ export default function HumanityPeace() {
           </section>
         </div>
         <section className={s.commitment}>
-          <Photo as={RevealImage} name="global-responsibility" alt={c.commitment}/>
+          <Photo as={RevealImage} name="global-responsibility.webp" alt={c.commitment}/>
           <Reveal variant="body"><Target/><h2>{c.commitment}</h2><p>{c.scope}</p></Reveal>
           <div><b>{c.commits}</b><List items={c.pledges}/></div>
         </section>
       </div>
 
       <section className={s.closing}>
-        <Photo name="shared-future-cta" alt={c.slogan}/>
+        <Photo name="shared-future-cta.webp" alt={c.slogan}/>
         <div><h2>{c.message}</h2><h3>{c.final}</h3>
           <p>{c.closing.slice(0,5).join(' ')}</p><p>{c.closing[5]}</p><p>{c.closing[6]}</p>
         </div>

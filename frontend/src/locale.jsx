@@ -1,7 +1,6 @@
-import { createContext, useContext, useLayoutEffect, useRef } from 'react';
-import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+import { createContext, useContext, useLayoutEffect } from 'react';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 
-// Canonical registered pairs followed by English aliases for the same page.
 const pairs = [
   ['/contact', '/ta/contact'],
   ['/get-involved', '/ta/get-involved'],
@@ -12,70 +11,40 @@ const pairs = [
   ['/future-civilization/', '/ta/future-civilization/', '/global-vision/future-civilization'],
 ];
 
-// Only pages with existing bilingual copy support the in-place query selector.
-const bilingual = new Set([
-  '/', '/about', '/about/founders-message', '/about/roadmap', '/about/impact',
-  '/about/transparency-governance', '/human-development', '/human-development/individuals',
-  '/human-development/families', '/human-development/lifelong-journey',
-  '/programmes', '/programmes/schools', '/programmes/teachers', '/programmes/youth',
-  '/programmes/communities', '/programmes/healthcare-professionals', '/preview/healthcare-professionals',
-  '/programmes/corporates', '/programmes/clubs', '/live-in-peace-club',
-  '/programmes/educators', '/live-in-peace-educator', '/programmes/volunteers', '/volunteer-network',
-  '/get-involved/partnerships', '/partnerships', '/learning-centre/educational-programmes',
-  '/humanity-global-peace', '/global-vision/humanity-global-peace', '/global-vision',
-]);
 const clean = path => path.toLowerCase().replace(/\/+$/, '') || '/';
-const pairFor = path => pairs.find(row => row.some(entry => clean(entry) === clean(path)));
 
-export function localized(href, language) {
-  if (typeof href !== 'string' || !href.startsWith('/') || href.startsWith('//')) return href;
-  const url = new URL(href, window.location.origin);
-  const pair = pairFor(url.pathname);
-  if (pair) {
-    url.pathname = language === 'ta' ? pair[1] : pair[0];
-    if (url.searchParams.has('lang')) url.searchParams.delete('lang');
-  } else if (bilingual.has(clean(url.pathname))) {
-    if (language === 'ta') url.searchParams.set('lang', 'ta');
-    else if (url.searchParams.has('lang')) url.searchParams.delete('lang');
-  } else return href;
-  return url.pathname + url.search + url.hash;
+function withoutLegacyLanguage(search) {
+  const parameters = new URLSearchParams(search);
+  if (!parameters.has('lang', 'ta')) return search;
+  parameters.delete('lang', 'ta');
+  const remaining = parameters.toString();
+  return remaining ? '?' + remaining : '';
 }
 
-const Locale = createContext(null);
+export function localized(href) {
+  if (typeof href !== 'string' || !href.startsWith('/') || href.startsWith('//')) return href;
+  const url = new URL(href, window.location.origin);
+  const pair = pairs.find(row => row.some(entry => clean(entry) === clean(url.pathname)));
+  return (pair?.[0] ?? url.pathname) + withoutLegacyLanguage(url.search) + url.hash;
+}
+
+const Locale = createContext({ language: 'en', hrefFor: localized });
 export const useLocale = () => useContext(Locale);
 
 export function LocaleProvider({ children }) {
   const { pathname, search, hash } = useLocation();
-  const navigate = useNavigate();
-  const action = useNavigationType();
-  const previousPath = useRef(pathname);
+  const legacyPair = pairs.find(([, legacy]) => clean(legacy) === clean(pathname));
+  const normalizedSearch = withoutLegacyLanguage(search);
 
-  // Router links change the URL without the browser's document fragment lookup.
   useLayoutEffect(() => {
-    const changed = previousPath.current !== pathname;
-    previousPath.current = pathname;
-    if (!changed || action === 'POP') return;
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
-    else window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [action, pathname, hash]);
-  const pair = pairFor(pathname);
-  const available = Boolean(pair) || bilingual.has(clean(pathname));
-  const tamil = pair ? clean(pathname) === clean(pair[1])
-    : available && new URLSearchParams(search).get('lang') === 'ta';
-  const language = tamil ? 'ta' : 'en';
+    document.documentElement.lang = 'en';
+  }, []);
 
-  // The URL is durable across reloads and history traversal, even without storage.
-  useLayoutEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
-
-  function setLanguage(next) {
-    if (available && next !== language) navigate(localized(pathname + search + hash, next));
+  if (legacyPair || normalizedSearch !== search) {
+    return <Navigate replace to={{ pathname: legacyPair?.[0] ?? pathname, search: normalizedSearch, hash }} />;
   }
 
-  return <Locale.Provider value={{ language, setLanguage, available, hrefFor: href => localized(href, language) }}>
-    {children}
-  </Locale.Provider>;
+  return children;
 }
 
 export function LocaleAnchor({ href, ...props }) {

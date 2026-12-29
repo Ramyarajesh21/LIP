@@ -1,4 +1,3 @@
-import { useLocale } from '../../locale.jsx';
 import { useEffect } from 'react';
 import { Hero } from '../../components/home/Hero.jsx';
 import { WelcomeSection } from '../../components/home/WelcomeSection.jsx';
@@ -11,8 +10,6 @@ import { FinalInvitation } from '../../components/home/FinalInvitation.jsx';
 import { homeContent } from '../../data/homeContent.js';
 
 export function HomePage() {
-  const { language } = useLocale();
-  const tamil = language === 'ta';
   useEffect(() => {
     document.title = homeContent.seo.title;
 
@@ -30,21 +27,21 @@ export function HomePage() {
   return (
     <main id="main-content">
 
-        <Hero tamil={tamil} />
+        <Hero />
 
-        <WelcomeSection tamil={tamil} />
+        <WelcomeSection />
 
-        <VisionMission tamil={tamil} />
+        <VisionMission />
 
-        <FrameworkSection tamil={tamil} />
+        <FrameworkSection />
 
-        <LearningJourney tamil={tamil} />
+        <LearningJourney />
 
-        <PhilosophyProgrammes tamil={tamil} />
+        <PhilosophyProgrammes />
 
-        <CommunitySections tamil={tamil} />
+        <CommunitySections />
 
-        <FinalInvitation tamil={tamil} />
+        <FinalInvitation />
 
       </main>
   );

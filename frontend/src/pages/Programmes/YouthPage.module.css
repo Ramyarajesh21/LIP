@@ -9,13 +9,11 @@
   overflow-wrap: anywhere;
   font-size: clamp(16px,1.12vw,19px);
 }
-.page:lang(ta) {font-family: var(--font-tamil); line-height:1.85}
 .page :is(h1,h2,h3,p,ol,ul) {margin:0;color:inherit}
 .page :is(h1,h2,h3) {font: bold 1.25em/1.2 Georgia,serif;text-wrap:balance}
-.page:lang(ta) :is(h1,h2,h3) {font-family:inherit;line-height:1.55;font-size:1.08em}
 .page section {padding:clamp(36px,4vw,72px) var(--space);text-align:center}
 .page section > p,.message p {max-width:85ch;margin: .8em auto}
-.page h2,.page:lang(ta) h2 {font-size:clamp(1.55rem,2.85vw,3rem)}
+.page h2 {font-size:clamp(1.55rem,2.85vw,3rem)}
 .page h2:after,.page h1:after {display:block;content:'';width:68px;height:3px;background:var(--green);margin:14px auto}
 .page img {width:100%;height:100%;object-fit:cover;display:block}
 .page .hero,.page .closing,.page .navy {background:#06263a;color:white}
@@ -25,7 +23,7 @@
 .hero:before {content:'';background:linear-gradient(90deg,#032335 4%,#032335ed 32%,transparent 65%);z-index:-1}
 .hero > div {width:50%}
 .hero strong {color:var(--gold);font: bold 1.25em Georgia,serif}
-.page h1,.page:lang(ta) h1 {font-size:clamp(2rem,3.65vw,4.2rem);margin-top:.3em}
+.page h1 {font-size:clamp(2rem,3.65vw,4.2rem);margin-top:.3em}
 .page h1:after {margin-inline:0;background:var(--gold)}
 .hero p {max-width:48ch}
 .actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -69,7 +67,7 @@
 .timeline strong {display:block}
 .roles article {padding:24px 16px;scroll-margin-top:160px}
 .roles h3 {margin:12px auto}
-.page .closing {background:linear-gradient(105deg,#032036f7,#06372ad9),url('/assets/images/Program/youth.jpg') center 35%/cover}
+.page .closing {background:linear-gradient(105deg,#032036f7,#06372ad9),url('/assets/images/Program/youth.webp') center 35%/cover}
 .closing .actions {justify-content:center}
 .closing p:last-of-type {color:var(--gold);font-weight:bold}
 @media(max-width:1150px){
@@ -107,7 +105,6 @@
 @media(min-width:901px){
   .hero img {left:auto;width:88%;object-fit:cover;object-position:right 25%;max-height:44vw;mask-image:linear-gradient(to bottom,black 82%,transparent)}
   .hero:before {background:linear-gradient(90deg,#032335 14%,#032335ed 34%,transparent 64%)}
-  .page:lang(ta) h1 {font-size:clamp(1.65rem,2.6vw,3rem)}
 }
 @media(min-width:1024px) and (max-width:1150px){
   .cards,.roles {grid-template-columns:repeat(5,minmax(0,1fr))}

@@ -33,9 +33,6 @@
     max-height:none;
   }
 }
-.contact:lang(ta) main :is(h1,h2,h3,summary,label) { line-height:1.55; letter-spacing:normal }
 @media(max-width:760px) {
   .policies { grid-template-columns:1fr }
-  .contact:lang(ta) .hero { background-color:#082f38 }
-  .contact:lang(ta) .shade { background:linear-gradient(0deg,#04222cf7,#04222cda 75%,transparent) }
 }

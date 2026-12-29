@@ -1,6 +1,6 @@
 import { Reveal, RevealImage } from '../../components/common/Reveal.jsx';
 import { PrimaryHeading } from '../../components/common/SectionHeading.jsx';
-import { useLocale, LocaleAnchor } from '../../locale.jsx';
+import { LocaleAnchor } from '../../locale.jsx';
 import { useEffect, useLayoutEffect } from 'react';
 import { ArrowRight, BookOpen, Brain, CalendarDays, Check, Compass, HandHeart, Heart, HeartPulse, Leaf, Lightbulb, MessageCircle, Network, ShieldCheck, Sprout, Target, UsersRound } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
@@ -11,8 +11,8 @@ import s from './ClubPage.module.css';
 
 const base = '/assets/images/Program/Live-in-peace-club/';
 const dimensionIcons = [HeartPulse, Brain, Heart, MessageCircle, UsersRound, ShieldCheck, Lightbulb, HandHeart, Sprout, Network];
-const activityImages = ['weekly-learning.jpg','discussion.jpg','nutrition.jpg','family-wellbeing.jpg','reading.jpg','leadership.jpg','tree-planting.jpg','cleanliness.jpg','heritage.jpg','intergenerational.jpg','peace-nonviolence.jpg'];
-const volunteerImages = ['Learning-Facilitator.jpg','Club-coordinator.jpg','youth.jpg','nutrition.jpg','tree-planting.jpg','reading.jpg','heritage.jpg','Documentation-Coordinator.jpg','community.jpg'];
+const activityImages = ['weekly-learning.webp','discussion.webp','nutrition.webp','family-wellbeing.webp','reading.webp','leadership.webp','tree-planting.webp','cleanliness.jpg','heritage.webp','intergenerational.webp','peace-nonviolence.webp'];
+const volunteerImages = ['Learning-Facilitator.webp','Club-coordinator.webp','youth.jpg','nutrition.webp','tree-planting.webp','reading.webp','heritage.webp','Documentation-Coordinator.webp','community.jpg'];
 
 function Photo({ as: Image = 'img', file, alt = '', className = '', eager = false }) {
   return <Image className={className} src={base + file} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" />;
@@ -27,8 +27,7 @@ function List({ items, numbered = false }) {
 
 export function ClubPage() {
   const { key, hash } = useLocation();
-  const { language } = useLocale();
-  const c = clubContent[language];
+  const c = clubContent.en;
   useLayoutEffect(() => { if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, [key, hash]);
   useEffect(() => {
     const prevTitle = document.title;
@@ -52,11 +51,11 @@ export function ClubPage() {
   const actionHref = (i) => ['#membership', '#start', '/programmes/volunteers'][i];
 
   return <div className={s.shell} lang={c.lang}>
-    <a className="skip-link" href="#club-main">{language === 'ta' ? 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்' : 'Skip to main content'}</a>
+    <a className="skip-link" href="#club-main">{'Skip to main content'}</a>
     <SiteHeader />
     <main id="club-main" className={s.page}>
       <section data-hero="story" className={s.hero} aria-labelledby="club-title">
-        <Photo file="hero.png" className={s.heroImage} alt="A multigenerational group sharing a conversation outdoors" eager />
+        <Photo file="hero.webp" className={s.heroImage} alt="A multigenerational group sharing a conversation outdoors" eager />
         <div data-hero-shade="" className={s.heroShade} />
         <div className={s.heroContent + ' hero-entrance'}><p className={s.heroEyebrow}>{c.eyebrow}</p><h1 id="club-title">{c.heroTitle}</h1><span className={s.goldRule} />
           <p>{c.heroBody}</p>
@@ -65,7 +64,7 @@ export function ClubPage() {
       </section>
 
       <section className={s.section} aria-labelledby="about-title"><div className={s.container}>
-        <div className={s.aboutGrid}><div><Heading titleTag={PrimaryHeading} eyebrow={c.eyebrow} title={c.aboutTitle} /><span className={s.rule} /><p className={s.prose}>{c.heroMore}</p>{c.about.map(x => <p className={s.prose} key={x}>{x}</p>)}</div><Photo as={RevealImage} file="membership.jpg" className={s.aboutPhoto} alt="Club participants learning together" /></div>
+        <div className={s.aboutGrid}><div><Heading titleTag={PrimaryHeading} eyebrow={c.eyebrow} title={c.aboutTitle} /><span className={s.rule} /><p className={s.prose}>{c.heroMore}</p>{c.about.map(x => <p className={s.prose} key={x}>{x}</p>)}</div><Photo as={RevealImage} file="membership.webp" className={s.aboutPhoto} alt="Club participants learning together" /></div>
         <div className={s.subsection}><Heading title={c.settingsTitle} /><Reveal variant="group" className={s.settingGrid}>{c.settings.map((item, i) => { const Icon = [BookOpen,BookOpen,UsersRound,Network,Compass,UsersRound,Heart][i]; return <article key={item}><Icon aria-hidden="true"/><h3>{item}</h3></article>; })}</Reveal></div>
       </div></section>
 
@@ -97,7 +96,7 @@ export function ClubPage() {
         <List items={c.startSteps} numbered /><p className={s.notice}><ShieldCheck aria-hidden="true"/><span>{c.startNotice}</span></p><LocaleAnchor className={s.goldButton + ' motion-cta'} href="/get-involved#involved-enquiry">{c.actions[1]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor>
       </div></section>
 
-      <section className={s.memberSection} id="membership"><div className={`${s.container} ${s.memberGrid}`}><Photo file="membership.jpg" alt="A participant smiling during a community learning session"/><div><Heading title={c.memberTitle} intro={c.memberIntro} /><List items={c.memberItems}/><p className={s.note}>{c.memberNote}</p><LocaleAnchor className={s.goldButton + ' motion-cta'} href="/join-membership">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor></div></div></section>
+      <section className={s.memberSection} id="membership"><div className={`${s.container} ${s.memberGrid}`}><Photo file="membership.webp" alt="A participant smiling during a community learning session"/><div><Heading title={c.memberTitle} intro={c.memberIntro} /><List items={c.memberItems}/><p className={s.note}>{c.memberNote}</p><LocaleAnchor className={s.goldButton + ' motion-cta'} href="/join-membership">{c.actions[0]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor></div></div></section>
 
       <section className={s.section}><div className={s.container}><Heading title={c.volunteerTitle} intro={c.volunteerIntro} />
         <Reveal variant="body" className={s.volunteerGrid}>{c.volunteerItems.map((title, i) => <article key={title}><Photo file={volunteerImages[i]} alt=""/><h3>{title}</h3></article>)}</Reveal><p className={s.note}>{c.volunteerNote}</p><LocaleAnchor className={s.outlineDark + ' motion-cta'} href="/programmes/volunteers">{c.actions[2]}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor>
@@ -113,7 +112,7 @@ export function ClubPage() {
       <section className={s.section}><div className={s.container}><Heading title={c.impactTitle} intro={c.impactIntro} /><Reveal variant="group" className={s.impactGrid}>{c.impact.map((item, i) => { const Icon = [UsersRound,CalendarDays,UsersRound,Check,Network,Leaf,MessageCircle,HandHeart,Target][i]; return <article key={item}><Icon aria-hidden="true"/><h3>{item}</h3></article>; })}</Reveal><p className={s.note}>{c.impactEnd}</p>
       </div></section>
 
-      <section className={s.closing}><Photo file="closing-cta.jpg" alt="Community members looking toward a shared horizon"/><div className={s.closingShade}/><div className={s.closingContent}><p className={s.heroEyebrow}>{c.eyebrow}</p><h2>{c.promiseTitle}</h2>{c.promise.map(x => <p key={x}>{x}</p>)}<strong>{c.motto}</strong><div className={s.actions}>{c.actions.map((label, i) => <LocaleAnchor className={(i === 0 ? s.goldButton : s.outlineButton) + ' motion-cta'} key={label} href={actionHref(i)}>{i === 0 ? c.finalCta : label}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor>)}</div></div></section>
+      <section className={s.closing}><Photo file="closing-cta.webp" alt="Community members looking toward a shared horizon"/><div className={s.closingShade}/><div className={s.closingContent}><p className={s.heroEyebrow}>{c.eyebrow}</p><h2>{c.promiseTitle}</h2>{c.promise.map(x => <p key={x}>{x}</p>)}<strong>{c.motto}</strong><div className={s.actions}>{c.actions.map((label, i) => <LocaleAnchor className={(i === 0 ? s.goldButton : s.outlineButton) + ' motion-cta'} key={label} href={actionHref(i)}>{i === 0 ? c.finalCta : label}<ArrowRight size={16} aria-hidden="true"/></LocaleAnchor>)}</div></div></section>
     </main><SiteFooter/>
   </div>;
 }
