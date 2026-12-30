@@ -8,6 +8,7 @@ import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
 import { partnershipContent } from './partnershipContent.js';
 import s from './PartnershipsPage.module.css';
 import { useFormValidation } from '../../hooks/useFormValidation.jsx';
+import { attachmentError, submitForm } from '../../api/submissionApi.js';
 
 const base='/assets/images/Get involved/Partnership/';
 const objectiveIcons=[GraduationCap,HeartPulse,UsersRound,Target,HandHeart,Leaf,BookOpen,Globe2];
@@ -25,6 +26,7 @@ function Checks({items,icons=[]}){return <ul className={s.checks}>{items.map((it
 export function PartnershipsPage(){
  const validation=useFormValidation();
  const [formStatus,setFormStatus]=useState('');
+ const [submitting,setSubmitting]=useState(false);
  const c=partnershipContent.en;
  const {key,hash}=useLocation();
  useLayoutEffect(()=>{if(!hash)window.scrollTo({top:0,left:0,behavior:'instant'});},[key,hash]);
@@ -38,7 +40,7 @@ export function PartnershipsPage(){
   return()=>{document.title=prevTitle;tags.forEach((tag,i)=>{if(tag&&prevValues[i])tag.setAttribute('content',prevValues[i]);});};
  },[c]);
  const labels=c.formLabels;
- const handleSubmit=event=>{event.preventDefault();setFormStatus(labels.unavailable);};
+ const handleSubmit=async event=>{event.preventDefault();if(submitting)return;const form=event.currentTarget;const values=new FormData(form);const selectedFile=values.get('documents');const file=selectedFile?.size>0?selectedFile:null;const fileError=attachmentError(file);if(fileError){setFormStatus(fileError);return;}const payload=Object.fromEntries([...values.entries()].filter(([key,value])=>key!=='documents'&&key!=='privacyConsent'&&typeof value==='string'));payload.privacyConsent=values.get('privacyConsent')!==null;setSubmitting(true);setFormStatus('Submitting your partnership enquiry…');try{const result=await submitForm('partnership-enquiries',payload,file,'documents');form.reset();setFormStatus(result.attachmentStatus==='quarantined'?'Your enquiry was submitted. The attachment is quarantined pending security scanning.':'Your enquiry was submitted.');}catch(error){setFormStatus(error.message||'The submission could not be completed. Please try again later.');}finally{setSubmitting(false);}};
  return <div className={s.shell} lang={c.lang}>
   <a className="skip-link" href="#partnership-main">{'Skip to main content'}</a>
   <SiteHeader />
@@ -65,7 +67,7 @@ export function PartnershipsPage(){
 
    <section className={s.section}><div className={s.container}><Heading title={c.impactTitle} intro={c.impactIntro}/><Reveal variant="group" className={s.impactGrid}>{c.indicators.map((item,i)=>{const Icon=impactIcons[i];return <article key={item}><Icon aria-hidden="true"/><h3>{item}</h3></article>;})}</Reveal><p className={s.note}>{c.impactEnd}</p></div></section>
 
-   <section className={`${s.section} ${s.formSection}`} id="partnership-enquiry"><div className={s.container}><Heading title={c.formTitle} intro={c.formIntro}/><p className={s.formStatus}><ShieldCheck aria-hidden="true"/>{c.formStatus}</p>{c.formTranslationsDraft&&<p className={s.translationNote}>{c.formTranslationsDraft}</p>}
+   <section className={`${s.section} ${s.formSection}`} id="partnership-enquiry"><div className={s.container}><Heading title={c.formTitle} intro={c.formIntro}/><p className={s.formStatus}><ShieldCheck aria-hidden="true"/>{'Online submissions are available. Attachments remain quarantined pending security scanning.'}</p>{c.formTranslationsDraft&&<p className={s.translationNote}>{c.formTranslationsDraft}</p>}
     <form className={s.form} {...validation.formProps(handleSubmit)}>
      <label>{labels.org}<input name="organisation" autoComplete="organization"/></label>
      <label>{labels.type}<select name="organisationType" defaultValue=""><option value="">—</option>{c.formTypes.map(item=><option key={item}>{item}</option>)}</select></label>
@@ -73,18 +75,18 @@ export function PartnershipsPage(){
      <label>{labels.region}<input name="region" autoComplete="address-level1"/></label>
      <label>{labels.city}<input name="city" autoComplete="address-level2"/></label>
      <label>{labels.website}<input name="website" type="url" autoComplete="url" {...validation.field('partnership-website')}/>{validation.error('partnership-website')}</label>
-     <label>{labels.person}<input name="contactPerson" autoComplete="name" {...validation.field('partnership-person', 'name')}/>{validation.error('partnership-person')}</label>
+     <label>{labels.person}<input name="contactPerson" autoComplete="name" required {...validation.field('partnership-person', 'name')}/>{validation.error('partnership-person')}</label>
      <label>{labels.designation}<input name="designation" autoComplete="organization-title"/></label>
-     <label>{labels.email}<input name="email" autoComplete="email" {...validation.field('partnership-email', 'email')}/>{validation.error('partnership-email')}</label>
-     <label>{labels.phone}<input name="phone" type="tel" autoComplete="tel" {...validation.field('partnership-phone', 'phone')}/>{validation.error('partnership-phone')}</label>
+     <label>{labels.email}<input name="email" type="email" autoComplete="email" required {...validation.field('partnership-email', 'email')}/>{validation.error('partnership-email')}</label>
+     <label>{labels.phone}<input name="phone" type="tel" autoComplete="tel" required {...validation.field('partnership-phone', 'phone')}/>{validation.error('partnership-phone')}</label>
      <label>{labels.area}<select name="partnershipArea" defaultValue=""><option value="">—</option>{c.formAreas.map(item=><option key={item}>{item}</option>)}</select></label>
      <label className={s.fullField}>{labels.brief}<textarea name="brief" rows="4"/></label>
      <label className={s.fullField}>{labels.support}<textarea name="expectedSupport" rows="3"/></label>
-     <label className={`${s.fullField} ${s.fileField}`}>{labels.documents}<input type="file" disabled aria-describedby="upload-unavailable"/><small id="upload-unavailable">{c.uploadStatus}</small></label>
-     <label className={`${s.fullField} ${s.consent}`}><input type="checkbox" name="privacyConsent"/><span>{labels.consent}</span></label>
-     <div className={s.formFooter}><button className={s.goldButton} type="submit">{labels.submit}<ArrowRight size={16} aria-hidden="true"/></button>{formStatus&&<p role="status" className={s.submitStatus}>{formStatus}</p>}</div>
+     <label className={`${s.fullField} ${s.fileField}`}>{labels.documents}<input type="file" name="documents" accept=".pdf,.jpg,.jpeg,.png,.docx,application/pdf,image/jpeg,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="upload-unavailable"/><small id="upload-unavailable">{'One optional file, up to 10 MiB. Uploaded files remain quarantined pending scanning.'}</small></label>
+     <label className={`${s.fullField} ${s.consent}`}><input type="checkbox" name="privacyConsent" {...validation.field('partnership-privacy')} required/><span>{labels.consent} *</span></label>{validation.error('partnership-privacy')}
+     <div className={s.formFooter}><button className={s.goldButton} type="submit" disabled={submitting} aria-busy={submitting}>{labels.submit}<ArrowRight size={16} aria-hidden="true"/></button>{formStatus&&<p role="status" aria-live="polite" className={s.submitStatus}>{formStatus}</p>}</div>
     </form>
-    <p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.draftNotice}</p>
+    <p className={s.notice}><ShieldCheck aria-hidden="true"/>{'Submitted partnership enquiries are sent for review. Uploaded files remain quarantined pending security scanning.'}</p>
    </div></section>
 
    <section className={s.closing}><Photo file="closing-cta.webp" alt="Community members standing together at sunrise"/><div className={s.closingShade}/><div className={s.closingContent}><p className={s.heroEyebrow}>A SHARED COMMITMENT</p><h2>{c.closingTitle}</h2><h3>{c.closingBody}</h3><p>{c.closingText}</p><p>{c.closingMore}</p><strong>{c.closingLine}</strong><div className={s.actions}><a className={s.goldButton + ' motion-cta'} href="#partnership-enquiry">{c.closingActions[0]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton + ' motion-cta'} href="#partnership-enquiry">{c.closingActions[1]}<ArrowRight size={16} aria-hidden="true"/></a><a className={s.outlineButton + ' motion-cta'} href="#partnership-enquiry">{c.closingActions[2]}<ArrowRight size={16} aria-hidden="true"/></a></div></div></section>

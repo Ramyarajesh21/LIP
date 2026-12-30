@@ -91,7 +91,7 @@ export function CommunitiesPage() {
         <div className={s.container}>
           <Reveal className={s.clubPanel}>
             <span className={s.clubMark}><UsersRound aria-hidden="true" /></span>
-            <div><p className={s.eyebrow}>A place to learn and take part</p><h2 id="community-club-title">{'LIVE IN PEACE Community Club'}</h2><p>{'A LIVE IN PEACE Club is intended to be an inclusive learning and community participation platform.'}</p></div>
+            <div><p className={s.eyebrow}>A place to learn and take part</p><h2 id="community-club-title">{'LIVE IN PEACE Community Club'}</h2><p>{'A Peace Club is intended to be an inclusive learning and community participation platform.'}</p></div>
             <LocaleAnchor className="motion-cta" href="/join-membership">{'Join LIVE IN PEACE'} <ArrowRight aria-hidden="true" size={17} /></LocaleAnchor>
           </Reveal>
         </div>

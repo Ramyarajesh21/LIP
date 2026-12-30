@@ -9,7 +9,7 @@ import source from './teachers.json';
 import s from './TeachersPage.module.css';
 
 const base = '/assets/images/Program/Teachers&educators/';
-const photos = { 2: ['educator welbeing.webp', 'Educator studying in a library'], 3: ['human&development.webp', 'Teacher supporting a student in a classroom'], 4: ['Teacher development program.webp', 'Educators taking part in a development programme'], 7: ['Teaching resouurces.webp', 'LIVE IN PEACE educator resources'], 8: ['positive classroom culture.webp', 'Teacher and students learning together'], 11: ['educator community &knowledge sharing.webp', 'Educators sharing knowledge'], 13: ['educational partnership.webp', 'Educational partners in conversation'] };
+const photos = { 2: ['educator welbeing.webp', 'Educator studying in a library'], 3: ['human&development.webp', 'Teacher supporting a student in a classroom'], 4: ['Teacher development program.webp', 'Educators taking part in a development programme'], 7: ['Teaching resouurces.webp', 'Peace Educator resources'], 8: ['positive classroom culture.webp', 'Teacher and students learning together'], 11: ['educator community &knowledge sharing.webp', 'Educators sharing knowledge'], 13: ['educational partnership.webp', 'Educational partners in conversation'] };
 const listRanges = { 2: [2, 11], 3: [2, 8], 4: [2, 14], 5: [1, 11], 7: [2, 13], 8: [2, 12], 9: [2, 9], 11: [2, 10], 12: [2, 9], 13: [1, 8], 14: [1, 10] };
 const dimensionIcons = [Activity, Brain, Heart, Users, Home, Sprout, Compass, HandHeart, Leaf, Globe2];
 

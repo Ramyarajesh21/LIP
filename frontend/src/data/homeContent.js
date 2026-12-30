@@ -11,7 +11,7 @@ export const navigation = [
   { label: 'Learning Programmes', href: '#programmes' },
   { label: 'Partnerships', href: '#join' },
   { label: 'Educator Network', href: '#educators' },
-  { label: 'LIVE IN PEACE Clubs', href: '#clubs' },
+  { label: 'Peace Clubs', href: '#clubs' },
   { label: 'Get Involved', href: '#join' },
   { label: 'Knowledge Centre', href: '#philosophy' },
   { label: 'Our Impact', href: '#commitment' },
@@ -94,7 +94,7 @@ export const homeContent = {
   participationBanner: { image: 'Wide mountain landscape with sunrise.webp', alt: '', width: 2048, height: 941 },
   clubs: {
     title: 'Learning Together. Serving Together. Growing Together.',
-    description: 'LIVE IN PEACE Clubs are proposed local platforms where individuals and families can participate in learning activities, discussions, awareness programmes and community service.',
+    description: 'Peace Clubs are proposed local platforms where individuals and families can participate in learning activities, discussions, awareness programmes and community service.',
   },
   educators: {
     title: 'Share knowledge. Inspire positive change. Support human development.',

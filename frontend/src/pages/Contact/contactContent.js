@@ -30,11 +30,11 @@ export const contactContent = {
       ],
       [
         "Education and Learning",
-        "For enquiries about syllabuses, learning programmes, LIVE IN PEACE Educators and the Learning Centre."
+        "For enquiries about syllabuses, learning programmes, Peace Educators and the Learning Centre."
       ],
       [
-        "LIVE IN PEACE Clubs",
-        "For information about starting, joining or supporting a LIVE IN PEACE Club."
+        "Peace Clubs",
+        "For information about starting, joining or supporting a Peace Club."
       ],
       [
         "Institutional Partnerships",
@@ -87,7 +87,7 @@ export const contactContent = {
       "Membership",
       "Volunteering",
       "Education and Learning",
-      "LIVE IN PEACE Club",
+      "Peace Club",
       "Institutional Partnership",
       "Healthcare and Wellbeing",
       "Youth and Community",
@@ -374,14 +374,14 @@ export const contactContent = {
         ]
       },
       {
-        "category": "LIVE IN PEACE CLUBS",
+        "category": "Peace Clubs",
         "items": [
           [
-            "Q29. What is a LIVE IN PEACE Club?",
-            "A LIVE IN PEACE Club is a proposed local learning and community-participation group where people can learn, reflect, practise positive habits and undertake suitable activities together."
+            "Q29. What is a Peace Club?",
+            "A Peace Club is a proposed local learning and community-participation group where people can learn, reflect, practise positive habits and undertake suitable activities together."
           ],
           [
-            "Q30. Who can start a LIVE IN PEACE Club?",
+            "Q30. Who can start a Peace Club?",
             "Individuals, educators, schools, institutions and community groups may express interest in establishing a club, subject to organisational approval, operating guidelines and safeguarding requirements."
           ],
           [
@@ -408,11 +408,11 @@ export const contactContent = {
         ]
       },
       {
-        "category": "LIVE IN PEACE EDUCATORS AND LEARNING",
+        "category": "Peace Educators AND LEARNING",
         "items": [
           [
-            "Q34. Who is a LIVE IN PEACE Educator?",
-            "A LIVE IN PEACE Educator is a person who has completed the organisation's approved internal educator preparation and recognition process, where established.",
+            "Q34. Who is a Peace Educator?",
+            "A Peace Educator is a person who has completed the organisation's approved internal educator preparation and recognition process, where established.",
             "The educator's role is to facilitate suitable human-development learning activities responsibly."
           ],
           [
@@ -420,8 +420,8 @@ export const contactContent = {
             "Interested individuals may apply. Selection and preparation should follow the approved eligibility, training, assessment and safeguarding requirements."
           ],
           [
-            "Q36. Does LIVE IN PEACE Educator recognition equal a government teaching qualification?",
-            "No. Any LIVE IN PEACE educator recognition is an internal organisational recognition. It does not replace a government teaching licence, university degree, professional registration or statutory qualification."
+            "Q36. Does Peace Educator recognition equal a government teaching qualification?",
+            "No. Any Peace Educator recognition is an internal organisational recognition. It does not replace a government teaching licence, university degree, professional registration or statutory qualification."
           ],
           [
             "Q37. What is the LIVE IN PEACE Learning Centre?",

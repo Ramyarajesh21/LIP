@@ -1,5 +1,6 @@
 import { LocaleAnchor } from '../../locale.jsx';
 import { useFormValidation } from '../../hooks/useFormValidation.jsx';
+import { attachmentError, submitForm } from '../../api/submissionApi.js';
 ﻿import { useEffect, useState } from 'react';
 import { ArrowRight, Building2, HeartPulse, HelpCircle, LockKeyhole, MessageCircle, ShieldCheck, UsersRound, Video, HandHeart, Check, ChevronDown, BookOpen } from 'lucide-react';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
@@ -32,37 +33,69 @@ function Checklist({items}) {
 function EnquiryForm({c}) {
   const validation = useFormValidation();
   const [restricted, setRestricted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submissionMessage, setSubmissionMessage] = useState('');
   const types = ['text','email','tel','text','select','select','text','textarea','file'];
   const kinds = ['name', 'email', 'contact-phone'];
+  const fieldNames = ['name','email','mobile','country','preferredLanguage','subject','organisation','message','attachment'];
+  const handleSubmit = async event => {
+    event.preventDefault();
+    if (submitting) return;
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const selectedFile = values.get('attachment');
+    const file = selectedFile?.size > 0 ? selectedFile : null;
+    const fileError = attachmentError(file);
+    if (fileError) { setSubmissionMessage(fileError); return; }
+    const payload = Object.fromEntries([...values.entries()].filter(([key, value]) => key !== 'attachment' && typeof value === 'string'));
+    payload.privacyConsent = values.get('privacyConsent') !== null;
+    payload.updatesOptIn = values.get('updatesOptIn') !== null;
+    setSubmitting(true);
+    setSubmissionMessage('Submitting your message…');
+    try {
+      const result = await submitForm('contact-enquiries', payload, file, 'attachment');
+      form.reset();
+      setRestricted(false);
+      setSubmissionMessage(result.attachmentStatus === 'quarantined'
+        ? 'Your message was submitted. The attachment is quarantined pending security scanning.'
+        : 'Your message was submitted.');
+    } catch (error) {
+      setSubmissionMessage(error.message || 'The submission could not be completed. Please try again later.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
   return <Section id="contact-form" tint title={c.formTitle} intro={[c.intro]}>
-    <div className={s.warning}><LockKeyhole aria-hidden="true"/><p id="offline">{'Online submission and attachments are unavailable. Please do not enter personal or confidential information.'}</p></div>
-    <form className={s.form} autoComplete="off" {...validation.formProps(e => e.preventDefault())} aria-describedby="offline">
+    <div className={s.warning}><LockKeyhole aria-hidden="true"/><p id="offline">{'Online submissions are available. Attachments remain quarantined pending security scanning.'}</p></div>
+    <form className={s.form} autoComplete="off" {...validation.formProps(handleSubmit)} aria-describedby="offline">
       <div className={s.fields}>{c.fields.map((label,i) => {
         const id = 'contact-'+i;
         const type = types[i];
         const attributes = {
           ...validation.field(id, kinds[i]),
-          required: ![2,6,8].includes(i) && !(restricted && i===7),
+          required: ![6,8].includes(i) && !(restricted && i===7),
         };
         return <label key={id} htmlFor={id}>
-          <span>{label}{attributes.required && ' *'}</span>
-          {type==='select' ? <select {...attributes} defaultValue="" onChange={i===5
+          <span>{i === 2 ? 'Mobile Number *' : label}{attributes.required && i !== 2 && ' *'}</span>
+          {type==='select' ? <select name={fieldNames[i]} {...attributes} defaultValue="" onChange={i===5
             ? event => setRestricted(c.options.slice(9,11).includes(event.target.value))
             : undefined}>
             <option value="">{'Select an option'}</option>
             {(i===4 ? c.languages : c.options).map(option => <option key={option}>{option}</option>)}
-          </select> : type==='textarea' ? <textarea {...attributes} disabled={restricted} rows={5}/>
-            : <input type={type} {...attributes} disabled={type==='file'}/>}
+          </select> : type==='textarea' ? <textarea name={fieldNames[i]} {...attributes} disabled={restricted} rows={5}/>
+            : type==='file' ? <input type="file" name={fieldNames[i]} {...attributes} accept=".pdf,.jpg,.jpeg,.png,.docx,application/pdf,image/jpeg,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="offline"/>
+              : <input type={type} name={fieldNames[i]} {...attributes}/>}
           {!(restricted && i===7) && validation.error(id, s.error)}
         </label>;
       })}</div>
       {restricted && <p role="status" className={s.warning}>{'Secure reporting and privacy requests are unavailable. Do not share details here.'}</p>}
       <p>{c.declaration}</p>
-      <label className={s.consent}><input type="checkbox" {...validation.field('privacy')} required/><span>{c.privacy} *</span></label>
+      <label className={s.consent}><input type="checkbox" name="privacyConsent" {...validation.field('privacy')} required/><span>{c.privacy} *</span></label>
       {validation.error('privacy', s.error)}
       <a href="#policies">{'Policy availability'}</a>
-      <label className={s.consent}><input type="checkbox"/><span>{c.updates}</span></label>
-      <button className={s.gold} type="submit" disabled>{c.submit}<ArrowRight size={17}/></button>
+      <label className={s.consent}><input type="checkbox" name="updatesOptIn"/><span>{c.updates}</span></label>
+      <button className={s.gold} type="submit" disabled={submitting} aria-busy={submitting}>{c.submit}<ArrowRight size={17}/></button>
+      <p role="status" aria-live="polite" className={s.warning}>{submissionMessage}</p>
     </form>
   </Section>;
 }

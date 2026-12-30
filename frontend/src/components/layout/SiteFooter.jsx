@@ -4,7 +4,7 @@ import { brand } from '../../data/homeContent.js';
 
 const footerGroups = [
   { title: 'Organisation', links: [['About Us', '/about'], ['Vision & Mission', '/#vision'], ['Human Development', '/human-development']] },
-  { title: 'Learning', links: [['Learning Programmes', '/programmes'], ['Educator Network', '/programmes/educators'], ['LIVE IN PEACE Clubs', '/programmes/clubs']] },
+  { title: 'Learning', links: [['Learning Programmes', '/programmes'], ['Educator Network', '/programmes/educators'], ['Peace Clubs', '/programmes/clubs']] },
   { title: 'Get Involved', links: [['Join LIVE IN PEACE', '/join-membership'], ['Volunteer your time.', '/programmes/volunteers'], ['Collaborate as an institution.', '/get-involved/partnerships']] },
 ];
 

@@ -30,7 +30,7 @@ const groups = [
     layout: 'split', title: 'Learning & Participation Network',
     intro: 'Opportunities to learn, guide others and contribute to LIVE IN PEACE.',
     items: [
-      ['clubs', 'LIVE IN PEACE Club', Flower2], ['educators', 'LIVE IN PEACE Educator', BookOpen],
+      ['clubs', 'Peace Club', Flower2], ['educators', 'Peace Educator', BookOpen],
       ['volunteers', 'Volunteer Network', Handshake],
     ],
   },

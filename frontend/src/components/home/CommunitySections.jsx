@@ -40,14 +40,14 @@ export function CommunitySections() {
   return <>
     <section className="community-band">
       <div ref={clubsRef} className="page-container community-band__inner stagger-reveal">
-        <div id="clubs"><p className="eyebrow eyebrow--gold">{'LIVE IN PEACE CLUBS'}</p><h2>{homeContent.clubs.title}</h2><p>{homeContent.clubs.description}</p></div>
+        <div id="clubs"><p className="eyebrow eyebrow--gold">{'Peace Clubs'}</p><h2>{homeContent.clubs.title}</h2><p>{homeContent.clubs.description}</p></div>
         <LocaleAnchor className="button button--outline-light" href="/programmes/clubs#membership">{'Join LIVE IN PEACE'} <ArrowRight size={17} aria-hidden="true" /></LocaleAnchor>
       </div>
     </section>
     <section ref={educatorsRef} id="educators" className="educator-section section-pad page-container stagger-reveal">
       <div className="educator-section__icon"><HandHeart size={48} strokeWidth={1.2} aria-hidden="true" /></div>
-      <div><SectionHeading eyebrow="BECOME A LIVE IN PEACE EDUCATOR" titleLang="en" title={homeContent.educators.title} intro={homeContent.educators.description} animateTitle /></div>
-      <LocaleAnchor className="round-link" href="/programmes/educators#application" aria-label="Become a LIVE IN PEACE Educator"><ArrowRight size={20} aria-hidden="true" /></LocaleAnchor>
+      <div><SectionHeading eyebrow="BECOME A Peace Educator" titleLang="en" title={homeContent.educators.title} intro={homeContent.educators.description} animateTitle /></div>
+      <LocaleAnchor className="round-link" href="/programmes/educators#application" aria-label="Become a Peace Educator"><ArrowRight size={20} aria-hidden="true" /></LocaleAnchor>
     </section>
     <section id="join" className="join-section">
       <div className="join-section__landscape" aria-hidden="true">

@@ -51,7 +51,7 @@ export const corporatesContent = {
     partnerships: [
       ['Workplace Awareness Partner', 'Introduce selected LIVE IN PEACE awareness sessions within the organisation.'],
       ['Corporate Learning Partner', 'Collaborate on structured human-development and workplace learning programmes.'],
-      ['LIVE IN PEACE Club – Corporate', 'Establish a voluntary employee-led club to encourage learning, wellbeing and community service.'],
+      ['Peace Club – Corporate', 'Establish a voluntary employee-led club to encourage learning, wellbeing and community service.'],
       ['Community Impact Partner', 'Support educational, environmental and social-wellbeing initiatives.'],
       ['Knowledge and Research Partner', 'Collaborate on responsible research, educational resources and programme evaluation.'],
     ],
@@ -66,6 +66,6 @@ export const corporatesContent = {
     closingLead: 'A better workplace contributes to a better society.',
     closingBody: 'Organisations can begin with a small awareness programme and gradually develop a wider culture of human development, wellbeing and social responsibility.',
     closingLine: 'Let’s build workplaces where people are respected, relationships are strengthened and responsibility becomes a shared value.',
-    closingActions: ['Become a Corporate Partner', 'Organise a Workplace Programme', 'Establish a Corporate LIVE IN PEACE Club'],
+    closingActions: ['Become a Corporate Partner', 'Organise a Workplace Programme', 'Establish a Corporate Peace Club'],
   },
 };

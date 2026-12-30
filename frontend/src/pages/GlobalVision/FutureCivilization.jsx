@@ -170,7 +170,7 @@ function Priorities({c}) {
 export default function FutureCivilization() {
 
   const c = content.en;
-  const labels = ['Become a Member','Become a Volunteer','Start a LIVE IN PEACE Club','Become an Institutional Partner','Contribute Knowledge'];
+  const labels = ['Become a Member','Become a Volunteer','Start a Peace Club','Become an Institutional Partner','Contribute Knowledge'];
   const destinations = ['/join-membership','/programmes/volunteers','/programmes/clubs','/get-involved/partnerships','/contact'];
   const vision = ['Human Wellbeing','Sustainable Living','Lifelong Learning','Responsible Technology','Peaceful Coexistence'];
   return <>

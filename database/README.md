@@ -1,3 +1,3 @@
-# Database — future phase
+# Database
 
-No schema, migration, seed data or database server is part of Phase 01. MySQL models, migrations, backup and restoration design should be established with the future Flask API phase after requirements are approved. Keep credentials out of source control.
+Phase 3.2B defines a PostgreSQL proposal only. There is no schema installation, migration, seed data, database connection, or production configuration. See [SCHEMA_PROPOSAL.md](SCHEMA_PROPOSAL.md).

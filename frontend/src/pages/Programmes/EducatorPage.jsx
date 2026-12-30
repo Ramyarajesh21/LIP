@@ -52,7 +52,7 @@ export function EducatorPage() {
     <main id="educator-main" className={s.page}>
       <section data-hero="story" className={s.hero} aria-labelledby="educator-title">
         <Photo file="hero-background.webp" alt="An educator facilitating a group learning conversation" className={s.heroImage} eager/>
-        <div data-hero-shade="" className={s.heroShade}/><div className={s.heroContent + ' hero-entrance'}><p className={s.heroEyebrow}>LIVE IN PEACE EDUCATOR</p><h1 id="educator-title">{c.hero}</h1><span className={s.goldRule}/><p>{c.heroBody}</p>
+        <div data-hero-shade="" className={s.heroShade}/><div className={s.heroContent + ' hero-entrance'}><p className={s.heroEyebrow}>Peace Educator</p><h1 id="educator-title">{c.hero}</h1><span className={s.goldRule}/><p>{c.heroBody}</p>
           <div className={s.actions}><LocaleAnchor className={s.goldButton + ' motion-cta'} href="#application">{c.actions[0]}<ArrowRight aria-hidden="true" size={16}/></LocaleAnchor><a className={s.outlineButton + ' motion-cta'} href="#training">{c.actions[1]}<ArrowRight aria-hidden="true" size={16}/></a><LocaleAnchor className={s.outlineButton + ' motion-cta'} href="/get-involved/partnerships">{c.actions[2]}<ArrowRight aria-hidden="true" size={16}/></LocaleAnchor></div>
         </div><div className={s.heroEdge}/>
       </section>
@@ -85,7 +85,7 @@ export function EducatorPage() {
 
       <section className={`${s.section} ${s.ivory}`} id="application"><div className={s.container}><Heading title={c.applyTitle} intro={c.applyIntro}/><h3 className={s.minor}>{c.applyLabel}</h3><Numbered items={c.steps}/><p className={s.notice}><ShieldCheck aria-hidden="true"/>{c.applyNote}</p><LocaleAnchor className={s.goldButton + ' motion-cta'} href="/get-involved#involved-enquiry">{c.closingCta}<ArrowRight aria-hidden="true" size={16}/></LocaleAnchor></div></section>
 
-      <section className={s.closing}><Photo file="closing-cta.webp" alt="Educators and learners looking toward a shared future"/><div className={s.closingShade}/><div className={s.closingContent}><p className={s.heroEyebrow}>LIVE IN PEACE EDUCATOR</p><h2>{c.closingTitle}</h2>{c.closingLines.map(line=><p key={line}>{line}</p>)}<strong>{c.closingSlogan}</strong><p className={s.closingMotto}>{c.motto}</p><LocaleAnchor className={s.goldButton + ' motion-cta'} href="#application">{c.closingCta}<ArrowRight aria-hidden="true" size={16}/></LocaleAnchor></div></section>
+      <section className={s.closing}><Photo file="closing-cta.webp" alt="Educators and learners looking toward a shared future"/><div className={s.closingShade}/><div className={s.closingContent}><p className={s.heroEyebrow}>Peace Educator</p><h2>{c.closingTitle}</h2>{c.closingLines.map(line=><p key={line}>{line}</p>)}<strong>{c.closingSlogan}</strong><p className={s.closingMotto}>{c.motto}</p><LocaleAnchor className={s.goldButton + ' motion-cta'} href="#application">{c.closingCta}<ArrowRight aria-hidden="true" size={16}/></LocaleAnchor></div></section>
     </main><SiteFooter/>
   </div>;
 }

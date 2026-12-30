@@ -111,13 +111,13 @@ export const navigation = [
         group: 'serve',
       },
       {
-        label: 'LIVE IN PEACE Club',
+        label: 'Peace Club',
         href: '/programmes/clubs',
         page: 15,
         group: 'engage',
       },
       {
-        label: 'LIVE IN PEACE Educator',
+        label: 'Peace Educator',
         href: '/programmes/educators',
         page: 16,
         group: 'engage',
